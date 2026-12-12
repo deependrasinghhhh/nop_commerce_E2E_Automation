@@ -22,5 +22,5 @@ Validation of core e-commerce capabilities across nopCommerce 4.90.8 storefront,
 
 ### 3. Execution Gates
 - **Entry Gate:** Docker container healthy on port 5000, MSSQL 2022 seeded, smoke tests pass 100%.
-- **Exit Gate:** 0 Blocker/Critical defects open, all P1 test cases executed.
+- **Exit Gate:** 0 Blocker/Critical defects open, all automated P1 test cases executed.
 ```

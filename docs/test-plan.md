@@ -83,9 +83,12 @@ To avoid known Maven/Surefire group filtering friction (`-Dgroups` vs `suiteXmlF
 | Suite Name | XML Configuration File | Target Scope | Target Execution Time |
 |---|---|---|---|
 | **Smoke Suite** | `src/test/resources/suites/smoke.xml` | Critical P1 storefront smoke checks (homepage render, storefront search box, admin login page render) | < 3 minutes |
-| **Regression Suite** | `src/test/resources/suites/regression.xml` | Full functional UI + Customer + Admin + API + A11y + DB + NFR tests | < 12 minutes |
+| **Storefront UI Suite** | `src/test/resources/suites/ui.xml` | Parallel (`classes`, `thread-count=2`) UI functional flows across Auth, Catalog, Cart, Checkout, Customer Account, and Admin | < 3 minutes |
 | **API Protocol Suite** | `src/test/resources/suites/api.xml` | Fast HTTP route health, anti-forgery, form POSTs | < 45 seconds |
+| **Database Suite** | `src/test/resources/suites/db.xml` | Direct HikariCP JDBC verification of Customer, Order/OrderItem, Cart persistence, and `SELECT 1` health | < 30 seconds |
 | **Accessibility Suite** | `src/test/resources/suites/a11y.xml` | WCAG 2.1 AA automated axe scans | < 2 minutes |
+| **Non-Functional Suite** | `src/test/resources/suites/nfr.xml` | Desktop/mobile responsive layout, zero horizontal overflow, load SLA (`< 15s`), and zero HTTP `5xx` assets | < 30 seconds |
+| **Regression Suite** | `src/test/resources/suites/regression.xml` | Full functional UI + Customer + Admin + API + A11y + DB + NFR tests | < 12 minutes |
 
 ---
 

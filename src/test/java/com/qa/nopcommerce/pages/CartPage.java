@@ -153,10 +153,22 @@ public class CartPage extends BasePage {
         return getText(emptyCartMessage);
     }
 
+    private void waitForCartHandlersReady() {
+        waitForLoad();
+        page.waitForFunction(
+                "() => document.readyState === 'complete' " +
+                        "&& typeof window.jQuery !== 'undefined' " +
+                        "&& window.jQuery.isReady === true " +
+                        "&& typeof window.jQuery.fn.dialog === 'function'",
+                null,
+                new Page.WaitForFunctionOptions().setTimeout(15_000));
+    }
+
     public void acceptTermsOfService() {
         if (!waitForVisible(checkoutButton)) {
             throw new IllegalStateException("Checkout button did not become visible on the cart page");
         }
+        waitForCartHandlersReady();
         int checkboxCount = termsOfServiceCheckbox.count();
         if (checkboxCount == 0) {
             return;
@@ -172,6 +184,7 @@ public class CartPage extends BasePage {
         if (!waitForVisible(checkoutButton)) {
             throw new IllegalStateException("Checkout button did not become visible on the cart page");
         }
+        waitForCartHandlersReady();
         if (termsOfServiceCheckbox.count() > 0 && termsOfServiceCheckbox.first().isChecked()) {
             termsOfServiceCheckbox.first().uncheck();
         }

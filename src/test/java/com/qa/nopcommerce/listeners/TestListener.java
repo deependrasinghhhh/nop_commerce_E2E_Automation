@@ -1,5 +1,6 @@
 package com.qa.nopcommerce.listeners;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.Page;
 import com.qa.nopcommerce.annotation.TestCase;
 import com.qa.nopcommerce.config.ConfigReader;
@@ -15,6 +16,7 @@ import org.testng.ISuiteListener;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -26,6 +28,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -40,6 +44,8 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
     private static final Path ALLURE_RESULTS_DIR = Paths.get(
             System.getProperty("allure.results.directory", "target/allure-results")
     );
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final ThreadLocal<ITestResult> CURRENT_TEST_RESULT = new ThreadLocal<>();
     private final AtomicBoolean suiteMetadataInitialized = new AtomicBoolean(false);
 
     @Override
@@ -88,6 +94,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         if (!method.isTestMethod()) {
             return;
         }
+        CURRENT_TEST_RESULT.set(result);
         if (Allure.getLifecycle().getCurrentTestCase().isPresent()) {
             String testCaseId = getTestCaseId(result);
             String reqId = getRequirementId(result);
@@ -95,7 +102,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
             if (!reqId.isEmpty()) {
                 Allure.label("requirement", reqId);
             }
-            Allure.parameter("browser", ConfigReader.getBrowser());
+            Allure.parameter("browser", resolveBrowserName(result));
             Allure.parameter("headless", String.valueOf(ConfigReader.isHeadless()));
             Allure.parameter("environment", ConfigReader.getTestEnvName());
         }
@@ -103,11 +110,29 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
 
     @Override
     public void afterInvocation(IInvokedMethod method, ITestResult result) {
-        if (!method.isTestMethod() || result.isSuccess()) {
+        if (!method.isTestMethod()) {
             return;
         }
-        if (result.getThrowable() != null) {
-            captureFailureEvidence(result);
+        try {
+            if (result.getStatus() == ITestResult.FAILURE && result.getThrowable() != null) {
+                captureFailureEvidence(result, result.getThrowable());
+            }
+        } finally {
+            CURRENT_TEST_RESULT.remove();
+        }
+    }
+
+    /**
+     * Captures failure evidence immediately (while the failing page is still displayed and
+     * Allure's test lifecycle is active) before post-action cleanup navigates elsewhere.
+     */
+    public static void captureFailureEvidenceIfActive(Throwable failure) {
+        if (failure == null || failure instanceof SkipException) {
+            return;
+        }
+        ITestResult activeResult = CURRENT_TEST_RESULT.get();
+        if (activeResult != null) {
+            captureFailureEvidence(activeResult, failure);
         }
     }
 
@@ -119,7 +144,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
 
     @Override
     public void onTestFailure(ITestResult result) {
-        captureFailureEvidence(result);
+        captureFailureEvidence(result, result.getThrowable());
         String testCaseId = getTestCaseId(result);
         String methodName = result.getMethod().getMethodName();
         String category = classifyFailureCategory(result.getThrowable());
@@ -138,7 +163,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
                 result.getMethod().getMethodName(), testCaseId, category);
     }
 
-    private void captureFailureEvidence(ITestResult result) {
+    private static void captureFailureEvidence(ITestResult result, Throwable explicitThrowable) {
         if (Boolean.TRUE.equals(result.getAttribute(ATTR_EVIDENCE_CAPTURED))) {
             return;
         }
@@ -146,7 +171,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
 
         String methodName = result.getMethod().getMethodName();
         String sanitizedName = methodName + "_" + System.currentTimeMillis();
-        Throwable throwable = result.getThrowable();
+        Throwable throwable = explicitThrowable != null ? explicitThrowable : result.getThrowable();
         String category = classifyFailureCategory(throwable);
         boolean allureActive = Allure.getLifecycle().getCurrentTestCase().isPresent();
         if (allureActive) {
@@ -192,32 +217,42 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         }
     }
 
-    private String classifyFailureCategory(Throwable t) {
+    private static String classifyFailureCategory(Throwable t) {
         if (t == null) {
             return "Uncategorized Failure";
         }
-        if (t instanceof org.testng.SkipException) {
-            return "Environmental / Infrastructure Blocker";
+        if (t instanceof SkipException) {
+            return "Environmental & Infrastructure Blockers";
         }
         if (hasCause(t, java.sql.SQLException.class)
                 || hasCauseByClassName(t, "com.zaxxer.hikari.pool.HikariPool$PoolInitializationException")) {
-            return "Database Connectivity / Persistence Failure";
+            return "Database Connectivity & SQL Persistence Failures";
         }
         if (hasCause(t, java.net.ConnectException.class)
                 || hasCause(t, java.net.UnknownHostException.class)
                 || hasCause(t, java.net.SocketTimeoutException.class)) {
-            return "Environmental / Infrastructure Blocker";
+            return "Environmental & Infrastructure Blockers";
         }
         if (hasCause(t, IllegalStateException.class) && hasMessageContaining(t, "Missing required secret")) {
-            return "Secret & Credential Configuration Error";
+            return "Secret & Credential Configuration Errors";
         }
         if (t instanceof AssertionError) {
-            return "Functional Product Assertion Defect";
+            return "Product Functional Assertion Defects";
         }
         if (hasCause(t, com.microsoft.playwright.TimeoutError.class)) {
-            return "UI Locator Timeout / Synchronization Failure";
+            return "UI Locator Timeout & Synchronization Failures";
         }
-        return "Runtime Execution Error";
+        return "Runtime Execution Errors";
+    }
+
+    private static String resolveBrowserName(ITestResult result) {
+        if (result.getTestContext() != null && result.getTestContext().getCurrentXmlTest() != null) {
+            String xmlBrowser = result.getTestContext().getCurrentXmlTest().getParameter("browser");
+            if (xmlBrowser != null && !xmlBrowser.trim().isEmpty()) {
+                return xmlBrowser.trim();
+            }
+        }
+        return ConfigReader.getBrowser();
     }
 
     private static boolean hasCause(Throwable root, Class<? extends Throwable> type) {
@@ -313,20 +348,26 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
             String buildName = System.getenv("GITHUB_RUN_ID") != null
                     ? "GH-Run-" + System.getenv("GITHUB_RUN_ID")
                     : (System.getenv("BUILD_TAG") != null ? System.getenv("BUILD_TAG") : suiteName);
-            String buildOrder = System.getenv("GITHUB_RUN_NUMBER") != null
+            String rawBuildOrder = System.getenv("GITHUB_RUN_NUMBER") != null
                     ? System.getenv("GITHUB_RUN_NUMBER")
-                    : (System.getenv("BUILD_NUMBER") != null ? System.getenv("BUILD_NUMBER") : "1");
+                    : System.getenv("BUILD_NUMBER");
+            int buildOrder = 1;
+            if (rawBuildOrder != null && !rawBuildOrder.isBlank()) {
+                try {
+                    buildOrder = Integer.parseInt(rawBuildOrder.trim());
+                } catch (NumberFormatException ignored) {
+                    buildOrder = 1;
+                }
+            }
 
-            String executorJson = String.format(
-                    "{\n" +
-                    "  \"name\": \"%s\",\n" +
-                    "  \"type\": \"%s\",\n" +
-                    "  \"buildName\": \"%s\",\n" +
-                    "  \"buildOrder\": %s,\n" +
-                    "  \"reportName\": \"nopCommerce 4.90.8 E2E Allure Report\"\n" +
-                    "}\n",
-                    ciType, ciType.toLowerCase().replace(" ", "_"), buildName, buildOrder
-            );
+            Map<String, Object> payload = new LinkedHashMap<>();
+            payload.put("name", ciType);
+            payload.put("type", ciType.toLowerCase().replace(" ", "_"));
+            payload.put("buildName", buildName);
+            payload.put("buildOrder", buildOrder);
+            payload.put("reportName", "nopCommerce 4.90.8 E2E Allure Report");
+
+            String executorJson = OBJECT_MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(payload) + "\n";
             Files.writeString(ALLURE_RESULTS_DIR.resolve("executor.json"), executorJson, StandardCharsets.UTF_8);
         } catch (Exception e) {
             log.warn("Could not write Allure executor.json: {}", e.getMessage());
@@ -354,7 +395,6 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         try {
             Files.createDirectories(Paths.get("evidence/failures"));
             Files.createDirectories(Paths.get("evidence/traces"));
-            Files.createDirectories(Paths.get("evidence/screenshots"));
         } catch (Exception e) {
             log.warn("Could not pre-create evidence directories: {}", e.getMessage());
         }

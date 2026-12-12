@@ -102,15 +102,16 @@ public class ApiEndpointTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify protected administration portal root responds with HTTP 302 redirect to /login")
     public void testAdminPortalEndpoint() {
-        APIResponse response = requestContext.get("/Admin",
+        String adminUrl = ConfigReader.getAdminUrl();
+        APIResponse response = requestContext.get(adminUrl,
                 com.microsoft.playwright.options.RequestOptions.create().setMaxRedirects(0));
         int status = response.status();
         Assert.assertEquals(status, 302,
-                "Expected HTTP 302 Found redirect for unauthenticated /Admin request, received: " + status);
+                "Expected HTTP 302 Found redirect for unauthenticated admin request (" + adminUrl + "), received: " + status);
         String location = response.headers().get("location");
-        Assert.assertNotNull(location, "Expected Location redirect header on /Admin");
+        Assert.assertNotNull(location, "Expected Location redirect header on " + adminUrl);
         Assert.assertTrue(location.toLowerCase(Locale.ROOT).contains("login"),
-                "Expected /Admin redirect Location header to point to login, received: " + location);
+                "Expected admin redirect Location header to point to login, received: " + location);
     }
 
     @Test(groups = {"api"})

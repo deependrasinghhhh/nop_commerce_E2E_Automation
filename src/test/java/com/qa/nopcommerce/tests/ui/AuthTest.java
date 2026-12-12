@@ -138,15 +138,30 @@ public class AuthTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify customer login with invalid password displays authentication error")
     public void testCustomerLoginInvalidPassword() {
-        navigateTo("/login");
-        LoginPage loginPage = new LoginPage(getPage());
-
+        String isolatedEmail = "nop_qa_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
+        String validPassword = "QaAuth@" + UUID.randomUUID().toString().substring(0, 8);
         String invalidPassword = "Invalid_" + UUID.randomUUID().toString().substring(0, 8);
-        loginPage.login(ConfigReader.getAdminEmail(), invalidPassword);
 
-        Assert.assertTrue(loginPage.isErrorMessageDisplayed(), "Expected login error message");
-        Assert.assertTrue(loginPage.getErrorMessage().contains("Login was unsuccessful"),
-                "Expected error message indicating login failure");
+        runWithCleanup("invalid password login " + isolatedEmail, () -> {
+            navigateTo("/register");
+            RegisterPage registerPage = new RegisterPage(getPage());
+            registerPage.selectGender("male");
+            registerPage.fillRegistrationForm(
+                    "Alex", "QA Tester", isolatedEmail, "QA Corp", validPassword, validPassword);
+            registerPage.clickRegisterButton();
+            Assert.assertTrue(registerPage.isRegistrationSuccess(),
+                    "Expected isolated customer registration to succeed before invalid-password check");
+
+            new HomePage(getPage()).clickLogout();
+
+            navigateTo("/login");
+            LoginPage loginPage = new LoginPage(getPage());
+            loginPage.login(isolatedEmail, invalidPassword);
+
+            Assert.assertTrue(loginPage.isErrorMessageDisplayed(), "Expected login error message");
+            Assert.assertTrue(loginPage.getErrorMessage().contains("Login was unsuccessful"),
+                    "Expected error message indicating login failure");
+        }, () -> DatabaseManager.deleteIsolatedCustomerByEmail(isolatedEmail));
     }
 
     @Test(groups = {"ui", "auth"})

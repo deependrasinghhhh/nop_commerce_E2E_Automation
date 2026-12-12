@@ -4,6 +4,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitUntilState;
 import com.qa.nopcommerce.config.ConfigReader;
 import com.qa.nopcommerce.factory.PlaywrightFactory;
+import com.qa.nopcommerce.listeners.TestListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.AfterMethod;
@@ -70,6 +71,8 @@ public abstract class BaseTest {
             action.run();
         } catch (RuntimeException | Error failure) {
             actionFailure = failure;
+            // Capture screenshot & trace on the failing screen before finally cleanups navigate elsewhere
+            TestListener.captureFailureEvidenceIfActive(failure);
             throw failure;
         } finally {
             Throwable cleanupFailure = null;

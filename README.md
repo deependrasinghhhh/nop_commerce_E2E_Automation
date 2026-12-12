@@ -13,21 +13,21 @@ Production-grade Quality Engineering and End-to-End Test Automation framework fo
 
 ---
 
-## Reconciled Execution Summary (`2026-11-25 09:04:30 UTC`)
+## Reconciled Execution Summary (`2026-12-12 11:35:48 UTC`)
 
-**Execution Window:** `2026-11-25T09:03:07Z to 2026-11-25T09:04:30Z (83.00s)`
+**Execution Window:** `2026-12-12T11:34:34Z to 2026-12-12T11:35:48Z (74.00s)`
 **Target AUT:** nopCommerce 4.90.8, isolated Docker stack
 **Run Result:** 63 passed, 0 failed, 0 skipped (100.0% of 63 executed automated methods).
 
 | Metric Category | Value | Source Artifact |
 |---|---|---|
-| Total Test Cases Specified | 108 | `docs/test-cases.csv` |
-| Automated Test Methods | 63 (58.3% of catalog) | `docs/traceability-matrix.md` |
+| Total Test Cases Specified | 110 | `docs/test-cases.csv` |
+| Automated Test Methods | 63 (57.3% of catalog) | `docs/traceability-matrix.md` |
 | Executed Automated Methods | 63 (100.0%) | `evidence/surefire-reports/testng-results.xml` |
 | Passed / Failed / Skipped | 63 / 0 / 0 | `docs/execution-summary.md` |
 | k6 Storefront Load Benchmark | k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 112.89s, 1013 requests, p95 257.73 ms | `evidence/performance/k6-summary.json` |
 
-This run covers the executed automated methods only. The 63 automated methods map to a 108-case catalog; it is not 100% coverage of all planned cases.
+This run covers the executed automated methods only. The 63 automated methods map to a 110-case catalog; it is not 100% coverage of all planned cases.
 GitHub Actions runs smoke and API suites only. A green Jenkins dispatch confirms acceptance of the request, not the downstream test result.
 The axe default threshold is critical impact; critical findings fail the scan. Strict serious-impact audits can be run on demand with -Da11y.failOnImpact=serious.
 

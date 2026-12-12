@@ -33,8 +33,8 @@ To maintain absolute credibility and professional integrity:
 * **Verified Version:** 4.90.8 (Official release: September 2026)
 * **Architecture:** ASP.NET Core (.NET 9), Linq2DB ORM, MVC Server-Side Rendering
 * **Container Distribution:** `nopcommerceteam/nopcommerce:4.90.8` (Docker Hub)
-* **Target Database:** Microsoft SQL Server 2022 Developer Edition (`mcr.microsoft.com/mssql/server:2022-latest`)
-* **Primary Test Target:** Locally containerized nopCommerce instance (`http://localhost:5000` or `http://localhost:80`)
+* **Target Database:** Microsoft SQL Server 2022 Developer Edition (`mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04`)
+* **Primary Test Target:** Locally containerized nopCommerce instance (`http://127.0.0.1:5000`)
 * **Reference Public Demo:** `https://demo.nopcommerce.com/` (used solely for exploratory discovery in Milestone 0)
 
 ---

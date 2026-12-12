@@ -52,11 +52,15 @@ CLASS_LABELS = {
 
 def load_requirement_ids():
     req_ids = set()
+    deferred_req_ids = set()
     for line in REQS_PATH.read_text(encoding="utf-8").splitlines():
-        match = re.match(r"^\|\s*`(REQ-[A-Z0-9-]+)`\s*\|", line)
+        match = re.match(r"^\|\s*`(REQ-[A-Z0-9]+-\d+)`\s*\|", line)
         if match:
-            req_ids.add(match.group(1))
-    return req_ids
+            req_id = match.group(1)
+            req_ids.add(req_id)
+            if "*(Deferred" in line:
+                deferred_req_ids.add(req_id)
+    return req_ids, deferred_req_ids
 
 
 def load_test_cases():
@@ -389,7 +393,7 @@ def main():
     args = parser.parse_args()
     update_baseline = bool(args.update_baseline)
 
-    valid_req_ids = load_requirement_ids()
+    valid_req_ids, deferred_req_ids = load_requirement_ids()
     test_cases = load_test_cases()
     code_map = scan_java_annotations()
     exec_results, class_counts, metadata = load_execution_report(
@@ -430,6 +434,14 @@ def main():
                 req_drifts.append(
                     f"{tc_id}: Java @TestCase requirementId={java_req!r} != CSV RequirementID={csv_req!r}"
                 )
+
+    csv_req_ids = {case.get("RequirementID", "").strip() for case in test_cases if case.get("RequirementID", "").strip()}
+    uncovered_reqs = sorted((valid_req_ids - deferred_req_ids) - csv_req_ids)
+    if uncovered_reqs:
+        req_drifts.extend(
+            f"{req_id}: Requirement in docs/requirements.md has no test case in docs/test-cases.csv"
+            for req_id in uncovered_reqs
+        )
 
     if mismatched_statuses:
         raise ValueError(f"CSV ExecutionStatus drift detected in docs/test-cases.csv: {mismatched_statuses}")

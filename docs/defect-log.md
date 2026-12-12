@@ -9,6 +9,7 @@
 | Defect ID | Type | Title | Severity | Priority | Status | Traceable Requirement |
 |---|---|---|---|---|---|---|
 | **DEF-001** | REAL | Public Storefront & Admin Intercepted by Cloudflare Turnstile Bot Challenge | Blocker | P1 | Open (Blocked by Env) | REQ-NFR-001, REQ-API-001 |
+| **DEF-A11Y-001** | REAL | Upstream Stock Storefront CSS WCAG 2.1 AA Color-Contrast Violations | Major | P2 | Open (Accepted Upstream Debt) | REQ-A11Y-001, REQ-A11Y-002 |
 | **DEF-002** | [SIMULATED] | Order Subtotal Currency Rounding Discrepancy on Fractional Discount Coupons | Major | P2 | Under Review | REQ-CART-008 |
 | **DEF-003** | [SIMULATED] | Address Line 2 Silent String Truncation Beyond 128 Characters in Customer Address Book | Minor | P3 | Ready for Retest | REQ-CUST-002 |
 
@@ -39,6 +40,27 @@
 
 ---
 
+### DEF-A11Y-001: Upstream Stock Storefront CSS WCAG 2.1 AA Color-Contrast Violations
+- **Type:** REAL / UPSTREAM THEME DEFECT (`RSK-012`)
+- **Component:** Storefront Stock Theme CSS (`nopcommerceteam/nopcommerce:4.90.8`)
+- **Severity:** Major (S2) | **Priority:** Medium (P2)
+- **Reported By:** QA Automation Lead
+- **Traceability:** `REQ-A11Y-001`, `REQ-A11Y-002`
+- **Affected Pages & Retained Axe Evidence:**
+  - `/` (`evidence/a11y/homepage-axe-results.json`): 15 `color-contrast` nodes (`serious`)
+  - `/register` (`evidence/a11y/register-page-axe-results.json`): 4 `color-contrast` nodes (`serious`)
+  - `/login` (`evidence/a11y/login-page-axe-results.json`): 5 `color-contrast` nodes (`serious`)
+  - `/cart` (`evidence/a11y/cart-page-axe-results.json`): 3 `color-contrast` nodes (`serious`)
+  - `/desktops` (`evidence/a11y/category-desktops-page-axe-results.json`): 13 `color-contrast` nodes (`serious`)
+- **Expected Result:**
+  - Normal text elements meet WCAG 2.1 Level AA minimum contrast ratio of 4.5:1 (`serious` impact rule `color-contrast` passes).
+- **Actual Result:**
+  - Stock nopCommerce theme renders white text (`#ffffff`) on `#4ab2f1` primary buttons/links at **2.35:1** contrast ratio (`serious` violation). Zero `critical` violations exist across all 5 scanned pages.
+- **Mitigation / Quality Gate Strategy:**
+  - Because storefront CSS resides inside the external upstream `nopcommerceteam/nopcommerce:4.90.8` image, default automated CI runs gate on `a11y.failOnImpact=critical` while retaining full violation JSONs. Run strict mode on demand with `mvn test -Pa11y -Da11y.failOnImpact=serious`.
+
+---
+
 ### DEF-002: [SIMULATED] Order Subtotal Currency Rounding Discrepancy on Fractional Discount Coupons
 - **Type:** [SIMULATED] (Demonstration Only)
 - **Component:** Shopping Cart Calculation Engine (`Nop.Services.Orders.OrderTotalCalculationService`)
@@ -53,7 +75,7 @@
   - Discount is rounded using Banker's Rounding (MidpointRounding.ToEven) to 2 decimal places: `$5,400.00 * 0.1575 = $850.50`, Order Subtotal = `$4,549.50`.
 - **Actual Result [SIMULATED]:**
   - Order subtotal displays `$4,549.49` due to floating point truncation prior to decimal quantization.
-- **Regression Test:** `CartTest.testApplyCouponCalculationAccuracy` (tagged `[SIMULATED]`).
+- **Regression Test:** `CartTest.testApplyCouponCalculationAccuracy` (illustrative `[SIMULATED]` test identifier; not implemented in `src/test/java/`).
 
 ---
 
@@ -73,4 +95,4 @@
   - Form validation informs user that Address 2 exceeds the 128-character limit, or preserves extended string without silent data loss.
 - **Actual Result [SIMULATED]:**
   - Form saves without client or server validation warning, but database cuts off characters past index 128 silently.
-- **Regression Test:** `CustomerAccountTest.testAddressLine2LengthValidation` (tagged `[SIMULATED]`).
+- **Regression Test:** `CustomerAccountTest.testAddressLine2LengthValidation` (illustrative `[SIMULATED]` test identifier; not implemented in `src/test/java/`).

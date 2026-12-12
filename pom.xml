@@ -27,6 +27,7 @@
         <jackson.version>2.14.1</jackson.version>
         <suiteFile>src/test/resources/suites/smoke.xml</suiteFile>
         <suiteXmlFile>${suiteFile}</suiteXmlFile>
+        <playwright.skipBrowserDownload>1</playwright.skipBrowserDownload>
     </properties>
 
     <dependencyManagement>
@@ -151,8 +152,10 @@
                     <useModulePath>false</useModulePath>
                     <systemPropertyVariables>
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
-                        <PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD>1</PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD>
                     </systemPropertyVariables>
+                    <environmentVariables>
+                        <PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD>${playwright.skipBrowserDownload}</PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD>
+                    </environmentVariables>
                 </configuration>
             </plugin>
 

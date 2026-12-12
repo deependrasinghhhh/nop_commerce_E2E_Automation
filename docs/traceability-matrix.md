@@ -1,20 +1,20 @@
 # Requirements Traceability Matrix (RTM)
 
-**Reconciliation Timestamp:** 2026-11-25 09:04:30 UTC
-**Execution Window:** 2026-11-25T09:03:07Z to 2026-11-25T09:04:30Z (83.00s)
+**Reconciliation Timestamp:** 2026-12-12 11:35:48 UTC
+**Execution Window:** 2026-12-12T11:34:34Z to 2026-12-12T11:35:48Z (74.00s)
 **Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)
 
 > **Evidence Notice:** Reconciled from `docs/test-cases.csv`, Java `@TestCase` annotations, and `evidence/surefire-reports/testng-results.xml`.
 
 ## 1. Traceability Summary
 
-- **Total Specified Test Cases:** 108
-- **Automated Test Methods (1:1 Mapped):** 63 (58.3%)
+- **Total Specified Test Cases:** 110
+- **Automated Test Methods (1:1 Mapped):** 63 (57.3%)
 - **Executed:** 63/63 automated methods (100.0%)
 - **Passed / Failed / Skipped:** 63 / 0 / 0 (100.0% pass rate of executed)
-- **Not Executed / Manual Scope:** 45
+- **Not Executed / Manual Scope:** 47
 
-The 63 automated methods are mapped from a 108-case catalog; this is not full coverage of all planned cases.
+The 63 automated methods are mapped from a 110-case catalog; this is not full coverage of all planned cases.
 **Performance evidence:** k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 112.89s, 1013 requests, p95 257.73 ms; not a browser checkout workload or current CI gate.
 
 ## 2. Granular Traceability Table
@@ -71,6 +71,7 @@ The 63 automated methods are mapped from a 108-case catalog; this is not full co
 | TC-CART-013 | REQ-CART-001 | UI | Add Gift Card with Valid Recipient Details | P2 | NO | Manual / Planned Scope | NOT RUN (Manual Scope) |
 | TC-CART-014 | REQ-CART-001 | UI | Add Gift Card with Missing Recipient Email | P2 | NO | Manual / Planned Scope | NOT RUN (Manual Scope) |
 | TC-CART-015 | REQ-CART-008 | UI | Apply Invalid Coupon Code Validation in Shopping Cart | P2 | YES | [CartTest#testApplyInvalidCouponCode](../src/test/java/com/qa/nopcommerce/tests/ui/CartTest.java) | PASS |
+| TC-CART-016 | REQ-CART-007 | UI | Estimate Shipping Calculation on Shopping Cart | P3 | NO | Manual / Planned Scope | NOT RUN (Manual Scope) |
 | TC-CHK-001 | REQ-CHK-001 | UI | Enforce Terms of Service Checkbox and Initiate Checkout | P1 | YES | [CheckoutTest#testCheckoutInitiation](../src/test/java/com/qa/nopcommerce/tests/ui/CheckoutTest.java) | PASS |
 | TC-CHK-002 | REQ-CHK-002 | UI | Initiate Guest Checkout and Verify Billing Address Form | P1 | YES | [CheckoutTest#testCheckoutBillingAddressForm](../src/test/java/com/qa/nopcommerce/tests/ui/CheckoutTest.java) | PASS |
 | TC-CHK-003 | REQ-CHK-003 | UI | Complete Billing Address Step with Valid Details | P1 | NO | Manual / Planned Scope | NOT RUN (Manual Scope) |
@@ -119,6 +120,7 @@ The 63 automated methods are mapped from a 108-case catalog; this is not full co
 | TC-DB-003 | REQ-DB-003 | DB | Verify Storefront Cart Item Persistence in Database | P2 | YES | [DatabaseVerificationTest#testCartItemPersistenceInDatabase](../src/test/java/com/qa/nopcommerce/tests/db/DatabaseVerificationTest.java) | PASS |
 | TC-DB-004 | REQ-DB-006 | DB | Verify Database Connection Health & Query Execution | P2 | YES | [DatabaseVerificationTest#testDatabaseConnectionHealth](../src/test/java/com/qa/nopcommerce/tests/db/DatabaseVerificationTest.java) | PASS |
 | TC-DB-005 | REQ-DB-005 | DB | Verify Customer Address Record Persistence | P2 | NO | Manual / Planned Scope | NOT RUN (Manual Scope) |
+| TC-DB-006 | REQ-DB-004 | DB | Verify Product Inventory & Stock Consistency in Database | P2 | NO | Manual / Planned Scope | NOT RUN (Manual Scope) |
 | TC-A11Y-001 | REQ-A11Y-001 | A11Y | Storefront Home Page Automated Accessibility Scan | P2 | YES | [AccessibilityTest#testHomePageAccessibility](../src/test/java/com/qa/nopcommerce/tests/a11y/AccessibilityTest.java) | PASS |
 | TC-A11Y-002 | REQ-A11Y-001 | A11Y | Registration Page Automated Accessibility Scan | P2 | YES | [AccessibilityTest#testRegisterPageAccessibility](../src/test/java/com/qa/nopcommerce/tests/a11y/AccessibilityTest.java) | PASS |
 | TC-A11Y-003 | REQ-A11Y-001 | A11Y | Login Page Automated Accessibility Scan | P2 | YES | [AccessibilityTest#testLoginPageAccessibility](../src/test/java/com/qa/nopcommerce/tests/a11y/AccessibilityTest.java) | PASS |

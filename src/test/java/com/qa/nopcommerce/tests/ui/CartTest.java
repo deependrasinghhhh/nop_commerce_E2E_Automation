@@ -104,18 +104,23 @@ public class CartTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Verify removing item from shopping cart displays empty cart state")
     public void testRemoveItemFromCart() {
-        navigateTo(TEST_PRODUCT_SLUG);
-        ProductDetailsPage productPage = new ProductDetailsPage(getPage());
-        productPage.clickAddToCart();
-        Assert.assertTrue(productPage.isNotificationBannerVisible(), "Expected notification banner");
+        runWithCleanup("remove item from cart cleanup", () -> {
+            navigateTo(TEST_PRODUCT_SLUG);
+            ProductDetailsPage productPage = new ProductDetailsPage(getPage());
+            productPage.clickAddToCart();
+            Assert.assertTrue(productPage.isNotificationBannerVisible(), "Expected notification banner");
 
-        navigateTo("/cart");
-        CartPage cartPage = new CartPage(getPage());
-        Assert.assertTrue(cartPage.hasCartItemCount(1), "Expected 1 item in cart");
+            navigateTo("/cart");
+            CartPage cartPage = new CartPage(getPage());
+            Assert.assertTrue(cartPage.hasCartItemCount(1), "Expected 1 item in cart");
 
-        cartPage.removeItem(0);
-        Assert.assertTrue(cartPage.getEmptyCartText().contains("Your Shopping Cart is empty!"),
-                "Expected empty cart message");
+            cartPage.removeItem(0);
+            Assert.assertTrue(cartPage.getEmptyCartText().contains("Your Shopping Cart is empty!"),
+                    "Expected empty cart message");
+        }, () -> {
+            navigateTo("/cart");
+            new CartPage(getPage()).clearCart();
+        });
     }
 
     @Test(groups = {"ui", "cart", "wishlist"})
@@ -197,7 +202,7 @@ public class CartTest extends BaseTest {
             AdminLoginPage adminLogin = new AdminLoginPage(getPage());
             adminLogin.login(ConfigReader.getAdminEmail(), ConfigReader.getAdminPassword());
 
-            navigateTo("/Admin/Discount/Create");
+            navigateTo(ConfigReader.getAdminUrl() + "/Discount/Create");
             AdminDiscountPage discountPage = new AdminDiscountPage(getPage());
             discountPage.createPercentageDiscount(discountName, 10, isolatedCouponCode);
             Assert.assertTrue(discountPage.isDiscountCreatedSuccessfully(),

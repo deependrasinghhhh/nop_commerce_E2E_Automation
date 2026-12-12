@@ -26,6 +26,7 @@ pipeline {
     }
 
     environment {
+        CI = 'true'
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = '0'
         BASE_URL = 'http://nopcommerce_web'
         ADMIN_URL = 'http://nopcommerce_web/Admin'
@@ -154,7 +155,8 @@ pipeline {
                                 -DthreadCount="${THREAD_COUNT}" \
                                 -DbaseUrl="${BASE_URL}" \
                                 -DadminUrl="${ADMIN_URL}" \
-                                -DdbHost="${DB_HOST}"
+                                -DdbHost="${DB_HOST}" \
+                                -Ddb.failIfUnavailable=true
                         ''')
                     }
                 }

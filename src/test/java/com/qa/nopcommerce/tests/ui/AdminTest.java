@@ -66,7 +66,7 @@ public class AdminTest extends BaseTest {
     @Description("Verify admin can access catalog product list page and search products")
     public void testAdminCatalogProductsPage() {
         loginAsAdmin();
-        navigateTo("/Admin/Product/List");
+        navigateTo(ConfigReader.getAdminUrl() + "/Product/List");
 
         PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*Product/List.*"));
         AdminProductListPage productListPage = new AdminProductListPage(getPage());
@@ -84,7 +84,7 @@ public class AdminTest extends BaseTest {
     @Description("Verify admin can access sales orders list page")
     public void testAdminSalesOrdersPage() {
         loginAsAdmin();
-        navigateTo("/Admin/Order/List");
+        navigateTo(ConfigReader.getAdminUrl() + "/Order/List");
 
         PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*Order/List.*"));
         AdminOrderListPage orderListPage = new AdminOrderListPage(getPage());
@@ -98,7 +98,7 @@ public class AdminTest extends BaseTest {
     @Description("Verify admin catalog category list page renders")
     public void testAdminCatalogCategoriesPage() {
         loginAsAdmin();
-        navigateTo("/Admin/Category/List");
+        navigateTo(ConfigReader.getAdminUrl() + "/Category/List");
 
         PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*Category/List.*"));
         AdminCategoryListPage categoryListPage = new AdminCategoryListPage(getPage());
@@ -112,7 +112,7 @@ public class AdminTest extends BaseTest {
     @Description("Verify admin can access customer accounts list page")
     public void testAdminCustomersPage() {
         loginAsAdmin();
-        navigateTo("/Admin/Customer/List");
+        navigateTo(ConfigReader.getAdminUrl() + "/Customer/List");
 
         PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*Customer/List.*"));
         AdminCustomerListPage customerListPage = new AdminCustomerListPage(getPage());

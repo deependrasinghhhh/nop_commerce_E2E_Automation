@@ -132,7 +132,8 @@ public class ProductDetailsPage extends BasePage {
     }
 
     public String getReviewResultNotificationText() {
-        return getText(reviewResultNotification);
+        waitForVisible(reviewResultNotification);
+        return getOptionalText(reviewResultNotification);
     }
 
     public boolean isReviewPresent(String reviewTitle) {
@@ -140,6 +141,7 @@ public class ProductDetailsPage extends BasePage {
     }
 
     public String getReviewValidationErrorText() {
-        return getText(reviewValidationError);
+        waitForVisible(reviewValidationError);
+        return getOptionalText(reviewValidationError);
     }
 }

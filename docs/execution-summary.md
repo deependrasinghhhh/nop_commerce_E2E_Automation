@@ -1,7 +1,7 @@
 # Test Execution Summary
 
-**Reconciled Run Timestamp:** 2026-11-25 09:04:30 UTC
-**Execution Window:** 2026-11-25T09:03:07Z to 2026-11-25T09:04:30Z (83.00s)
+**Reconciled Run Timestamp:** 2026-12-12 11:35:48 UTC
+**Execution Window:** 2026-12-12T11:34:34Z to 2026-12-12T11:35:48Z (74.00s)
 **Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)
 **Stack:** Java 21 | Playwright Java 1.49.0 | TestNG 7.10.2 | Allure 2.29.0 | Axe Playwright 4.6.0 | k6 v0.54.0
 
@@ -9,13 +9,13 @@
 
 | Metric | Count | Percentage |
 |---|---:|---:|
-| Total Specified Test Cases | 108 | 100.0% |
-| Automated Test Methods | 63 | 58.3% of catalog |
+| Total Specified Test Cases | 110 | 100.0% |
+| Automated Test Methods | 63 | 57.3% of catalog |
 | Executed Automated Methods | 63 | 100.0% of automated |
 | Passed | 63 | 100.0% of executed |
 | Failed | 0 | 0.0% of executed |
 | Skipped | 0 | 0.0% of executed |
-| Not Executed / Manual Scope | 45 | 41.7% of catalog |
+| Not Executed / Manual Scope | 47 | 42.7% of catalog |
 
 ## 2. Test Class Results
 
@@ -35,7 +35,7 @@
 
 ## 3. Scope and Gate Notes
 
-The 63 automated methods are mapped from a 108-case catalog; the remaining catalog cases are not automated and this run does not represent 100% planned-case coverage.
+The 63 automated methods are mapped from a 110-case catalog; the remaining catalog cases are not automated and this run does not represent 100% planned-case coverage.
 GitHub Actions runs the smoke and API suites, not every UI, database, accessibility, and NFR test.
 A successful Jenkins dispatch confirms request acceptance only; the downstream Jenkins build result must be checked separately.
 The axe scan threshold defaults to critical impact; critical findings fail the scan. Strict audits can be run with -Da11y.failOnImpact=serious.

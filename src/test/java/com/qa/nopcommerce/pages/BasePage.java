@@ -3,6 +3,9 @@ package com.qa.nopcommerce.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
+import com.microsoft.playwright.Response;
+import com.microsoft.playwright.options.SelectOption;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import com.qa.nopcommerce.config.ConfigReader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -164,5 +167,55 @@ public abstract class BasePage {
 
     protected int getCount(Locator locator) {
         return locator.count();
+    }
+
+    protected void selectCountryIfChanged(Locator countryDropdown, String countryLabel, boolean waitForStatesXhr) {
+        Locator checkedOption = countryDropdown.locator("option:checked");
+        String currentCountry = checkedOption.count() > 0 ? checkedOption.first().innerText().trim() : "";
+        if (countryLabel.equalsIgnoreCase(currentCountry)) {
+            return;
+        }
+
+        if (waitForStatesXhr) {
+            Response statesResponse = page.waitForResponse(
+                    response -> response.url().contains("/country/getstatesbycountryid") && response.ok(),
+                    () -> countryDropdown.selectOption(new SelectOption().setLabel(countryLabel)));
+            String responseFailure = statesResponse.finished();
+            if (responseFailure != null) {
+                throw new IllegalStateException(
+                        "Could not load state/province options for " + countryLabel + ": " + responseFailure);
+            }
+        } else {
+            countryDropdown.selectOption(new SelectOption().setLabel(countryLabel));
+        }
+
+        Locator loadingProgress = page.locator("#states-loading-progress");
+        if (loadingProgress.count() > 0) {
+            loadingProgress.first().waitFor(new Locator.WaitForOptions()
+                    .setState(WaitForSelectorState.HIDDEN)
+                    .setTimeout(15_000));
+        }
+    }
+
+    protected void selectExactStateOption(Locator stateDropdown, String stateSelectCssSelector, String stateLabel) {
+        if (stateLabel == null || stateLabel.isBlank()) {
+            throw new IllegalArgumentException("A state/province label is required for this address.");
+        }
+
+        page.waitForFunction(
+                "args => { const select = document.querySelector(args.selector); " +
+                        "return select && Array.from(select.options).some(option => option.textContent.trim() === args.state); }",
+                java.util.Map.of("selector", stateSelectCssSelector, "state", stateLabel),
+                new Page.WaitForFunctionOptions().setTimeout(15_000));
+
+        stateDropdown.selectOption(new SelectOption().setLabel(stateLabel));
+
+        page.waitForFunction(
+                "args => { const select = document.querySelector(args.selector); " +
+                        "return select && select.selectedOptions.length === 1 && " +
+                        "select.selectedOptions[0].textContent.trim() === args.state && " +
+                        "select.value !== '' && select.value !== '0'; }",
+                java.util.Map.of("selector", stateSelectCssSelector, "state", stateLabel),
+                new Page.WaitForFunctionOptions().setTimeout(15_000));
     }
 }

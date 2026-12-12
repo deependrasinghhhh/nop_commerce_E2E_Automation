@@ -27,14 +27,14 @@ This Test Strategy defines the architectural approach, quality gates, execution 
 
 ```
              / \
-            /   \      Accessibility (Axe-core) & Performance (k6)
-           / A11Y\     ~5-10 Scenarios (WCAG 2.1 AA & route latency)
+            /   \      Accessibility (Axe-core), NFR & Performance (k6)
+           / A11Y\     9 Automated (5 A11y + 4 NFR) + k6 HTTP Benchmark
           /-------\
          /   UI    \   End-to-End & Regression UI Tests (Playwright Java)
-        /   TESTS   \  ~50-65 Scenarios (Storefront, Cart, Checkout, Admin)
+        /   TESTS   \  44 Automated (41 UI + 3 Smoke Gate)
        /-------------\
       / HTTP & DB INT \ HTTP Protocol Health + Direct MSSQL Validations
-     /-----------------\ ~25-35 Scenarios (Route checks, tokens, DB queries)
+     /-----------------\ 10 Automated (6 API Probes + 4 JDBC DB Checks)
 ```
 
 | Layer | Primary Tool | Target Scope | Execution Frequency |
@@ -88,7 +88,7 @@ public class PlaywrightFactory {
    * Real Execution Summary (Pass / Fail / Skipped / Not Run)
    * Real Requirements Traceability Matrix (RTM) coverage percentages
 3. **Artifact Retention Policy:**  
-   All run logs, Surefire XMLs, Allure result bundles, failure screenshots, and Playwright zip traces are persisted in `evidence/`.
+   Sanitized Surefire XML/HTML reports (`evidence/surefire-reports/`), axe-core JSONs (`evidence/a11y/`), and k6 summaries (`evidence/performance/`) are retained in Git; transient build outputs (`target/`), Allure results, failure screenshots (`evidence/failures/`), and Playwright zip traces (`evidence/traces/`) are generated locally/in CI and git-ignored.
 
 ---
 

@@ -156,9 +156,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{adminUrl}}/login",
-          "host": ["{{adminUrl}}"],
-          "path": ["login"]
+          "raw": "{{baseUrl}}/Admin",
+          "host": ["{{baseUrl}}"],
+          "path": ["Admin"]
         }
       },
       "event": [
