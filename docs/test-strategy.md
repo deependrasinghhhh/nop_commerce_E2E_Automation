@@ -4,7 +4,8 @@
 > **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)  
 > **Technology Stack:** Java 21 · Playwright Java 1.49.0 · TestNG 7.10.2 · Maven · Docker (MSSQL 2022)
 > **Sign-off / Governance:** Self-assessed by the project author acting as QA Lead. No other reviewer or external stakeholder was involved.  
-> **Base Evaluation Date:** 2026-11-25
+> **Base Evaluation Date:** 2026-12-19  
+> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)
 
 ---
 
@@ -137,7 +138,7 @@ public class PlaywrightFactory {
 
 ## 8. Current Coverage, CI, and Known Findings
 
-The test catalog contains **108 cases**, of which **63 automated methods** currently have `@TestCase` mappings (58.3% catalog automation). This is not 100% coverage of the planned catalog; the remaining cases are unautomated/manual scope. Execution counts are generated from TestNG reports and verified/reconciled by `scripts/reconcile_rtm.py`.
+The test catalog contains **110 cases** (`docs/test-cases.csv` / `docs/test-cases.md`), of which **63 automated methods** currently have `@TestCase` mappings (**57.3%** catalog automation). This is not 100% coverage of the planned catalog; the remaining **47** cases are manual/planned scope distributed across the 4-member team in Jira (`NOPQA`) for execution and TCM upload. Execution counts are generated from TestNG reports and verified/reconciled by `scripts/reconcile_rtm.py`.
 
 The GitHub Actions workflow runs the selected smoke suite and a separate API suite (`--verify-only` RTM check). It does not execute the full UI regression, database, accessibility, or NFR suites. A green dispatch workflow for Jenkins confirms only that Jenkins accepted the build request; it does not wait for or verify the downstream test result.
 

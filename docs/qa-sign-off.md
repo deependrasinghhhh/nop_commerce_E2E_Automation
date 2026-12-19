@@ -21,7 +21,7 @@ The latest full regression execution was reconciled directly from TestNG output 
 
 - **Automated Scope**: Exactly **63 automated test methods** mapped across 10 functional and non-functional requirements domains.
 - **Execution Pass Rate**: **63/63 Passed (100.0%)**, 0 Failed, 0 Skipped across all tiers (Smoke, Auth, Catalog, Cart, Checkout, Customer Account, Admin, API Probing, Database Persistence, Accessibility Scans, and NFR Performance/Responsive SLAs).
-- **Test Catalog Coverage**: The comprehensive test catalog contains 108 cases (`docs/test-cases.csv`); 63 automated methods are actively implemented and passing (58.3% of full planned lifecycle; 100% of automated scope).
+- **Test Catalog Coverage**: The comprehensive test catalog contains 110 cases (`docs/test-cases.csv` / `docs/test-cases.md`); 63 automated methods are actively implemented and passing (57.3% of full planned lifecycle; 100% of automated scope). Remaining 47 planned manual cases and real defect tracking (`DEF-A11Y-001` → `NOPQA-59`, `DEF-001` → `NOPQA-60`) are organized in Jira project `NOPQA`.
 
 The automation architecture utilizes `PlaywrightFactory` with `ThreadLocal` browser and page contexts to ensure total thread safety during multi-browser parallel execution (`thread-count="2"`). Page objects encapsulate intent-revealing actions and auto-wait assertions with zero arbitrary `Thread.sleep()` delays.
 

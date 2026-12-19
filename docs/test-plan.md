@@ -4,7 +4,8 @@
 > **Release Target:** nopCommerce 4.90.8 (.NET 9, Docker Image: `nopcommerceteam/nopcommerce:4.90.8`)  
 > **Target Database:** Microsoft SQL Server 2022 (`mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04`)  
 > **Author & Approver:** Project Author acting as QA Lead (Self-assessed; no other reviewer was involved).  
-> **Last Reviewed:** November 2026  
+> **Last Reviewed:** 2026-12-19  
+> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)  
 
 ---
 
@@ -20,9 +21,21 @@ This Master Test Plan operationalizes the quality assurance mandate for the nopC
 
 ---
 
-## 2. Features Under Test
+## 2. Features Under Test & Team Module Distribution
 
-### 2.1 In-Scope Features (Grounded in Verified AUT)
+### 2.1 4-Member Module Ownership (Jira `NOPQA`)
+
+| Member / Role | Assigned Modules | Jira Epics | Automated | Planned (Manual) | Total Cases |
+|---|---|---|---:|---:|---:|
+| **Deependra Singh (Lead)** | `AUTH` (15), `API` (10), Framework & CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | 15 | 10 | **25** |
+| **Member 2** *(pending invite)* | `CAT` (20), `ADM` (8) | `NOPQA-23`, `NOPQA-28` | 17 | 11 | **28** |
+| **Member 3** *(pending invite)* | `CART` (16), `DB` (6), `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | 17 | 11 | **28** |
+| **Member 4** *(pending invite)* | `CHK` (15), `CUST` (10), `NFR` (4) | `NOPQA-41`, `NOPQA-46` | 14 | 15 | **29** |
+| **Total** | **10 Modules (110 Cases)** | **10 Epics** | **63** | **47** | **110** |
+
+*All tickets are currently assigned to the QA Lead in Jira with `owner-lead` / `owner-member-2` / `owner-member-3` / `owner-member-4` labels (`NOPQA-58`) for one-step reassignment once teammates accept Jira invites. Test cases are prepared in `docs/test-cases.csv` / `docs/test-cases.md` for upload into the team's TCM tool (recommended: Qase Free, up to 4 users).*
+
+### 2.2 In-Scope Features (Grounded in Verified AUT)
 
 | Module / Area | Test Types | Key Requirements Covered |
 |---|---|---|
@@ -37,7 +50,7 @@ This Master Test Plan operationalizes the quality assurance mandate for the nopC
 | **Accessibility Compliance** | Deque axe-core Playwright | `REQ-A11Y-001`, `002` |
 | **Performance Latency** | k6 Load Script | `REQ-NFR-003` |
 
-### 2.2 Features Excluded from Testing (With Real Rationales)
+### 2.3 Features Excluded from Testing (With Real Rationales)
 * **REST API Endpoints:** Excluded because core nopCommerce does not bundle a REST API (requires commercial paid Web API plugin).
 * **Live Payment Gateway Gateways:** Excluded to prevent external charges and sandbox flakiness; tests use built-in "Check / Money Order".
 * **Outbound Email Transmission:** Excluded because external SMTP servers are not provisioned; form submissions verify UI success prompts and database logs.
@@ -103,6 +116,7 @@ To avoid known Maven/Surefire group filtering friction (`-Dgroups` vs `suiteXmlF
 | Surefire XML Execution Reports | `evidence/surefire-reports/testng-results.xml` | Retained execution artifact |
 | Failure Evidence (Screenshots/Traces)| `evidence/failures/`, `evidence/traces/` | Persisted on test failure (git-ignored) |
 | k6 Performance Summary | `evidence/performance/k6-summary.json` | Machine-generated benchmark |
+| Defect Log & Jira Tracking | `docs/defect-log.md`, Jira `NOPQA` (`NOPQA-59`, `NOPQA-60`) | Real defects tracked transparently |
 | Final Test Closure & Sign-off | `docs/test-closure-report.md` | Self-assessed summary |
 
 ---

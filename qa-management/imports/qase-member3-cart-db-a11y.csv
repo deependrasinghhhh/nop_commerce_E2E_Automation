@@ -1,0 +1,77 @@
+title,description,preconditions,steps_actions,steps_result,priority,severity,type,behavior,automation,suite,status,tags
+[TC-CART-001] Add Simple Product to Cart from PDP,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product available,"1. Navigate to /apple-icam
+2. click Add to cart
+3. clear cart in finally",Green notification banner confirms 'The product has been added to your shopping cart',high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-001,REQ-CART-001,owner-member-3,NOPQA-31"
+[TC-CART-002] Add Product to Cart with Required Attributes,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Configurable product '/build-your-own-computer' present,"1. Select mandatory RAM/HDD attributes on PDP
+2. click Add to cart",Product is added with chosen configuration and notification banner displays,high,critical,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-002,REQ-CART-001,owner-member-3,NOPQA-31"
+[TC-CART-003] Add Product to Cart with Missing Required Attribute,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Configurable product '/build-your-own-computer' present,"1. Navigate to /build-your-own-computer
+2. leave required dropdown unselected
+3. click Add to cart",Validation error notification prompts user to select required attributes,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-003,REQ-CART-001,owner-member-3,NOPQA-31"
+[TC-CART-004] View Shopping Cart Table & Verify Added Item,Requirement: REQ-CART-002 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product available,"1. Add /apple-icam to cart
+2. navigate to /cart
+3. clear cart in finally",Cart table displays 1 item and checkout button is visible,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-004,REQ-CART-002,owner-member-3,NOPQA-31"
+[TC-CART-005] Verify Flyout Mini-Cart Contents on Hover,Requirement: REQ-CART-002 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Product present in shopping cart,Hover over #topcartlink header element from storefront page,Flyout mini-cart opens displaying item name; quantity; and subtotal,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-005,REQ-CART-002,owner-member-3,NOPQA-31"
+[TC-CART-006] Update Cart Item Quantity and Recalculate Subtotal,Requirement: REQ-CART-003 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product added to cart,"1. Navigate to /cart
+2. record initial subtotal
+3. update line item quantity to 3 via #updatecart",Cart updates item quantity to 3; subtotal triples accurately; clears in cleanup,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-006,REQ-CART-003,owner-member-3,NOPQA-31"
+[TC-CART-007] Remove Item from Shopping Cart and Verify Empty State,Requirement: REQ-CART-004 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product added to cart,"1. Navigate to /cart
+2. click remove button for row 0",Item is removed and cart renders 'Your Shopping Cart is empty!',high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-007,REQ-CART-004,owner-member-3,NOPQA-31"
+[TC-CART-008] Empty Shopping Cart State Display,Requirement: REQ-CART-004 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Fresh browser session with empty cart,Navigate to /cart without adding any products,'Your Shopping Cart is empty!' message is rendered without errors,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-008,REQ-CART-004,owner-member-3,NOPQA-31"
+[TC-CART-009] Add Product to Wishlist from PDP and Verify Counter Increment,Requirement: REQ-CART-005 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Empty wishlist precondition,"1. Clear wishlist
+2. open /apple-icam
+3. set qty 1
+4. add to wishlist
+5. open /wishlist
+6. clear in finally",Wishlist header counter shows '(1)' and Apple iCam appears on /wishlist,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-009,REQ-CART-005,owner-member-3,NOPQA-31"
+[TC-CART-010] Verify Wishlist Sharing URL Page Rendering,Requirement: REQ-CART-005 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Item present in customer wishlist,"1. Open /wishlist
+2. copy public wishlist sharing URL
+3. visit link in fresh context",Shared wishlist page renders wishlist items in read-only mode,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-010,REQ-CART-005,owner-member-3,NOPQA-31"
+[TC-CART-011] Move Item from Wishlist to Shopping Cart,Requirement: REQ-CART-006 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' added to wishlist,"1. Open /wishlist
+2. check Add to cart for Apple iCam and submit
+3. visit /wishlist
+4. clean up in finally",Redirects to /cart containing Apple iCam and wishlist shows 'The wishlist is empty!',high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-011,REQ-CART-006,owner-member-3,NOPQA-31"
+[TC-CART-012] Apply Valid Discount Coupon Code in Shopping Cart,Requirement: REQ-CART-008 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Admin credentials valid; seeded product available,"1. Create unique percentage discount coupon in /Admin/Discount/Create
+2. clear Admin cookies to isolate guest cart session
+3. add /apple-icam and apply coupon on /cart
+4. clean up cart & DB coupon",Coupon banner shows 'The coupon code was applied'; discount row visible; order total decreases,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-012,REQ-CART-008,owner-member-3,NOPQA-31"
+[TC-CART-013] Add Gift Card with Valid Recipient Details,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Virtual gift card product present,"1. Open gift card PDP
+2. fill recipient name/email and sender details
+3. click Add to cart",Gift card is added to cart with entered personalization details,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-013,REQ-CART-001,owner-member-3,NOPQA-31"
+[TC-CART-014] Add Gift Card with Missing Recipient Email,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Virtual gift card product present,"1. Open gift card PDP
+2. omit recipient email
+3. click Add to cart",Inline/banner validation error requires recipient email before adding,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-014,REQ-CART-001,owner-member-3,NOPQA-31"
+[TC-CART-015] Apply Invalid Coupon Code Validation in Shopping Cart,Requirement: REQ-CART-008 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' added to cart,"1. Add /apple-icam
+2. visit /cart
+3. submit coupon 'INVALID_DISCOUNT_CODE_999'
+4. clear in cleanup",Coupon validation error message banner is displayed on cart page,medium,normal,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-015,REQ-CART-008,owner-member-3,NOPQA-31"
+[TC-CART-016] Estimate Shipping Calculation on Shopping Cart,Requirement: REQ-CART-007 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Seeded shippable product added to cart,"1. Navigate to /cart
+2. open Estimate Shipping panel
+3. enter Country/State/Zip and click Estimate shipping",Estimated shipping methods and fee calculations render cleanly,low,minor,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-016,REQ-CART-007,owner-member-3,NOPQA-31"
+[TC-DB-001] Verify Customer Persistence in Database,Requirement: REQ-DB-001 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable & DB credentials set,Query Customer table via DatabaseManager.customerExists(adminEmail),Returns true confirming configured admin record is active (Deleted = 0),high,critical,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-001,REQ-DB-001,owner-member-3,NOPQA-36"
+[TC-DB-002] Verify Active Order and Order Item Rows in Seeded Database,Requirement: REQ-DB-002 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable with baseline seed,Execute SQL joining [Order] and [OrderItem] where Deleted = 0,At least one non-deleted order joins to a persisted OrderItem row,high,critical,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-002,REQ-DB-002,owner-member-3,NOPQA-36"
+[TC-DB-003] Verify Storefront Cart Item Persistence in Database,Requirement: REQ-DB-003 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container & storefront active,"1. Register unique customer via UI
+2. add /apple-icam
+3. query ShoppingCartItem count and Quantity for ShoppingCartTypeId=1 and apple-icam
+4. clean up",ShoppingCartItem row count increases from 0 to 1 with Quantity=1 for apple-icam and ShoppingCartTypeId=1,medium,normal,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-003,REQ-DB-003,owner-member-3,NOPQA-36"
+[TC-DB-004] Verify Database Connection Health & Query Execution,Requirement: REQ-DB-006 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable via HikariCP,"1. Open JDBC connection from DatabaseManager pool
+2. run SELECT 1",Connection is open; ResultSet returns row with scalar value 1,medium,normal,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-004,REQ-DB-006,owner-member-3,NOPQA-36"
+[TC-DB-005] Verify Customer Address Record Persistence,Requirement: REQ-DB-005 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Planned,Isolated customer adds address via UI,"1. Create address on /customer/addresses
+2. query Address & CustomerAddresses tables",Persisted Address row matches entered street and postal code,medium,normal,functional,positive,to-be-automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-005,REQ-DB-005,owner-member-3,NOPQA-36"
+[TC-DB-006] Verify Product Inventory & Stock Consistency in Database,Requirement: REQ-DB-004 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Planned,MSSQL container reachable with seeded catalog,Query [Product] StockQuantity and ManageInventoryMethodId against UI availability for seeded product,Database stock quantity matches UI stock availability status,medium,normal,functional,positive,to-be-automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-006,REQ-DB-004,owner-member-3,NOPQA-36"
+[TC-A11Y-001] Storefront Home Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront root reachable; a11y threshold configured,"1. Navigate to /
+2. execute AxeBuilder with wcag2a/wcag2aa tags
+3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-001,REQ-A11Y-001,owner-member-3,NOPQA-36"
+[TC-A11Y-002] Registration Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /register reachable; a11y threshold configured,"1. Navigate to /register
+2. run AxeBuilder WCAG 2.1 AA scan
+3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-002,REQ-A11Y-001,owner-member-3,NOPQA-36"
+[TC-A11Y-003] Login Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /login reachable; a11y threshold configured,"1. Navigate to /login
+2. run AxeBuilder WCAG 2.1 AA scan
+3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-003,REQ-A11Y-001,owner-member-3,NOPQA-36"
+[TC-A11Y-004] Shopping Cart Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /cart reachable; a11y threshold configured,"1. Navigate to /cart
+2. run AxeBuilder WCAG 2.1 AA scan
+3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-004,REQ-A11Y-001,owner-member-3,NOPQA-36"
+[TC-A11Y-005] Category Desktops Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /desktops reachable; a11y threshold configured,"1. Navigate to /desktops
+2. run AxeBuilder WCAG 2.1 AA scan
+3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-005,REQ-A11Y-001,owner-member-3,NOPQA-36"
+[TC-A11Y-006] Checkout Billing Step Accessibility Scan,Requirement: REQ-A11Y-002 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Planned,Guest checkout billing step open,"1. Navigate to checkout billing form
+2. run AxeBuilder WCAG 2.1 AA scan",Zero critical violations on checkout form controls and labels,medium,normal,accessibility,positive,to-be-automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-006,REQ-A11Y-002,owner-member-3,NOPQA-36"
