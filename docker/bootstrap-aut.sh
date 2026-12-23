@@ -68,6 +68,7 @@ case "$exists" in
     0)
         (cd docker/seed && sha256sum -c nopcommerce_baseline.sha256)
         sql "RESTORE DATABASE [nopcommerce_db] FROM DISK = '/docker-seed/nopcommerce_baseline.bak' WITH MOVE 'nopcommerce_db' TO '/var/opt/mssql/data/nopcommerce_db.mdf', MOVE 'nopcommerce_db_log' TO '/var/opt/mssql/data/nopcommerce_db_log.ldf'"
+        sql "USE nopcommerce_db; $(cat docker/seed/disable-mail.sql)"
         ;;
     1) echo "Checking existing database without replacing it." ;;
     *) echo "Cannot establish database state." >&2; exit 1 ;;

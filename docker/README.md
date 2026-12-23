@@ -55,3 +55,5 @@ The runner accepts loopback port 5000 or the internal `nopcommerce_web` service.
 ## Seed maintenance
 
 Record the source version, schema, synthetic data review and checksum for every seed revision. Store only an independently reviewed disposable database. To initialize a replacement, install the pinned store with sample products and an administrator in a separate empty deployment. Set the same test admin in CI, verify offline payments and Ground shipping, remove non-test data and outbound integrations, take a SQL backup with checksum and verify it with RESTORE VERIFYONLY. Update the digest file and run the regression in a clean environment. The bundled backup predates this procedure. See [security guidance](../SECURITY.md).
+
+On a fresh restore, bootstrap applies `docker/seed/disable-mail.sql` before starting the storefront. The script disables the queued mail task and replaces SMTP settings on the disposable copy. It leaves existing databases intact. Run `bash scripts/review-seed.sh` to check a backup offline. Review any failed restore before attempting to reuse the volume.
