@@ -132,7 +132,7 @@ public class ProductDetailsPage extends BasePage {
     }
 
     public String getReviewResultNotificationText() {
-        waitForVisible(reviewResultNotification);
+        requireReady(waitForVisible(reviewResultNotification), "reviewResultNotification");
         return getOptionalText(reviewResultNotification);
     }
 
@@ -141,7 +141,7 @@ public class ProductDetailsPage extends BasePage {
     }
 
     public String getReviewValidationErrorText() {
-        waitForVisible(reviewValidationError);
+        requireReady(waitForVisible(reviewValidationError), "reviewValidationError");
         return getOptionalText(reviewValidationError);
     }
 }

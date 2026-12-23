@@ -13,9 +13,9 @@ if (!RAW_BASE_URL) {
     );
 }
 
-if (/demo\.nopcommerce\.com/i.test(RAW_BASE_URL)) {
+if (!/^http:\/\/(?:(?:localhost|127\.0\.0\.1):5000|nopcommerce_web)\/?$/.test(RAW_BASE_URL)) {
     throw new Error(
-        `Refusing to execute load test against shared public demo (${RAW_BASE_URL}). ` +
+        `Refusing to execute load test outside the local QA stack (${RAW_BASE_URL}). ` +
         'Point BASE_URL to a dedicated, isolated nopCommerce test container.'
     );
 }
@@ -26,10 +26,11 @@ export const options = {
     stages: [
         { duration: '30s', target: 10 }, // Ramp-up to 10 VUs
         { duration: '1m', target: 25 },  // Ramp-up to 25 peak VUs
+        { duration: '1m', target: 25 }, // Sustained load after ramp-up
         { duration: '20s', target: 0 },  // Ramp-down to 0 VUs
     ],
     thresholds: {
-        http_req_duration: ['p(95)<2500'], // 95% of requests must complete under 2.5s
+        http_req_duration: ['med<1500', 'p(95)<2500'], // 95% of requests must complete under 2.5s
         http_req_failed: ['rate<0.01'],   // Error rate must remain under 1%
         checks: ['rate>0.99'],            // At least 99% of content assertions must pass
     },
@@ -102,8 +103,8 @@ export function handleSummary(data) {
     const passedReqs = totalHttpReqs - failedReqs;
     const durationSeconds = data.state && typeof data.state.testRunDurationMs === 'number'
         ? Number((data.state.testRunDurationMs / 1000).toFixed(2))
-        : 110;
-    const vusPeak = data.metrics.vus_max ? data.metrics.vus_max.values.max : 25;
+        : null;
+    const vusPeak = data.metrics.vus ? data.metrics.vus.values.max : null;
 
     const p95Ms = data.metrics.http_req_duration
         ? Number(data.metrics.http_req_duration.values['p(95)'].toFixed(2))
@@ -117,7 +118,7 @@ export function handleSummary(data) {
 
     const summaryPayload = {
         benchmark_metadata: {
-            tool: 'k6 v0.54.0',
+            tool: 'k6 ' + (__ENV.K6_VERSION || 'version unrecorded'),
             target_aut: 'nopCommerce 4.90.8 (.NET 9)',
             target_base_url: BASE_URL,
             scenario: 'Storefront Browse & Search Load Test (4 requests/iteration + 1 setup probe)',
@@ -156,6 +157,10 @@ export function handleSummary(data) {
             },
         },
         thresholds: {
+            'http_req_duration:med<1500': {
+                ok: Boolean(data.metrics.http_req_duration && data.metrics.http_req_duration.values.med < 1500),
+                actual_value_ms: data.metrics.http_req_duration ? data.metrics.http_req_duration.values.med : null,
+            },
             'http_req_duration:p(95)<2500': {
                 ok: Boolean(data.metrics.http_req_duration && data.metrics.http_req_duration.values['p(95)'] < 2500),
                 actual_value_ms: p95Ms,

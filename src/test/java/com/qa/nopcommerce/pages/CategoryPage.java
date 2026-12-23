@@ -43,14 +43,23 @@ public class CategoryPage extends BasePage {
     }
 
     public boolean waitForProductPricesAscending() {
+        return waitForSortedPrices(1);
+    }
+
+    public boolean waitForProductPricesDescending() {
+        return waitForSortedPrices(-1);
+    }
+
+    private boolean waitForSortedPrices(int direction) {
         return waitForCondition(() -> {
             List<String> displayedPrices = getProductPrices();
             if (displayedPrices.size() < 2) {
                 return false;
             }
             List<BigDecimal> prices = displayedPrices.stream().map(CategoryPage::parsePrice).toList();
+            if (prices.stream().distinct().count() < 2) return false;
             for (int index = 1; index < prices.size(); index++) {
-                if (prices.get(index - 1).compareTo(prices.get(index)) > 0) {
+                if (direction * prices.get(index - 1).compareTo(prices.get(index)) > 0) {
                     return false;
                 }
             }
@@ -74,6 +83,7 @@ public class CategoryPage extends BasePage {
 
     public void selectSortOption(String sortOption) {
         sortDropdown.selectOption(sortOption);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(sortDropdown).hasValue(sortOption);
         waitForLoad();
     }
 

@@ -1,56 +1,199 @@
-title,description,preconditions,steps_actions,steps_result,priority,severity,type,behavior,automation,suite,status,tags
-[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /
-2. inspect page title and header controls",Title matches nopCommerce/Your store; logo; top menu; search input; and cart link are visible,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-002] Navigate Category - Computers & Desktops Subcategory,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded catalog categories present,"1. Navigate to /computers then /desktops
-2. verify heading and product grid",Computers title renders and /desktops lists seeded desktop products,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-002,REQ-CAT-001,owner-member-2,NOPQA-23"
-"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /
-2. check top navigation category items",Computers; Electronics; and Apparel links are visible in top menu,medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-004] Navigate Top-Level Category - Apparel,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Apparel category present,Open top menu and select Apparel category,Apparel category listing page loads with products,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-004,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-005] Navigate Category - Digital Downloads,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Digital Downloads category present,Open top menu and select Digital downloads category,Digital downloads category listing page loads with products,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-005,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-006] Navigate Category - Books,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Books category present,Open top menu and select Books category,Books category listing page loads with seeded titles,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-006,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-007] Navigate Category - Jewelry,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Jewelry category present,Open top menu and select Jewelry category,Jewelry category listing page loads with products,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-007,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-008] Navigate Category - Gift Cards,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Gift Cards category present,Open top menu and select Gift Cards category,Gift Cards category listing page loads with gift card items,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-008,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-009] Product Detail Page Elements Rendering,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,"1. Navigate to /build-your-own-computer
-2. inspect title and price elements",Product name contains 'Build your own computer' and price element is visible,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-009,REQ-CAT-002,owner-member-2,NOPQA-23"
-[TC-CAT-010] Product Detail Page Image Gallery Display,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,"1. Navigate to /build-your-own-computer
-2. check gallery image container",Product image gallery renders visible product image,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-010,REQ-CAT-002,owner-member-2,NOPQA-23"
-[TC-CAT-011] Search with Valid Keyword via Top Search Bar,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded computer products present,"1. Navigate to /
-2. enter 'computer' in search box and submit",URL contains 'search' & 'q=computer' and search results grid is visible,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-011,REQ-CAT-003,owner-member-2,NOPQA-23"
-[TC-CAT-012] Search Auto-Suggest Dropdown Display,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded products matching prefix present,"1. Navigate to /
-2. type 3+ characters into #small-searchterms without submitting",Auto-suggest dropdown displays matching product suggestions,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-012,REQ-CAT-003,owner-member-2,NOPQA-23"
-[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /
-2. search for 'xyznonexistentproduct999'",URL reflects query and no-result message container is visible,medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23"
-[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate directly to /search?q=a
-2. inspect search warning element",Warning banner is visible containing 'minimum length is 3 characters',medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23"
-[TC-CAT-015] Advanced Search Filtering by Category,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded categories and products present,"1. Navigate to /search
-2. enable Advanced search
-3. select category filter and search",Filtered results display only matching products from selected category,low,minor,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-015,REQ-CAT-004,owner-member-2,NOPQA-23"
-[TC-CAT-016] Sort Products by Price Low to High,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded /desktops category has multiple priced items,"1. Navigate to /desktops
-2. select Sort By option '10' (Price: Low to High)",Products reload and displayed prices are verified in ascending order,medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-016,REQ-CAT-005,owner-member-2,NOPQA-23"
-[TC-CAT-017] Sort Products by Price High to Low,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple priced items,"1. Navigate to /desktops
-2. select Sort By Price: High to Low",Displayed product prices are ordered descending,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-017,REQ-CAT-005,owner-member-2,NOPQA-23"
-[TC-CAT-018] Sort Products by Name A to Z,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple products,"1. Navigate to /desktops
-2. select Sort By Name: A to Z",Displayed product titles are ordered alphabetically ascending,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-018,REQ-CAT-005,owner-member-2,NOPQA-23"
-[TC-CAT-019] Change Products Per Page Display to 3,Requirement: REQ-CAT-006 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Category with >3 products present,"1. Navigate to /desktops
-2. change Display per page dropdown to 3",Product grid renders at most 3 items per page,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-019,REQ-CAT-006,owner-member-2,NOPQA-23"
-[TC-CAT-020] Add Products to Comparison List and Verify,Requirement: REQ-CAT-007 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,At least two seeded products present,"1. Add two products to compare list from catalog/PDP
-2. open /compareproducts",Side-by-side comparison table lists both products and specifications,low,minor,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-020,REQ-CAT-007,owner-member-2,NOPQA-23"
-[TC-ADM-001] Admin Panel Login with Valid Credentials,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL / ADMIN_PASSWORD valid,"1. Navigate to /Admin
-2. enter admin credentials and submit login form",Admin dashboard header is visible after successful authentication,high,critical,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-001,REQ-ADM-001,owner-member-2,NOPQA-28"
-[TC-ADM-002] Admin Login Page Rendering & Unauthenticated Gate,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Unauthenticated browser session,Navigate directly to /Admin without logging in,Title matches login gate and email input; password input; and login button are visible,high,critical,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-002,REQ-ADM-001,owner-member-2,NOPQA-28"
-[TC-ADM-003] Admin Dashboard Metrics Card Display,Requirement: REQ-ADM-002 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,Log into /Admin dashboard and inspect main content widgets,Admin dashboard container and >=1 statistics cards render cleanly,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-003,REQ-ADM-002,owner-member-2,NOPQA-28"
-[TC-ADM-004] Admin Catalog Product List Page Verification,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Product/List
-3. wait for grid
-4. search 'Build your own computer'",URL matches Product/List; DataTables product grid renders and search returns matching row(s),medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-004,REQ-ADM-003,owner-member-2,NOPQA-28"
-[TC-ADM-005] Admin Sales Order List Page Verification,Requirement: REQ-ADM-004 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Order/List
-3. wait for grid",URL matches Order/List and DataTables sales order grid is visible,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-005,REQ-ADM-004,owner-member-2,NOPQA-28"
-[TC-ADM-006] Admin Catalog Category List Rendering,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Category/List
-3. wait for grid",URL matches Category/List and DataTables category grid is visible,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-006,REQ-ADM-003,owner-member-2,NOPQA-28"
-[TC-ADM-007] Admin Customer List Verification,Requirement: REQ-ADM-005 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Customer/List
-3. wait for grid",URL matches Customer/List and DataTables customer grid is visible,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-007,REQ-ADM-005,owner-member-2,NOPQA-28"
-[TC-ADM-008] Admin Login Invalid Password Rejection,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL exists in DB,"1. Navigate to /Admin
-2. submit valid admin email with randomized wrong password",Admin login fails and displays authentication error message,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-008,REQ-ADM-001,owner-member-2,NOPQA-28"
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,"CAT - Catalog Browsing, Search & Sorting",1,,
+,,,,,,,,,,,,,,,,,,,,2,,ADM - Administration Portal,1,,
+1,[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""inspect page title and header controls""
+","1. """"
+2. ""Title matches nopCommerce\/Your store; logo; top menu; search input; and cart link are visible""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+2,[TC-CAT-002] Navigate Category - Computers & Desktops Subcategory,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded catalog categories present,,"TC-CAT-002,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Follow Computers from the top menu""
+2. ""click the Desktops subcategory""
+","1. """"
+2. ""Computers title renders and \/desktops lists seeded desktop products""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+3,"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""check top navigation category items""
+","1. """"
+2. ""Computers; Electronics; and Apparel links are visible in top menu""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+4,[TC-CAT-004] Navigate Top-Level Category - Apparel,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Apparel category present,,"TC-CAT-004,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Apparel category""
+","1. ""Apparel category listing page loads with products""
+","1. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+5,[TC-CAT-005] Navigate Category - Digital Downloads,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Digital Downloads category present,,"TC-CAT-005,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Digital downloads category""
+","1. ""Digital downloads category listing page loads with products""
+","1. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+6,[TC-CAT-006] Navigate Category - Books,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Books category present,,"TC-CAT-006,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Books category""
+","1. ""Books category listing page loads with seeded titles""
+","1. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+7,[TC-CAT-007] Navigate Category - Jewelry,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Jewelry category present,,"TC-CAT-007,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Jewelry category""
+","1. ""Jewelry category listing page loads with products""
+","1. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+8,[TC-CAT-008] Navigate Category - Gift Cards,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Gift Cards category present,,"TC-CAT-008,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Gift Cards category""
+","1. ""Gift Cards category listing page loads with gift card items""
+","1. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+9,[TC-CAT-009] Product Detail Page Elements Rendering,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,,"TC-CAT-009,REQ-CAT-002,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/build-your-own-computer""
+2. ""inspect title and price elements""
+","1. """"
+2. ""Product name contains 'Build your own computer' and price element is visible""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+10,[TC-CAT-010] Product Detail Page Image Gallery Display,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,,"TC-CAT-010,REQ-CAT-002,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/build-your-own-computer""
+2. ""check gallery image container""
+","1. """"
+2. ""Product image gallery renders visible product image""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+11,[TC-CAT-011] Search with Valid Keyword via Top Search Bar,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded computer products present,,"TC-CAT-011,REQ-CAT-003,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""enter 'computer' in search box and submit""
+","1. """"
+2. ""Search URL contains q=computer and results include Build your own computer""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+12,[TC-CAT-012] Search Auto-Suggest Dropdown Display,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded products matching prefix present,,"TC-CAT-012,REQ-CAT-003,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""type 3+ characters into #small-searchterms without submitting""
+","1. """"
+2. ""Auto-suggest dropdown displays matching product suggestions""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+13,[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""search for 'xyznonexistentproduct999'""
+","1. """"
+2. ""URL reflects query and no-result message container is visible""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+14,[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/search?q=a""
+2. ""inspect search warning element""
+","1. """"
+2. ""Warning banner is visible containing 'minimum length is 3 characters'""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+15,[TC-CAT-015] Advanced Search Filtering by Category,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded categories and products present,,"TC-CAT-015,REQ-CAT-004,owner-member-2,NOPQA-23",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/search""
+2. ""enable Advanced search""
+3. ""select category filter and search""
+","1. """"
+2. """"
+3. ""Filtered results display only matching products from selected category""
+","1. """"
+2. """"
+3. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+16,[TC-CAT-016] Sort Products by Price Low to High,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded /desktops category has multiple priced items,,"TC-CAT-016,REQ-CAT-005,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Open \/desktops""
+2. ""sort high to low""
+3. ""reverse to low to high""
+","1. """"
+2. """"
+3. ""Both directions show distinct numeric prices ordered as selected""
+","1. """"
+2. """"
+3. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+17,[TC-CAT-017] Sort Products by Price High to Low,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple priced items,,"TC-CAT-017,REQ-CAT-005,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""select Sort By Price: High to Low""
+","1. """"
+2. ""Displayed product prices are ordered descending""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+18,[TC-CAT-018] Sort Products by Name A to Z,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple products,,"TC-CAT-018,REQ-CAT-005,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""select Sort By Name: A to Z""
+","1. """"
+2. ""Displayed product titles are ordered alphabetically ascending""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+19,[TC-CAT-019] Change Products Per Page Display to 3,Requirement: REQ-CAT-006 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Category with >3 products present,,"TC-CAT-019,REQ-CAT-006,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""change Display per page dropdown to 3""
+","1. """"
+2. ""Product grid renders at most 3 items per page""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+20,[TC-CAT-020] Add Products to Comparison List and Verify,Requirement: REQ-CAT-007 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,At least two seeded products present,,"TC-CAT-020,REQ-CAT-007,owner-member-2,NOPQA-23",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Add two products to compare list from catalog\/PDP""
+2. ""open \/compareproducts""
+","1. """"
+2. ""Side-by-side comparison table lists both products and specifications""
+","1. """"
+2. """"
+",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
+21,[TC-ADM-001] Admin Panel Login with Valid Credentials,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL / ADMIN_PASSWORD valid,,"TC-ADM-001,REQ-ADM-001,owner-member-2,NOPQA-28",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/Admin""
+2. ""enter admin credentials and submit login form""
+","1. """"
+2. ""Admin dashboard header is visible after successful authentication""
+","1. """"
+2. """"
+",,,2,,ADM - Administration Portal,,,no
+22,[TC-ADM-002] Admin Login Page Rendering & Unauthenticated Gate,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Unauthenticated browser session,,"TC-ADM-002,REQ-ADM-001,owner-member-2,NOPQA-28",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/Admin without logging in""
+","1. ""Title matches login gate and email input; password input; and login button are visible""
+","1. """"
+",,,2,,ADM - Administration Portal,,,no
+23,[TC-ADM-003] Admin Dashboard Metrics Card Display,Requirement: REQ-ADM-002 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-003,REQ-ADM-002,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin dashboard and inspect main content widgets""
+","1. ""Admin dashboard container and >=1 statistics cards render cleanly""
+","1. """"
+",,,2,,ADM - Administration Portal,,,no
+24,[TC-ADM-004] Admin Catalog Product List Page Verification,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-004,REQ-ADM-003,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin""
+2. ""navigate to \/Admin\/Product\/List""
+3. ""wait for grid""
+4. ""search 'Build your own computer'""
+","1. """"
+2. """"
+3. """"
+4. ""URL matches Product\/List; DataTables product grid renders and search returns matching row(s)""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,2,,ADM - Administration Portal,,,no
+25,[TC-ADM-005] Admin Sales Order List Page Verification,Requirement: REQ-ADM-004 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Fresh guest order and admin access,,"TC-ADM-005,REQ-ADM-004,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Place guest order""
+2. ""sign in as admin""
+3. ""locate order in sales grid""
+","1. """"
+2. """"
+3. ""Matching email and order link with Pending status and $3600 total""
+","1. """"
+2. """"
+3. """"
+",,,2,,ADM - Administration Portal,,,no
+26,[TC-ADM-006] Admin Catalog Category List Rendering,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-006,REQ-ADM-003,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin""
+2. ""navigate to \/Admin\/Category\/List""
+3. ""wait for grid""
+","1. """"
+2. """"
+3. ""URL matches Category\/List and DataTables category grid is visible""
+","1. """"
+2. """"
+3. """"
+",,,2,,ADM - Administration Portal,,,no
+27,[TC-ADM-007] Admin Customer List Verification,Requirement: REQ-ADM-005 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-007,REQ-ADM-005,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin""
+2. ""navigate to \/Admin\/Customer\/List""
+3. ""wait for grid""
+","1. """"
+2. """"
+3. ""URL matches Customer\/List and DataTables customer grid is visible""
+","1. """"
+2. """"
+3. """"
+",,,2,,ADM - Administration Portal,,,no
+28,[TC-ADM-008] Admin Login Invalid Password Rejection,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL exists in DB,,"TC-ADM-008,REQ-ADM-001,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/Admin""
+2. ""submit valid admin email with randomized wrong password""
+","1. """"
+2. ""Admin login fails and displays authentication error message""
+","1. """"
+2. """"
+",,,2,,ADM - Administration Portal,,,no

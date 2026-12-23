@@ -12,8 +12,8 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -28,10 +28,14 @@ public class ApiEndpointTest {
     private APIRequestContext requestContext;
     private String baseUrl;
 
-    @BeforeClass(alwaysRun = true)
+    @org.testng.annotations.BeforeClass(alwaysRun = true)
+    public void startDriver() {
+        playwright = Playwright.create();
+    }
+
+    @BeforeMethod(alwaysRun = true)
     public void setupApiContext() {
         baseUrl = ConfigReader.getBaseUrl();
-        playwright = Playwright.create();
         Map<String, String> headers = new HashMap<>();
         headers.put("User-Agent", "NopCommerce-API-Probe/1.0");
         requestContext = playwright.request().newContext(new APIRequest.NewContextOptions()
@@ -40,11 +44,15 @@ public class ApiEndpointTest {
                 .setExtraHTTPHeaders(headers));
     }
 
-    @AfterClass(alwaysRun = true)
+    @AfterMethod(alwaysRun = true)
     public void tearDownApiContext() {
         if (requestContext != null) {
             requestContext.dispose();
         }
+    }
+
+    @org.testng.annotations.AfterClass(alwaysRun = true)
+    public void stopDriver() {
         if (playwright != null) {
             playwright.close();
         }
@@ -91,7 +99,8 @@ public class ApiEndpointTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Verify non-existent route returns 404 Not Found or redirect to page-not-found")
     public void testNonExistentRouteHandling() {
-        APIResponse response = requestContext.get("/non-existent-page-qa-probe-404");
+        APIResponse response = requestContext.get("/non-existent-page-qa-probe-404",
+                com.microsoft.playwright.options.RequestOptions.create().setMaxRedirects(0));
         int status = response.status();
         Assert.assertTrue(status == 404 || status == 302,
                 "Expected 404 Not Found or 302 redirect on unknown route, received: " + status);
@@ -129,5 +138,37 @@ public class ApiEndpointTest {
         int status = response.status();
         Assert.assertEquals(status, 400,
                 "Expected HTTP 400 anti-forgery rejection, received: " + status);
+    }
+
+    @Test(groups = {"api"})
+    @TestCase(value = "TC-API-004", requirementId = "REQ-API-001")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testCartRoute() {
+        APIResponse response = requestContext.get("/cart",
+                com.microsoft.playwright.options.RequestOptions.create().setMaxRedirects(0));
+        Assert.assertEquals(response.status(), 200);
+        Assert.assertTrue(response.text().contains("shopping-cart-page"));
+    }
+
+    @Test(groups = {"api"})
+    @TestCase(value = "TC-API-006", requirementId = "REQ-API-002")
+    public void testCustomerInfoRedirect() {
+        APIResponse response = requestContext.get("/customer/info",
+                com.microsoft.playwright.options.RequestOptions.create().setMaxRedirects(0));
+        Assert.assertEquals(response.status(), 302);
+        Assert.assertEquals(java.net.URI.create(response.headers().get("location")).getPath(), "/login");
+    }
+
+    @Test(groups = {"api"})
+    @TestCase(value = "TC-API-008", requirementId = "REQ-API-003")
+    public void testFormTokenIssuance() {
+        for (String route : java.util.List.of("/register", "/login")) {
+            APIResponse response = requestContext.get(route);
+            Assert.assertEquals(response.status(), 200);
+            Assert.assertTrue(java.util.regex.Pattern.compile(
+                    "<input(?=[^>]*name=\"__RequestVerificationToken\")(?=[^>]*type=\"hidden\")(?=[^>]*value=\"[^\"]+\")[^>]*>")
+                    .matcher(response.text()).find(), "Missing form token on " + route);
+            Assert.assertTrue(requestContext.storageState().contains(".Nop.Antiforgery"), "Missing form cookie");
+        }
     }
 }

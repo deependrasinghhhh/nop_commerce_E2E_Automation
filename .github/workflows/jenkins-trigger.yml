@@ -8,7 +8,7 @@ on:
       suite:
         description: 'TestNG Suite to run on Jenkins'
         required: false
-        default: 'suites/smoke.xml'
+        default: 'suites/regression.xml'
       browser:
         description: 'Browser family'
         required: false
@@ -18,12 +18,32 @@ permissions:
   contents: read
 
 jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - id: check
+        env:
+          JENKINS_URL: ${{ secrets.JENKINS_URL }}
+        run: |
+          if [[ -z "$JENKINS_URL" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "### Jenkins disabled. No downstream build was requested." >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
   trigger-jenkins:
+    needs: configuration
+    if: needs.configuration.outputs.enabled == 'true'
+
     name: Dispatch Jenkins Automation Build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 55
     env:
-      SUITE: ${{ github.event.inputs.suite || 'suites/smoke.xml' }}
+      SUITE: ${{ github.event.inputs.suite || 'suites/regression.xml' }}
       BROWSER: ${{ github.event.inputs.browser || 'chromium' }}
 
     steps:
@@ -35,18 +55,14 @@ jobs:
         run: |
           set -euo pipefail
           echo "=== Initiating Jenkins Pipeline Trigger ==="
-          if [[ -z "${JENKINS_URL:-}" ]]; then
-            echo "::notice::Jenkins is not configured; skipping the optional Jenkins build dispatch."
-            exit 0
-          fi
-
+          [[ "$JENKINS_URL" == https://* ]] || { echo "::error::HTTPS required"; exit 1; }
           if [[ -z "${JENKINS_USER:-}" || -z "${JENKINS_TOKEN:-}" ]]; then
             echo "::error::JENKINS_URL is configured, but JENKINS_USER or JENKINS_API_TOKEN is missing."
             exit 1
           fi
 
           case "$SUITE" in
-            suites/regression.xml|suites/smoke.xml|suites/api.xml|suites/ui.xml|suites/db.xml|suites/nfr.xml|suites/a11y.xml) ;;
+            suites/regression.xml|suites/commerce.xml|suites/smoke.xml|suites/api.xml|suites/ui.xml|suites/db.xml|suites/nfr.xml|suites/a11y.xml) ;;
             *) echo "::error::Unsupported TestNG suite: $SUITE"; exit 1 ;;
           esac
           case "$BROWSER" in
@@ -56,11 +72,12 @@ jobs:
 
           JENKINS_URL="${JENKINS_URL%/}"
           BUILD_URL="$JENKINS_URL/job/nopCommerce-E2E-Automation-Pipeline/buildWithParameters"
+          HEADERS="$RUNNER_TEMP/jenkins-response-headers"
           RESPONSE_FILE="$RUNNER_TEMP/jenkins-trigger-response.txt"
           AUTH_CONFIG="$(printf 'user = \"%s:%s\"\n' "$JENKINS_USER" "$JENKINS_TOKEN")"
 
           if ! STATUS="$(printf '%s' "$AUTH_CONFIG" | curl --config - --silent --show-error \
-            --output "$RESPONSE_FILE" --write-out '%{http_code}' --request POST \
+            --dump-header "$HEADERS" --output "$RESPONSE_FILE" --write-out '%{http_code}' --request POST \
             --data-urlencode "SUITE=$SUITE" --data-urlencode "BROWSER=$BROWSER" "$BUILD_URL")"; then
             echo "::error::Could not contact Jenkins or authenticate the build request."
             exit 1
@@ -68,6 +85,49 @@ jobs:
 
           echo "Jenkins build-dispatch HTTP status: $STATUS"
           case "$STATUS" in
-            200|201|202) echo "Jenkins accepted the build request for $SUITE on $BROWSER. This workflow does not wait for or verify the Jenkins test result." ;;
+            201|202) echo "### Jenkins accepted $SUITE on $BROWSER" >> "$GITHUB_STEP_SUMMARY" ;;
             *) echo "::error::Jenkins rejected the build request (HTTP $STATUS)."; exit 1 ;;
           esac
+
+      - name: Verify queued Jenkins build
+        env:
+          JENKINS_URL: ${{ secrets.JENKINS_URL }}
+          JENKINS_USER: ${{ secrets.JENKINS_USER }}
+          JENKINS_TOKEN: ${{ secrets.JENKINS_API_TOKEN }}
+        shell: python
+        run: |
+          import base64, json, os, pathlib, re, time, urllib.request
+          env = os.environ
+          headers = (pathlib.Path(env["RUNNER_TEMP"]) / "jenkins-response-headers").read_text()
+          match = re.search(r"(?im)^location: [^\n]*/queue/item/(\d+)/?\s*$", headers)
+          if not match:
+              raise SystemExit("No Jenkins queue ID returned")
+          root = env["JENKINS_URL"].rstrip("/")
+          auth = base64.b64encode((env["JENKINS_USER"] + ":" + env["JENKINS_TOKEN"]).encode()).decode()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          def get(path):
+              req = urllib.request.Request(root + path, headers={"Authorization": "Basic " + auth})
+              with client.open(req, timeout=20) as response:
+                  return json.load(response)
+          number = None
+          for _ in range(300):
+              if number is None:
+                  item = get("/queue/item/" + match[1] + "/api/json")
+                  if item.get("cancelled"):
+                      raise SystemExit("Jenkins queue item was cancelled")
+                  if item.get("executable"):
+                      number = int(item["executable"]["number"])
+              if number is not None:
+                  result = get(f"/job/nopCommerce-E2E-Automation-Pipeline/{number}/api/json")["result"]
+                  if result:
+                      with open(env["GITHUB_STEP_SUMMARY"], "a") as summary:
+                          print(f"Jenkins build #{number} finished with {result}", file=summary)
+                      if result != "SUCCESS":
+                          raise SystemExit("Jenkins build did not succeed")
+                      break
+              time.sleep(10)
+          else:
+              raise SystemExit("Timed out awaiting the Jenkins build")

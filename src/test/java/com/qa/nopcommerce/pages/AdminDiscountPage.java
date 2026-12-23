@@ -51,7 +51,7 @@ public class AdminDiscountPage extends BasePage {
         waitForLoad();
         if (waitForVisible(acceptLicenseTermsButton, 2_500)) {
             click(acceptLicenseTermsButton);
-            waitForCondition(() -> !isVisible(licenseTermsModal), 5_000);
+            requireReady(waitForCondition(() -> !isVisible(licenseTermsModal), 5_000), "license terms dialog to close");
         }
     }
 

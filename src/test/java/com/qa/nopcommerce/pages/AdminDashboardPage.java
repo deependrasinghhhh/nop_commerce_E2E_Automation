@@ -22,7 +22,7 @@ public class AdminDashboardPage extends BasePage {
         this.catalogMenu = page.locator(".nav-sidebar a:has-text('Catalog')").first();
         this.salesMenu = page.locator(".nav-sidebar a:has-text('Sales')").first();
         this.customersMenu = page.locator(".nav-sidebar a:has-text('Customers')").first();
-        this.statCards = page.locator(".small-box, .card");
+        this.statCards = page.locator(".small-box");
     }
 
     public boolean isDashboardLoaded() {
@@ -30,7 +30,10 @@ public class AdminDashboardPage extends BasePage {
     }
 
     public int getStatisticsCardCount() {
-        waitForMinCount(statCards, 1);
+        requireReady(waitForMinCount(statCards, 1), "statCards");
+        var orders = statCards.filter(new Locator.FilterOptions().setHasText("Orders"));
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(orders.first().locator("h3"))
+                .hasText(java.util.regex.Pattern.compile("[0-9,]+"));
         return getCount(statCards);
     }
 

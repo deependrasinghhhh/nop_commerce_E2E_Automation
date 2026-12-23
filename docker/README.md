@@ -8,17 +8,17 @@ Run these commands from the repository root in Bash (Git Bash or WSL on Windows)
 
 ```bash
 cp .env.example .env
-# Edit .env and set a strong DB_PASSWORD. Set ADMIN_EMAIL and ADMIN_PASSWORD
+# Set DB_USER=sa for the disposable development stack and a unique DB_PASSWORD. Set ADMIN_EMAIL and ADMIN_PASSWORD
 # to credentials belonging to the seeded nopCommerce database.
 bash docker/bootstrap-aut.sh
 ```
 
-`docker/bootstrap-aut.sh` reads `DB_PASSWORD` and `DB_USER` from the process environment or the root `.env` file, starts Compose, restores the bundled baseline database when needed, and waits for the storefront health check. CI supplies those values through secret environment variables.
+`docker/bootstrap-aut.sh` reads `DB_PASSWORD` and `DB_USER` from the process environment or the root `.env` file, starts Compose, restores the bundled baseline database when needed, and waits for the storefront health check. Hosted CI generates a disposable SQL password for each isolated job.
 
 Validate the resolved Compose configuration without starting containers:
 
 ```bash
-docker compose --env-file .env -f docker/docker-compose.yml config
+docker compose --env-file .env -f docker/docker-compose.yml config --quiet
 ```
 
 The SQL password is required; Compose fails before startup if `DB_PASSWORD` is missing. Do not commit `.env`. The starter template intentionally contains blank credential fields.
@@ -43,4 +43,15 @@ To discard the test database and app state, use `docker compose --env-file .env 
 - The app receives its connection string through `ConnectionStrings__ConnectionString`; no database password is stored in the tracked seed appsettings file.
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD` are test-runner credentials and must match an account in the seeded database. They do not configure the store's admin account.
 
-If host port `5000` or `1433` is already in use, stop the conflicting service or change the host-side mapping in `docker/docker-compose.yml` and update the corresponding test URLs.
+Use the documented loopback ports. Resolve port conflicts before starting the Docker stack.
+
+
+## Test environment identity
+
+Bootstrap restores only an absent database after checking the seed digest. SQL errors stop the script. An existing database must contain the expected schema and active MacBook slug. Bootstrap writes its database GUID to the ignored root file `.qa-db-id` after the storefront becomes ready. Rerun bootstrap after recreating volumes. Do not copy this file between environments. SQL cleanup is limited to the isolated local stack. If an existing seed is unexpected, stop and inspect it without overwriting the database.
+
+The runner accepts loopback port 5000 or the internal `nopcommerce_web` service. SQL uses the corresponding loopback or `nopcommerce_database` host. Inventory compensation matches the order, generated billing email and latest stock history. Run only one build against a shared store. Test activity can still create anonymous sessions, stock history and queued notifications.
+
+## Seed maintenance
+
+Record the source version, schema, synthetic data review and checksum for every seed revision. Store only an independently reviewed disposable database. To initialize a replacement, install the pinned store with sample products and an administrator in a separate empty deployment. Set the same test admin in CI, verify offline payments and Ground shipping, remove non-test data and outbound integrations, take a SQL backup with checksum and verify it with RESTORE VERIFYONLY. Update the digest file and run the regression in a clean environment. The bundled backup predates this procedure. See [security guidance](../SECURITY.md).

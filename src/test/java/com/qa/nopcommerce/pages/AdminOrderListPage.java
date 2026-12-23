@@ -19,6 +19,17 @@ public class AdminOrderListPage extends BasePage {
         ordersGrid.waitFor();
     }
 
+    public void verifyOrder(int id, String email) {
+        waitForGrid();
+        Locator row = ordersGrid.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(email));
+        var check = com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row);
+        check.hasCount(1);
+        check.containsText("Pending");
+        check.containsText("$3,600.00");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                row.locator("a[href$='/Edit/" + id + "']")).isVisible();
+    }
+
     public boolean isGridVisible() {
         return waitForVisible(ordersGrid);
     }

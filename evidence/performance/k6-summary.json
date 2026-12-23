@@ -2,46 +2,50 @@
   "benchmark_metadata": {
     "tool": "k6 v0.54.0",
     "target_aut": "nopCommerce 4.90.8 (.NET 9)",
-    "target_base_url": "http://127.0.0.1:5000",
+    "target_base_url": "http://nopcommerce_web",
     "scenario": "Storefront Browse & Search Load Test (4 requests/iteration + 1 setup probe)",
-    "timestamp": "2026-11-25T08:46:32.756Z",
+    "timestamp": "2026-12-23T19:09:37.317Z",
     "vus_peak": 25,
-    "duration_seconds": 112.89
+    "duration_seconds": 174.51
   },
   "metrics": {
     "iterations": {
-      "count": 253,
+      "count": 490,
       "requests_per_iteration": 4,
       "setup_probe_requests": 1,
-      "rate": 2.2411
+      "rate": 2.8078
     },
     "http_reqs": {
-      "count": 1013,
-      "rate": 8.9731
+      "count": 1961,
+      "rate": 11.237
     },
     "http_req_duration": {
-      "avg_ms": 107.75,
-      "min_ms": 42.34,
-      "med_ms": 72.97,
-      "max_ms": 1649.49,
-      "p90_ms": 179.57,
-      "p95_ms": 257.73
+      "avg_ms": 156.08,
+      "min_ms": 42.85,
+      "med_ms": 82.82,
+      "max_ms": 4904.66,
+      "p90_ms": 181.03,
+      "p95_ms": 249.58
     },
     "http_req_failed": {
       "failed_requests": 0,
-      "succeeded_requests": 1013,
+      "succeeded_requests": 1961,
       "failure_rate": 0
     },
     "checks": {
-      "passes": 2024,
+      "passes": 3920,
       "fails": 0,
       "pass_rate": 1
     }
   },
   "thresholds": {
+    "http_req_duration:med<1500": {
+      "ok": true,
+      "actual_value_ms": 82.816864
+    },
     "http_req_duration:p(95)<2500": {
       "ok": true,
-      "actual_value_ms": 257.73
+      "actual_value_ms": 249.58
     },
     "http_req_failed:rate<0.01": {
       "ok": true,

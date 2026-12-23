@@ -1,12 +1,14 @@
 # Jenkins CI Pipeline
 
-`Jenkinsfile` runs the configured TestNG suite against the isolated Docker AUT, publishes test and Allure reports, and reconciles the RTM. The GitHub Actions trigger workflow dispatches a build through authenticated Jenkins API access on pushes to `main` or manual dispatch; it does not run against pull-request branches or wait for the Jenkins build to finish. A green dispatch job proves only that Jenkins accepted the request, not that the requested Jenkins suite passed. Verify the downstream Jenkins build result separately. The GitHub Actions smoke/API workflow remains the pull-request test gate and does not run every UI, database, accessibility, or NFR test.
+The optional workflow defaults to regression on main. Missing configuration marks the dispatch job skipped on push and fails an explicit manual request. When enabled, the workflow records acceptance and polls the assigned queue item and build until success, cancellation, failure or timeout. A successful connection requires a trusted HTTPS endpoint reachable by the runner. Do not expose an unsecured desktop Jenkins controller to the internet. Main also has an independent GitHub regression job.
 
 ## Jenkins prerequisites
 
-- Java 21, Maven 3.9+, Docker Compose, and the configured Playwright browser dependencies on the agent.
+- Python 3.11+, Java 21, Maven 3.9+, Docker Compose, and the configured Playwright browser dependencies on the agent.
 - Jenkins Pipeline, Credentials Binding, JUnit, AnsiColor, and Allure plugins.
 - The Jenkins agent container must join the shared Docker bridge `docker_qa-network`. The AUT and SQL Server are then reachable as `http://nopcommerce_web` and `nopcommerce_database:1433`; host-run tests use `http://127.0.0.1:5000` and `127.0.0.1:1433`.
+
+- Set the trusted agent environment variable `QA_DB_ID` to the GUID in the bootstrap-generated `.qa-db-id` from the same deployment. Refresh it after resetting the database. Do not run other builds against that database concurrently.
 
 ## Store test credentials in Jenkins
 
@@ -29,8 +31,8 @@ Add these GitHub repository secrets when Jenkins dispatch is desired:
 - `JENKINS_USER`: Dedicated Jenkins service account with only the access needed to read and build this job.
 - `JENKINS_API_TOKEN`: API token for that service account, stored only in GitHub Secrets.
 
-The trigger workflow skips when `JENKINS_URL` is absent. If a URL is set but its username or API token is missing, or Jenkins rejects the request, the workflow fails. There is no job-level shared trigger token in the repository. Revoke and replace any token that was previously configured from the checked-in `authToken` value.
+A push skips the dispatch job when `JENKINS_URL` is absent. If a URL is set but its username or API token is missing, or Jenkins rejects the request, the workflow fails. There is no job-level shared trigger token in the repository. Revoke and replace any token that was previously configured from the checked-in `authToken` value.
 
 ## Pipeline reports
 
-Jenkins archives Surefire/TestNG results, Allure output, RTM documents, and failure evidence. Configure the pipeline's `SUITE` parameter to select smoke, API, UI, DB, accessibility, NFR, or full regression coverage. The dispatch workflow passes the selected suite and browser to Jenkins.
+Jenkins archives Surefire/TestNG results, Allure output, current-run reports and any enabled failure evidence. Configure the pipeline's `SUITE` parameter to select smoke, API, UI, DB, accessibility, NFR, or full regression coverage. The dispatch workflow passes the selected suite and browser to Jenkins.

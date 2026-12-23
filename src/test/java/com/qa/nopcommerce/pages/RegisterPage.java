@@ -128,7 +128,7 @@ public class RegisterPage extends BasePage {
     }
 
     public String getConfirmPasswordError() {
-        waitForVisible(confirmPasswordError);
+        requireReady(waitForVisible(confirmPasswordError), "confirmPasswordError");
         return getText(confirmPasswordError);
     }
 

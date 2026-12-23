@@ -50,7 +50,10 @@ public class SmokeTest extends BaseTest {
         PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*search.*q=computer.*"));
 
         SearchPage searchPage = new SearchPage(getPage());
-        Assert.assertTrue(searchPage.isSearchResultsVisible(), "Search results should be visible");
+        Assert.assertTrue(searchPage.hasSearchResults(), "Expected real product results");
+        PlaywrightAssertions.assertThat(getPage().locator(".search-results .product-title")
+                .filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText("Build your own computer")))
+                .isVisible();
     }
 
     @Test(groups = {"smoke"})

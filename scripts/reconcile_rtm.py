@@ -11,6 +11,7 @@ import shutil
 import socket
 import sys
 import tempfile
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -57,6 +58,8 @@ def load_requirement_ids():
         match = re.match(r"^\|\s*`(REQ-[A-Z0-9]+-\d+)`\s*\|", line)
         if match:
             req_id = match.group(1)
+            if req_id in req_ids:
+                raise ValueError(f"Duplicate requirement {req_id}")
             req_ids.add(req_id)
             if "*(Deferred" in line:
                 deferred_req_ids.add(req_id)
@@ -65,7 +68,23 @@ def load_requirement_ids():
 
 def load_test_cases():
     with CSV_PATH.open("r", encoding="utf-8", newline="") as source:
-        return list(csv.DictReader(source))
+        rows = list(csv.DictReader(source))
+    validate_catalog(rows)
+    return rows
+
+
+def validate_catalog(rows):
+    ids = set()
+    for row in rows:
+        case_id = row.get("TestCaseID", "")
+        if case_id in ids or not re.fullmatch(r"TC-[A-Z0-9]+-\d{3}", case_id):
+            raise ValueError(f"Duplicate or invalid catalog ID: {case_id}")
+        ids.add(case_id)
+        if (None in row or not all((row.get(field) or "").strip() for field in (
+                "RequirementID", "Title", "TestType", "Precondition", "TestSteps", "ExpectedResult"))
+                or row.get("Priority") not in {"P1", "P2", "P3"}
+                or row.get("ExecutionStatus") not in {"Automated", "Planned"}):
+            raise ValueError(f"Invalid catalog row {case_id}")
 
 
 def scan_java_annotations():
@@ -90,6 +109,8 @@ def scan_java_annotations():
             pkg_match = package_pattern.search(content)
             fqcn = f"{pkg_match.group(1)}.{class_name}" if pkg_match else class_name
 
+            if ".tests." in fqcn and len(re.findall(r"(?m)^\s*@Test\b", content)) != len(annotation_pattern.findall(content)):
+                raise ValueError(f"Every @Test must have one @TestCase in {relative_path}")
             for ann in annotation_pattern.finditer(content):
                 tc_id = ann.group(1).strip()
                 req_id = (ann.group(2) or "").strip()
@@ -204,19 +225,16 @@ def sanitize_report_text(text):
         lambda m: m.group(1) + m.group(2).replace("\\", "/"),
         text,
     )
+    text = re.sub(r'(?i)(<property name="[^"]*(?:password|token|secret|adminEmail)[^"]*" value=")[^"]*"', r'\1[REDACTED]"', text)
     return text
-
-
-def replace_sanitized_tree(src_dir, dst_dir):
-    if dst_dir.exists():
-        shutil.rmtree(dst_dir)
-    _copy_sanitized_dir(src_dir, dst_dir)
 
 
 def _copy_sanitized_dir(src_dir, dst_dir):
     dst_dir.mkdir(parents=True, exist_ok=True)
     for item in src_dir.iterdir():
         dest = dst_dir / item.name
+        if item.is_symlink():
+            raise ValueError("Unexpected symlink in report")
         if item.is_file():
             if item.suffix.lower() in REPORT_TEXT_SUFFIXES:
                 raw = item.read_text(encoding="utf-8", errors="replace")
@@ -227,36 +245,31 @@ def _copy_sanitized_dir(src_dir, dst_dir):
             _copy_sanitized_dir(item, dest)
 
 
-def select_report_path(update_baseline=False, allow_partial=False):
-    if update_baseline:
-        if TARGET_XML.is_file():
-            source_root = ET.parse(TARGET_XML).getroot()
-            suites = source_root.findall("./suite") or source_root.findall(".//suite")
-            suite_names = [s.get("name", "") for s in suites]
-            if not allow_partial and FULL_REGRESSION_SUITE_NAME not in suite_names:
-                raise ValueError(
-                    f"Refusing --update-baseline from non-regression suite(s) {suite_names}. "
-                    f"Run '-Pregression' first or pass '--allow-partial'."
-                )
-            replace_sanitized_tree(TARGET_XML.parent, EVIDENCE_DIR)
-            if TARGET_A11Y_DIR.is_dir() and any(TARGET_A11Y_DIR.glob("*-axe-results.json")):
-                replace_sanitized_tree(TARGET_A11Y_DIR, EVIDENCE_A11Y_DIR)
-            return EVIDENCE_XML
-        if EVIDENCE_XML.is_file():
-            return EVIDENCE_XML
-        raise FileNotFoundError("No TestNG results found in target/ or evidence/ before --update-baseline.")
-
-    if TARGET_XML.is_file():
-        return TARGET_XML
-    if EVIDENCE_XML.is_file():
-        return EVIDENCE_XML
-    raise FileNotFoundError("No TestNG results found. Run a TestNG suite before reconciling.")
+SUITES = ROOT_DIR / "src/test/resources/suites"
+AXE_ROUTES = {
+    "homepage": "/", "cart-page": "/cart", "login-page": "/login", "register-page": "/register",
+    "product-page": "/apple-icam", "category-desktops-page": "/desktops",
+    "checkout-billing": "/onepagecheckout#opc-billing",
+    "checkout-payment": "/onepagecheckout#opc-payment_method",
+}
 
 
-def load_execution_report(update_baseline=False, allow_partial=False):
-    report_path = select_report_path(update_baseline=update_baseline, allow_partial=allow_partial)
+def expected_methods(profile, code_map):
+    suite = ET.parse(SUITES / f"{profile}.xml").getroot()
+    classes = {node.attrib["name"] for node in suite.iter("class")}
+    methods = [(row["fqcn"], row["method"]) for items in code_map.values() for row in items]
+    if len(set(methods)) != len(methods):
+        raise ValueError("More than one ID points to the same method")
+    known = {name for name, _ in methods}
+    if classes - known or (profile == "regression" and known != classes):
+        raise ValueError(f"Suite/class drift: {classes ^ known}")
+    return suite.attrib["name"], {key for key in methods if key[0] in classes}
 
+
+def load_execution_report(report_path, suite_name, expected):
     root = ET.parse(report_path).getroot()
+    if [s.get("name") for s in root.findall("./suite")] != [suite_name]:
+        raise ValueError(f"Expected one suite named {suite_name}")
     test_results = {}
     class_counts = defaultdict(Counter)
 
@@ -265,16 +278,24 @@ def load_execution_report(update_baseline=False, allow_partial=False):
         class_name = full_class_name.rsplit(".", 1)[-1]
         for method_node in class_node.findall("./test-method"):
             if method_node.get("is-config") == "true":
+                if method_node.get("status") != "PASS":
+                    raise ValueError(f"Configuration did not pass: {class_name}.{method_node.get('name')}")
                 continue
             method_name = method_node.get("name")
             status = method_node.get("status", "").upper()
             normalized = {"PASS": "PASS", "FAIL": "FAIL", "SKIP": "SKIPPED"}.get(status)
-            if not method_name or not normalized:
-                continue
+            key = (full_class_name, method_name)
+            if not method_name or normalized != "PASS" or key in test_results:
+                raise ValueError(f"Duplicate or unsuccessful invocation: {key} ({status})")
             test_results[(full_class_name, method_name)] = normalized
             class_counts[class_name][normalized] += 1
 
-    suites = root.findall("./suite") or root.findall(".//suite")
+    if not expected or set(test_results) != expected:
+        raise ValueError(f"Missing {expected - set(test_results)}, unexpected {set(test_results) - expected}")
+    for key, count in (("total", len(expected)), ("passed", len(expected)), ("failed", 0), ("skipped", 0), ("ignored", 0)):
+        if int(root.get(key, "0")) != count:
+            raise ValueError(f"TestNG {key} count disagrees with expected suite")
+    suites = root.findall("./suite")
     starts = [parse_testng_time(node.get("started-at")) for node in suites]
     finishes = [parse_testng_time(node.get("finished-at")) for node in suites]
     starts = [stamp for stamp in starts if stamp]
@@ -284,9 +305,11 @@ def load_execution_report(update_baseline=False, allow_partial=False):
 
     start = min(starts)
     finish = max(finishes)
-    duration_seconds = max(0.0, (finish - start).total_seconds())
+    if finish < start:
+        raise ValueError("Inverted execution window")
+    duration_seconds = int(suites[0].attrib["duration-ms"]) / 1000
     metadata = {
-        "path": report_path.relative_to(ROOT_DIR).as_posix(),
+        "path": report_path.as_posix(),
         "suite_names": [s.get("name", "") for s in suites],
         "start": start.astimezone(timezone.utc),
         "finish": finish.astimezone(timezone.utc),
@@ -356,20 +379,110 @@ def k6_summary():
     return (
         f"{metadata['tool']} separate HTTP browse/search workload: "
         f"{metadata['vus_peak']} peak VUs over {metadata['duration_seconds']}s, "
-        f"{request_metrics['count']} requests, p95 {latency_metrics['p95_ms']} ms"
+        f"{request_metrics['count']} requests, median {latency_metrics['med_ms']} ms, p95 {latency_metrics['p95_ms']} ms"
     )
 
 
-def replace_readme_summary(section):
-    readme = README_PATH.read_text(encoding="utf-8")
-    pattern = re.compile(
-        r"## Reconciled Execution Summary.*?(?=## Required Secrets & Environment Variables)",
-        re.DOTALL,
-    )
-    updated, replacements = pattern.subn(section + "\n", readme, count=1)
-    if replacements != 1:
+def validate_markdown(rows, markdown):
+    fields = "TestCaseID RequirementID TestType Priority ExecutionStatus Title Precondition TestSteps ExpectedResult".split()
+    expected = Counter(tuple(row[field] for field in fields) for row in rows)
+    actual = Counter(tuple(part.strip(" `") for part in line.strip("|").split(" | "))
+                     for line in markdown.splitlines() if line.startswith("| `TC-"))
+    if actual != expected:
+        raise ValueError("Test catalog Markdown differs from CSV")
+
+
+def validate_surefire(surefire, methods):
+    cases = surefire.findall("./testcase")
+    names = Counter((case.get("classname"), case.get("name")) for case in cases)
+    if (int(surefire.get("tests", 0)) != len(methods)
+            or any(int(surefire.get(key, 0)) for key in ("skipped", "errors", "failures"))
+            or any(case.find(tag) is not None for case in cases for tag in ("skipped", "error", "failure"))
+            or names != Counter(methods.keys())):
+        raise ValueError("Surefire results disagree with TestNG")
+
+
+def validate_qase(rows):
+    catalog = {row["TestCaseID"]: row for row in rows}
+    imports = ROOT_DIR / "qa-management/imports"
+    master, members = {}, {}
+    for path in imports.glob("qase-*.csv"):
+        target = master if path.name.startswith("qase-all-") else members
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                if not row["title"] and row["suite_without_cases"] == "1":
+                    continue
+                key = row["title"].split("]")[0].lstrip("[")
+                if key not in catalog or key in target:
+                    raise ValueError(f"Unmapped or repeated Qase identifier {key}")
+                case = catalog[key]
+                expected = "automated" if case["ExecutionStatus"] == "Automated" else "to-be-automated"
+                steps = [json.loads(line.split(". ", 1)[1]) for line in row["steps_actions"].splitlines()]
+                results = [json.loads(line.split(". ", 1)[1]) for line in row["steps_result"].splitlines()]
+                if (row["automation"] != expected or row["title"] != f"[{key}] {case['Title']}"
+                        or row["priority"] != {"P1": "high", "P2": "medium", "P3": "low"}[case["Priority"]]
+                        or not row["suite"].startswith(key.split("-")[1] + " - ")
+                        or case["RequirementID"] not in row["description"]
+                        or case["ExecutionStatus"] not in row["description"]
+                        or row["preconditions"] != case["Precondition"]
+                        or steps != [s.strip() for s in case["TestSteps"].split(";")]
+                        or len(results) != len(steps) or results[-1] != case["ExpectedResult"]):
+                    raise ValueError(f"Qase content drift: {path.name} {key}")
+                target[key] = {k: v for k, v in row.items() if k not in {"suite_id", "v2.id"}}
+    if master != members or set(master) != set(catalog):
+        raise ValueError("Qase master, member splits and catalog do not match")
+
+
+def validate_axe(directory, metadata):
+    pages = {p.name.removesuffix("-axe-results.json"): p for p in directory.glob("*-axe-results.json")}
+    if set(pages) != set(AXE_ROUTES):
+        raise ValueError(f"Unexpected axe report set: {set(AXE_ROUTES) ^ set(pages)}")
+    origins = set()
+    for page, path in pages.items():
+        report = json.loads(path.read_bytes())
+        url = urlsplit(report["url"])
+        origins.add(f"{url.scheme}://{url.netloc}")
+        if (report.get("errored") or not report.get("passes")
+                or url.path + ("#" + url.fragment if url.fragment else "") != AXE_ROUTES[page]):
+            raise ValueError(f"Missing or misidentified axe scan: {page}")
+        stamp = parse_testng_time(report["timestamp"])
+        if not stamp or not (metadata["start"].timestamp() <= stamp.timestamp() < metadata["finish"].timestamp() + 1):
+            raise ValueError(f"Stale axe evidence: {path}")
+        if any(rule.get("impact") == "critical" for rule in report["violations"]):
+            raise ValueError(f"Critical accessibility violations: {path}")
+    if len(origins) != 1:
+        raise ValueError("Mixed axe origins")
+    return origins.pop()
+
+
+def publish(staged, destinations, backup):
+    """Swap only validated outputs on the same volume. Undo completed swaps on failure."""
+    replaced = []
+    try:
+        for dest in destinations:
+            src = staged / dest.relative_to(ROOT_DIR)
+            old = backup / dest.relative_to(ROOT_DIR)
+            old.parent.mkdir(parents=True, exist_ok=True)
+            if dest.exists():
+                dest.rename(old)
+            replaced.append((dest, src, old))
+            src.rename(dest)
+    except BaseException:
+        for dest, src, old in reversed(replaced):
+            if dest.exists():
+                dest.rename(src)
+            if old.exists():
+                old.rename(dest)
+        raise
+
+
+def replace_readme_summary(section, path):
+    readme = path.read_text(encoding="utf-8")
+    pattern = re.compile(r"## Reconciled Execution Summary.*?(?=## Required Secrets & Environment Variables)", re.DOTALL)
+    updated, count = pattern.subn(lambda _: section + "\n", readme, count=1)
+    if count != 1:
         raise ValueError("Could not locate the execution summary section in README.md")
-    README_PATH.write_text(updated, encoding="utf-8", newline="\n")
+    path.write_text(updated, encoding="utf-8", newline="\n")
 
 
 def main():
@@ -385,21 +498,26 @@ def main():
         action="store_true",
         help="Sync sanitized reports into evidence/ and regenerate docs + README summary.",
     )
-    parser.add_argument(
-        "--allow-partial",
-        action="store_true",
-        help="Allow --update-baseline from a non-regression suite report.",
-    )
+    parser.add_argument("--suite", choices=sorted(p.stem for p in SUITES.glob("*.xml")), default="regression")
+    parser.add_argument("--evidence", action="store_true", help="Read the archived regression explicitly")
     args = parser.parse_args()
-    update_baseline = bool(args.update_baseline)
-
+    if args.evidence and args.suite != "regression":
+        parser.error("Archived evidence represents the full regression only")
+    if args.update_baseline and (args.suite != "regression" or args.evidence):
+        parser.error("Only a current full regression can replace the baseline")
     valid_req_ids, deferred_req_ids = load_requirement_ids()
     test_cases = load_test_cases()
+    validate_markdown(test_cases, CSV_PATH.with_suffix(".md").read_text(encoding="utf-8"))
+    validate_qase(test_cases)
     code_map = scan_java_annotations()
-    exec_results, class_counts, metadata = load_execution_report(
-        update_baseline=update_baseline,
-        allow_partial=args.allow_partial,
-    )
+    report = EVIDENCE_XML if args.evidence else TARGET_XML
+    exec_results, class_counts, metadata = load_execution_report(report, *expected_methods(args.suite, code_map))
+    metadata["path"] = report.relative_to(ROOT_DIR).as_posix()
+    if args.suite in ("regression", "a11y"):
+        metadata["origin"] = validate_axe(EVIDENCE_A11Y_DIR if args.evidence else TARGET_A11Y_DIR, metadata)
+    if args.suite == "regression":
+        surefire = ET.parse(report.parent / "TEST-TestSuite.xml").getroot()
+        validate_surefire(surefire, exec_results)
 
     csv_ids = {case["TestCaseID"] for case in test_cases}
     orphan_ids = sorted(set(code_map) - csv_ids)
@@ -430,7 +548,7 @@ def main():
 
         if implementations:
             java_req = implementations[0]["requirement_id"]
-            if java_req and java_req != csv_req:
+            if java_req != csv_req:
                 req_drifts.append(
                     f"{tc_id}: Java @TestCase requirementId={java_req!r} != CSV RequirementID={csv_req!r}"
                 )
@@ -491,7 +609,13 @@ def main():
     if executed_count == 0:
         raise ValueError("The selected TestNG report contains no executed test methods.")
 
-    if not update_baseline:
+    if args.evidence:
+        matrix = RTM_OUT_PATH.read_text(encoding="utf-8")
+        for row in status_rows:
+            prefix = f"| {row['id']} | {row['req']} | {row['scope']} | {row['title']} | {row['priority']} | "
+            if matrix.count(prefix + f"{row['automated']} | {row['implementation']} | {row['status']} |") != 1:
+                raise ValueError(f"RTM drift: {row['id']}")
+    if not args.update_baseline:
         print(
             f"[verify-only] Checked {automated_count} automated/{total_cases} catalog cases against "
             f"{metadata['path']} (suites={metadata['suite_names']}): "
@@ -499,17 +623,49 @@ def main():
         )
         return
 
+    metadata["path"] = EVIDENCE_XML.relative_to(ROOT_DIR).as_posix()
+    destinations = [EVIDENCE_DIR, EVIDENCE_A11Y_DIR, RTM_OUT_PATH, SUMMARY_OUT_PATH, CLOSURE_OUT_PATH, README_PATH]
+    workspace = Path(tempfile.mkdtemp(prefix=".baseline-", dir=ROOT_DIR))
+    stage = workspace / "new"
+    def output(path):
+        return stage / path.relative_to(ROOT_DIR)
+    try:
+        props = {p.get("name"): p.get("value") for p in surefire.iter("property")}
+        sessions = set(re.findall(r"Initialized test session . browser=(\w+), headless=(true|false)", "".join(surefire.itertext())))
+        if len(sessions) != 1:
+            raise ValueError("Could not identify a single browser execution mode")
+        browser, headless = sessions.pop()
+        metadata["runtime"] = f"Java {props['java.version']} on {props['os.name']}, {browser}, headless={headless}"
+        _copy_sanitized_dir(TARGET_XML.parent, output(EVIDENCE_DIR))
+        _copy_sanitized_dir(TARGET_A11Y_DIR, output(EVIDENCE_A11Y_DIR))
+        for path in output(EVIDENCE_DIR).rglob("*.xml"):
+            ET.parse(path)
+        output(RTM_OUT_PATH).parent.mkdir(parents=True)
+        shutil.copyfile(README_PATH, output(README_PATH))
+        render(metadata, class_counts, total_cases, automated_count, executed_count, passed_count,
+               failed_count, skipped_count, not_run_count, status_rows, duplicate_ids, orphan_ids, output)
+        publish(stage, destinations, workspace / "old")
+    except BaseException:
+        print(f"Baseline staging retained for recovery: {workspace}", file=sys.stderr)
+        raise
+    else:
+        shutil.rmtree(workspace)
+        print(f"Published {passed_count}/{executed_count} verified regression results")
+
+
+def render(metadata, class_counts, total_cases, automated_count, executed_count, passed_count,
+           failed_count, skipped_count, not_run_count, status_rows, duplicate_ids, orphan_ids, output):
     timestamp = run_timestamp(metadata)
     window = execution_window(metadata)
     automation_rate = percent(automated_count, total_cases)
     executed_rate = percent(executed_count, automated_count)
     pass_rate = percent(passed_count, executed_count)
 
-    with RTM_OUT_PATH.open("w", encoding="utf-8", newline="\n") as report:
+    with output(RTM_OUT_PATH).open("w", encoding="utf-8", newline="\n") as report:
         report.write("# Requirements Traceability Matrix (RTM)\n\n")
         report.write(f"**Reconciliation Timestamp:** {timestamp}\n")
         report.write(f"**Execution Window:** {window}\n")
-        report.write("**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)\n\n")
+        report.write(f"**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `{metadata['origin']}`)\n\n")
         report.write(f"> **Evidence Notice:** Reconciled from `docs/test-cases.csv`, Java `@TestCase` annotations, and `{metadata['path']}`.\n\n")
         report.write("## 1. Traceability Summary\n\n")
         report.write(f"- **Total Specified Test Cases:** {total_cases}\n")
@@ -537,8 +693,9 @@ def main():
         "# Test Execution Summary", "",
         f"**Reconciled Run Timestamp:** {timestamp}",
         f"**Execution Window:** {window}",
-        "**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)",
-        f"**Stack:** {stack_summary()}", "",
+        f"**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `{metadata['origin']}`)",
+        f"**Build target and dependencies:** {stack_summary()}",
+        f"**Recorded runtime:** {metadata['runtime']}", "",
         "## 1. Execution Overview", "",
         "| Metric | Count | Percentage |", "|---|---:|---:|",
         f"| Total Specified Test Cases | {total_cases} | 100.0% |",
@@ -557,8 +714,8 @@ def main():
     summary_lines.extend([
         "", "## 3. Scope and Gate Notes", "",
         f"The {automated_count} automated methods are mapped from a {total_cases}-case catalog; the remaining catalog cases are not automated and this run does not represent 100% planned-case coverage.",
-        "GitHub Actions runs the smoke and API suites, not every UI, database, accessibility, and NFR test.",
-        "A successful Jenkins dispatch confirms request acceptance only; the downstream Jenkins build result must be checked separately.",
+        "GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.",
+        "When enabled, dispatch waits for the Jenkins queue and final build result.",
         "The axe scan threshold defaults to critical impact; critical findings fail the scan. Strict audits can be run with -Da11y.failOnImpact=serious.",
         f"Accessibility methods: {a11y_counts['PASS']} passed, {a11y_counts['FAIL']} failed, {a11y_counts['SKIPPED']} skipped in this TestNG report; scan details are retained in the configured axe reports.",
         f"Performance evidence: {k6_summary()}; not a browser checkout workload or current CI gate.",
@@ -572,13 +729,13 @@ def main():
         f"- Orphan test-case IDs: {len(orphan_ids)}",
         f"- Pass rate: {passed_count}/{executed_count} executed automated methods.",
     ])
-    SUMMARY_OUT_PATH.write_text("\n".join(summary_lines) + "\n", encoding="utf-8", newline="\n")
+    output(SUMMARY_OUT_PATH).write_text("\n".join(summary_lines) + "\n", encoding="utf-8", newline="\n")
 
     closure_lines = [
         "# Test Closure Report — nopCommerce 4.90.8 Quality Engineering", "",
         f"**Reconciled Run Timestamp:** {timestamp}",
         f"**Execution Window:** {window}",
-        "**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)", "",
+        f"**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `{metadata['origin']}`)", "",
         f"> Metrics below are generated from `{metadata['path']}` and the current test-case annotations.", "",
         "## Execution Summary", "",
         "| Metric | Result |", "|---|---:|",
@@ -599,11 +756,11 @@ def main():
         "Coverage includes storefront UI, administration, API probes, database persistence, accessibility, and non-functional checks.",
         f"The {automated_count} automated methods map to a {total_cases}-case catalog; unautomated cases remain manual/planned scope.",
         f"The k6 report is a separate HTTP browse/search run ({k6_summary()}), not a browser checkout workload or current CI gate.",
-        "GitHub Actions runs smoke and API suites only. A successful Jenkins dispatch is not a downstream test result.",
-        "The axe default threshold is critical impact; strict audits at serious impact flag the upstream storefront color-contrast defect.",
+        "GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.",
+        "The axe default threshold is critical impact; strict audits at serious impact flag contrast and link visibility issues.",
         "The traceability matrix and execution summary are generated alongside this report.",
     ])
-    CLOSURE_OUT_PATH.write_text("\n".join(closure_lines) + "\n", encoding="utf-8", newline="\n")
+    output(CLOSURE_OUT_PATH).write_text("\n".join(closure_lines) + "\n", encoding="utf-8", newline="\n")
 
     readme_lines = [
         f"## Reconciled Execution Summary (`{timestamp}`)", "",
@@ -618,25 +775,20 @@ def main():
         f"| Passed / Failed / Skipped | {passed_count} / {failed_count} / {skipped_count} | `docs/execution-summary.md` |",
         f"| k6 Storefront Load Benchmark | {k6_summary()} | `evidence/performance/k6-summary.json` |", "",
         f"This run covers the executed automated methods only. The {automated_count} automated methods map to a {total_cases}-case catalog; it is not 100% coverage of all planned cases.",
-        "GitHub Actions runs smoke and API suites only. A green Jenkins dispatch confirms acceptance of the request, not the downstream test result.",
+        "GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.",
         "The axe default threshold is critical impact; critical findings fail the scan. Strict serious-impact audits can be run on demand with -Da11y.failOnImpact=serious.", "",
     ]
-    replace_readme_summary("\n".join(readme_lines))
+    replace_readme_summary("\n".join(readme_lines), output(README_PATH))
     badge_color = "brightgreen" if failed_count == 0 and skipped_count == 0 else "yellow"
     badge = (
         f"[![Test Suite](https://img.shields.io/badge/Tests-{passed_count}%2F{executed_count}%20Passed-{badge_color}.svg)]"
         "(docs/execution-summary.md)"
     )
-    readme = README_PATH.read_text(encoding="utf-8")
+    readme = output(README_PATH).read_text(encoding="utf-8")
     readme, badge_replacements = re.subn(r"^\[!\[Test Suite\].*$", badge, readme, count=1, flags=re.MULTILINE)
     if badge_replacements != 1:
         raise ValueError("Could not locate the Test Suite badge in README.md")
-    README_PATH.write_text(readme, encoding="utf-8", newline="\n")
-
-    print(
-        f"[update-baseline] Reconciled {executed_count}/{automated_count} automated methods: "
-        f"{passed_count} passed, {failed_count} failed, {skipped_count} skipped."
-    )
+    output(README_PATH).write_text(readme, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,12 @@
 # Test Strategy — nopCommerce QA Engineering Project
 
-> **Document ID:** STRAT-NOP-4.90.8  
-> **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)  
+> **Document ID:** STRAT-NOP-4.90.8<br>
+> **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)<br>
 > **Technology Stack:** Java 21 · Playwright Java 1.49.0 · TestNG 7.10.2 · Maven · Docker (MSSQL 2022)
-> **Sign-off / Governance:** Self-assessed by the project author acting as QA Lead. No other reviewer or external stakeholder was involved.  
-> **Base Evaluation Date:** 2026-12-19  
-> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)
+> **Sign-off / Governance:** Self-assessed by the project author acting as QA Lead. No other reviewer or external stakeholder was involved.<br>
+> **Base Evaluation Date:** 2026-12-24<br>
+> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)<br>
+> **Qase TCM Project:** `NOPQA` (`https://app.qase.io/project/NOPQA` · Plans: `https://app.qase.io/plan/NOPQA` · Runs: `https://app.qase.io/run/NOPQA`)
 
 ---
 
@@ -29,21 +30,21 @@ This Test Strategy defines the architectural approach, quality gates, execution 
 ```
              / \
             /   \      Accessibility (Axe-core), NFR & Performance (k6)
-           / A11Y\     9 Automated (5 A11y + 4 NFR) + k6 HTTP Benchmark
+           / A11Y\     10 Automated (6 A11y + 4 NFR) + k6 HTTP Benchmark
           /-------\
          /   UI    \   End-to-End & Regression UI Tests (Playwright Java)
-        /   TESTS   \  44 Automated (41 UI + 3 Smoke Gate)
+        /   TESTS   \  51 Automated (48 UI + 3 Smoke Gate)
        /-------------\
       / HTTP & DB INT \ HTTP Protocol Health + Direct MSSQL Validations
-     /-----------------\ 10 Automated (6 API Probes + 4 JDBC DB Checks)
+     /-----------------\ 14 Automated (9 API Probes + 5 JDBC DB Checks)
 ```
 
 | Layer | Primary Tool | Target Scope | Execution Frequency |
 |---|---|---|---|
-| **Storefront & Admin UI** | Playwright Java + TestNG | Full end-to-end user workflows, catalog browsing, cart mutations, checkout | PR Smokes & Nightly Regression |
+| **Storefront & Admin UI** | Playwright Java + TestNG | Full end-to-end user workflows, catalog browsing, cart mutations, checkout | PR smoke and commerce, full regression on main |
 | **HTTP Protocol & Form** | Playwright `APIRequestContext` | Response headers, status codes (200/302/400), anti-forgery token extraction | Every CI build (fast gate) |
 | **Database Verification** | JDBC (Microsoft SQL Server) | Read-only assertions over customer, order/item, and storefront-created cart state; cleanup is limited to unique test data | Post-UI transactional tests |
-| **Accessibility** | Deque axe-core Playwright | WCAG 2.1 A/AA scans on five storefront pages; `critical` impact fails by default (`serious` available via `-Da11y.failOnImpact=serious`) | Explicit suite run; not part of the current GitHub Actions gate |
+| **Accessibility** | Deque axe-core Playwright | WCAG 2.1 A/AA scans on eight storefront states; `critical` impact fails by default (`serious` available via `-Da11y.failOnImpact=serious`) | Full regression on main or explicit suite |
 | **Performance Profiling**| k6 | Separate HTTP browse/search request workload against the local AUT | Manual benchmark; not a current CI gate |
 
 ---
@@ -77,18 +78,18 @@ public class PlaywrightFactory {
 
 ## 4. Traceability & Evidence Mechanism
 
-1. **Custom Test Case Annotation:**  
+1. **Custom Test Case Annotation:**
    Automated methods use `@TestCase(value = "TC-...", requirementId = "REQ-...")`, mapped to the requirements and catalog:
    ```java
    @Test(groups = {"smoke", "regression"})
    @TestCase(value = "TC-AUTH-001", requirementId = "REQ-AUTH-001")
    public void testSuccessfulUserRegistration() { ... }
    ```
-2. **Automated Evidence Reconciliation:**  
+2. **Automated Evidence Reconciliation:**
    `scripts/reconcile_rtm.py` cross-references the Java annotations, catalog CSV, and the latest TestNG XML report. It generates:
    * Real Execution Summary (Pass / Fail / Skipped / Not Run)
    * Real Requirements Traceability Matrix (RTM) coverage percentages
-3. **Artifact Retention Policy:**  
+3. **Artifact Retention Policy:**
    Sanitized Surefire XML/HTML reports (`evidence/surefire-reports/`), axe-core JSONs (`evidence/a11y/`), and k6 summaries (`evidence/performance/`) are retained in Git; transient build outputs (`target/`), Allure results, failure screenshots (`evidence/failures/`), and Playwright zip traces (`evidence/traces/`) are generated locally/in CI and git-ignored.
 
 ---
@@ -97,8 +98,8 @@ public class PlaywrightFactory {
 
 1. **Dynamic Unique Data:** Customer tests use UUID-based email addresses. Test-created accounts and their test-owned data are deleted transactionally by exact generated email, including when a test fails; cleanup failures are logged and suppressed onto the original test failure.
 2. **Deterministic Seed Data:** Catalog browsing and search tests rely on the default nopCommerce 4.90.8 sample catalog (e.g., `"Build your own computer"`, `"Apple MacBook Pro"`).
-3. **Credential Security:**  
-   * **Zero hardcoded credentials in version control.**
+3. **Credential Security:**
+   * **Keep secrets out of source. Follow SECURITY.md for historical credential exposure.**
    * Sensitive values (admin password, DB credentials) reside in `.env` (git-ignored) and are loaded via a `ConfigReader`.
    * A clean `.env.example` file is maintained in the root directory.
 
@@ -134,14 +135,16 @@ public class PlaywrightFactory {
 | **Database client / pool** | Microsoft JDBC / HikariCP | 12.8.1.jre11 / 5.1.0 | JDBC verification and cleanup |
 | **Performance** | k6 | 0.54.0 in the retained benchmark | Separate HTTP browse/search run |
 | **Reporting** | Allure | 2.29.0 | Allure results and TestNG attachments via `TestListener` |
-| **CI/CD** | Jenkins + GitHub Actions | Jenkinsfile / workflow YAML | Jenkins-selected TestNG suite; GitHub smoke and API gates |
+| **CI/CD** | Jenkins + GitHub Actions | Jenkinsfile / workflow YAML | Jenkins-selected TestNG suite; GitHub PR gates and main regression |
+| **Project / Defect Tracking** | Jira Cloud (`NOPQA`) | Free / Trial (4 users) | 60 issues (Epics, Stories, Sub-tasks, real Bugs) & team ownership |
+| **Test Case Management (TCM)** | Qase Cloud (`NOPQA`) | Free plan (4 users, 2 active runs, 30-day retention) | 110 cases across 10 suites, 4 original test plans (47 manual), manual runs |
 
 ## 8. Current Coverage, CI, and Known Findings
 
-The test catalog contains **110 cases** (`docs/test-cases.csv` / `docs/test-cases.md`), of which **63 automated methods** currently have `@TestCase` mappings (**57.3%** catalog automation). This is not 100% coverage of the planned catalog; the remaining **47** cases are manual/planned scope distributed across the 4-member team in Jira (`NOPQA`) for execution and TCM upload. Execution counts are generated from TestNG reports and verified/reconciled by `scripts/reconcile_rtm.py`.
+The 110-case catalog includes **75 automated methods (68.2%)** and 35 planned cases. The four original [Qase plans](https://app.qase.io/plan/NOPQA) included 47 manual cases across the assignments for Deependra Singh Rajput, Prajakt Kharat, Shivam Chauhan and Shankar Joshi. The lead can reassign cases in Jira. Reconcile the local imports before the next run.
 
-The GitHub Actions workflow runs the selected smoke suite and a separate API suite (`--verify-only` RTM check). It does not execute the full UI regression, database, accessibility, or NFR suites. A green dispatch workflow for Jenkins confirms only that Jenkins accepted the build request; it does not wait for or verify the downstream test result.
+Pull requests run smoke, API and commerce checks. Main runs full regression and the weekly schedule selects three browser engines. Optional Jenkins dispatch waits for the downstream result when configured.
 
-The retained k6 summary is a separate **HTTP storefront browse/search** run (25 peak VUs, 112.89 seconds, 1013 requests, median 72.97 ms, p95 257.73 ms). It is not a browser checkout workload and is not a current CI gate.
+The independent k6 HTTP browse/search benchmark reached 25 peak VUs over 174.51 seconds with 1,961 requests, median 82.82 ms and p95 249.58 ms. This workload excludes checkout.
 
-The axe scans retain full rule and node data. The default failure threshold is `critical` so CI pipelines catch severe regressions without failing on accepted upstream theme debt, and is configurable through `a11y.failOnImpact` / `A11Y_FAIL_ON_IMPACT` (e.g., `serious` for strict audits); reports are written under `a11y.reportDirectory` (default `target/a11y-reports`, synced to `evidence/a11y` on `--update-baseline`). The current saved scans show serious `color-contrast` findings, including white text on `#4ab2f1` at 2.35:1 where 4.5:1 is expected for normal text (`DEF-A11Y-001` / `RSK-012`). Because the automation repository contains no nopCommerce storefront CSS to repair this product defect, strict `-Da11y.failOnImpact=serious` runs report/fail those contrast nodes visibly rather than excluding the `color-contrast` rule.
+Axe retains the full results for eight states. With the default critical threshold all six methods pass. A serious threshold flags 72 contrast nodes and one link visibility issue. Review the 87 incomplete node checks manually. See DEF-A11Y-001 and DEF-A11Y-002 in the defect log. Use `-Da11y.failOnImpact=serious` to check an upstream fix.

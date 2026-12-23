@@ -2,11 +2,9 @@ package com.qa.nopcommerce.tests.ui;
 
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.qa.nopcommerce.annotation.TestCase;
-import com.qa.nopcommerce.base.BaseTest;
-import com.qa.nopcommerce.database.DatabaseManager;
+import com.qa.nopcommerce.base.StoreTest;
 import com.qa.nopcommerce.pages.CustomerInfoPage;
 import com.qa.nopcommerce.pages.ProductDetailsPage;
-import com.qa.nopcommerce.pages.RegisterPage;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -17,42 +15,18 @@ import org.testng.annotations.Test;
 
 import java.util.UUID;
 import java.util.regex.Pattern;
-import java.util.function.Consumer;
 
 @Epic("Storefront Core")
 @Feature("Customer Profile, Address CRUD & Product Reviews")
-public class CustomerAccountTest extends BaseTest {
-
-    private String createIsolatedCustomerEmail(String prefix) {
-        return prefix + "_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
-    }
-
-    private void registerIsolatedCustomer(String email) {
-        String password = "QaUser@" + UUID.randomUUID().toString().substring(0, 8);
-        navigateTo("/register");
-        RegisterPage registerPage = new RegisterPage(getPage());
-        registerPage.selectGender("male");
-        registerPage.fillRegistrationForm("Alex", "CustomerQA", email, "Isolated QA Org", password, password);
-        registerPage.clickRegisterButton();
-        Assert.assertTrue(registerPage.isRegistrationSuccess(), "Expected registration to complete successfully");
-    }
-
-    private void withIsolatedCustomer(String prefix, Consumer<String> testBody, Runnable... additionalCleanups) {
-        String email = createIsolatedCustomerEmail(prefix);
-        Runnable[] cleanupActions = java.util.Arrays.copyOf(additionalCleanups, additionalCleanups.length + 1);
-        cleanupActions[additionalCleanups.length] = () -> DatabaseManager.deleteIsolatedCustomerByEmail(email);
-        runWithCleanup("isolated customer " + email, () -> {
-            registerIsolatedCustomer(email);
-            testBody.accept(email);
-        }, cleanupActions);
-    }
+public class CustomerAccountTest extends StoreTest {
 
     @Test(groups = {"ui", "customer"})
     @TestCase(value = "TC-CUST-001", requirementId = "REQ-CUST-001")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify customer info page renders personal information fields and persists profile updates")
     public void testCustomerInfoPageRendering() {
-        withIsolatedCustomer("nop_profile", email -> {
+        withCustomer(customer -> {
+            String email = customer.email();
             navigateTo("/customer/info");
             CustomerInfoPage infoPage = new CustomerInfoPage(getPage());
 
@@ -68,16 +42,13 @@ public class CustomerAccountTest extends BaseTest {
         });
     }
 
-    private void withIsolatedCustomer(String prefix, Consumer<String> testBody) {
-        withIsolatedCustomer(prefix, testBody, new Runnable[0]);
-    }
-
     @Test(groups = {"ui", "customer", "address"})
     @TestCase(value = "TC-CUST-002", requirementId = "REQ-CUST-002")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify customer can create, edit, and delete an address in the Customer Address Book with full cleanup")
     public void testCustomerAddressCreateEditAndDelete() {
-        withIsolatedCustomer("nop_addr", email -> {
+        withCustomer(customer -> {
+            String email = customer.email();
             String initialStreet = "101 QA Automation Way " + UUID.randomUUID().toString().substring(0, 4);
             String updatedStreet = "202 Updated Suite Blvd " + UUID.randomUUID().toString().substring(0, 4);
 
@@ -108,7 +79,8 @@ public class CustomerAccountTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Verify deleting a saved customer address removes it from the address book and leaves no residual records")
     public void testDeleteCustomerAddressFromAddressBook() {
-        withIsolatedCustomer("nop_deladdr", email -> {
+        withCustomer(customer -> {
+            String email = customer.email();
             String street = "303 Ephemeral Lane " + UUID.randomUUID().toString().substring(0, 4);
 
             navigateTo("/customer/addresses");
@@ -129,13 +101,18 @@ public class CustomerAccountTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Verify authenticated customer order history page loads cleanly")
     public void testCustomerOrdersPage() {
-        withIsolatedCustomer("nop_orders", email -> {
+        withCustomer(customer -> {
+            int id = placeOrder(customer.email(), false);
             navigateTo("/order/history");
-
-            CustomerInfoPage infoPage = new CustomerInfoPage(getPage());
-            PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*order/history.*"));
-            Assert.assertTrue(infoPage.getPageTitleText().contains("My account - Orders"),
-                    "Expected page title to contain My account - Orders");
+            var order = getPage().locator(".order-list .order-item").filter(
+                    new com.microsoft.playwright.Locator.FilterOptions().setHasText("Order Number: " + id));
+            PlaywrightAssertions.assertThat(order).hasCount(1);
+            PlaywrightAssertions.assertThat(order).containsText("Pending");
+            PlaywrightAssertions.assertThat(order).containsText(
+                    Pattern.compile("Order Date:.*[0-9]{4}"));
+            PlaywrightAssertions.assertThat(order).containsText("$3,600.00");
+            order.getByText("Details").click();
+            verifyDetails(id);
         });
     }
 
@@ -144,9 +121,9 @@ public class CustomerAccountTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify registered user can submit a product review and verify its rendering on the product page")
     public void testSubmitProductReviewAsRegisteredUser() {
-        String reviewTitle = "QA Verified Review " + UUID.randomUUID().toString().substring(0, 6);
+        String reviewTitle = "QA Verified Review " + UUID.randomUUID().toString();
         String reviewBody = "Automated E2E verification of product review submission with isolated customer account.";
-        withIsolatedCustomer("nop_reviewer", email -> {
+        withCustomer(customer -> {
             navigateTo("/build-your-own-computer");
             ProductDetailsPage productPage = new ProductDetailsPage(getPage());
             productPage.openProductReviewsSection();
@@ -156,7 +133,7 @@ public class CustomerAccountTest extends BaseTest {
             Assert.assertTrue(productPage.getReviewResultNotificationText().contains("Product review is successfully added"),
                     "Expected review successfully added notification");
             Assert.assertTrue(productPage.isReviewPresent(reviewTitle), "Expected submitted review title in review list");
-        }, () -> DatabaseManager.deleteProductReviewByTitle(reviewTitle));
+        });
     }
 
     @Test(groups = {"ui", "customer", "reviews"})

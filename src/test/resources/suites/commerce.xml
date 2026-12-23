@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="nopCommerce Commercial Journeys">
+    <test name="Customer login and order placement">
+        <classes>
+            <class name="com.qa.nopcommerce.tests.ui.AuthTest"/>
+            <class name="com.qa.nopcommerce.tests.ui.CheckoutTest"/>
+        </classes>
+    </test>
+</suite>

@@ -35,6 +35,9 @@ public abstract class BaseTest {
                 ? browserParam
                 : ConfigReader.getBrowser();
 
+        if (getClass().getPackageName().endsWith(".ui") || getClass().getPackageName().endsWith(".db")) {
+            com.qa.nopcommerce.database.DatabaseManager.requireQaDatabase();
+        }
         boolean headless = ConfigReader.isHeadless();
         PlaywrightFactory.initBrowser(browserName, headless);
         log.info("Initialized test session – browser={}, headless={}, thread={}",
@@ -62,7 +65,9 @@ public abstract class BaseTest {
         String baseUrl = ConfigReader.getBaseUrl();
         String targetUrl = path.startsWith("http") ? path : baseUrl + (path.startsWith("/") ? path : "/" + path);
         log.info("Navigating to: {}", targetUrl);
-        getPage().navigate(targetUrl, new Page.NavigateOptions().setWaitUntil(waitUntil));
+        io.qameta.allure.Allure.step("Open " + java.net.URI.create(targetUrl).getPath(), () -> {
+            getPage().navigate(targetUrl, new Page.NavigateOptions().setWaitUntil(waitUntil));
+        });
     }
 
     protected final void runWithCleanup(String description, Runnable action, Runnable... cleanupActions) {

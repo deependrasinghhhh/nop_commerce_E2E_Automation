@@ -11,4 +11,5 @@ SELECT
     sci.UpdatedOnUtc
 FROM ShoppingCartItem sci
 WHERE sci.CustomerId = :customerId
+  AND sci.ShoppingCartTypeId = 1
   AND sci.ProductId = :productId;
