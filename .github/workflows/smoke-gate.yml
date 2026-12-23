@@ -36,7 +36,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Create disposable SQL credentials for this runner
         shell: bash
@@ -162,7 +162,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Create disposable SQL credentials for this runner
         shell: bash
@@ -218,7 +218,7 @@ jobs:
   framework:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -238,7 +238,7 @@ jobs:
     env:
       PROFILE: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && 'commerce' || 'regression' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
