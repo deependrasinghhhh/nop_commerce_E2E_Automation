@@ -54,7 +54,7 @@ jobs:
           cache: 'maven'
 
       - name: Set up Python for RTM Reconciliation
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -183,7 +183,7 @@ jobs:
         run: |
           bash docker/bootstrap-aut.sh
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -219,7 +219,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: |
@@ -244,7 +244,7 @@ jobs:
           java-version: '21'
           distribution: temurin
           cache: maven
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Create disposable SQL credentials for this runner
