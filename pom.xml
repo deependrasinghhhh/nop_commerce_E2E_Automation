@@ -124,6 +124,11 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.4</version>
+            </plugin>
             <!-- Compiler Plugin targeting Java 21 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -173,6 +178,12 @@
     </build>
 
     <profiles>
+        <profile>
+            <id>commerce</id>
+            <properties>
+                <suiteFile>src/test/resources/suites/commerce.xml</suiteFile>
+            </properties>
+        </profile>
         <profile>
             <id>smoke</id>
             <activation>

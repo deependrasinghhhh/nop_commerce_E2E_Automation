@@ -1,9 +1,11 @@
 # System Requirements Specification (SRS) — nopCommerce 4.90.8
 
-> **Document ID:** SRS-NOP-4.90.8  
-> **Status:** Baseline Approved (Self-Assessed)  
-> **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)  
-> **Scope:** Functional and Non-Functional Requirements for QA Automation Scope  
+> **Document ID:** SRS-NOP-4.90.8<br>
+> **Status:** Baseline Approved (Self-Assessed)<br>
+> **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)<br>
+> **Scope:** Functional and Non-Functional Requirements for QA Automation Scope<br>
+> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)<br>
+> **Qase TCM Project:** `NOPQA` (`https://app.qase.io/project/NOPQA` · Plans: `https://app.qase.io/plan/NOPQA`)<br>
 
 ---
 
@@ -25,6 +27,9 @@ To ensure end-to-end traceability across the STLC, every requirement follows a s
 | `REQ-NFR` | Non-Functional Requirements | Performance benchmarks, cross-browser compatibility, automation stability |
 
 ### Priority Legend
+
+Requirements describe feature risk. Individual test cases have separate scenario priorities. A mapped method can cover part of a requirement. Review acceptance criteria alongside execution results.
+
 * **P1 (Critical):** Core commercial path (blocker if failed; smoke test scope).
 * **P2 (High):** Standard user journeys and key secondary features (regression scope).
 * **P3 (Medium):** Edge cases, validation messages, and supplementary interactions.
@@ -150,7 +155,7 @@ To ensure end-to-end traceability across the STLC, every requirement follows a s
 
 | ID | Priority | Title | Description & Acceptance Criteria |
 |---|---|---|---|
-| `REQ-A11Y-001` | P2 | WCAG 2.1 AA Compliance - Storefront | Core storefront pages (`/`, `/register`, `/login`, `/cart`, PDP) shall be evaluated using `com.deque.html.axe-core:playwright` against WCAG 2.1 AA rule tags (`wcag2a`, `wcag2aa`). |
+| `REQ-A11Y-001` | P2 | WCAG 2.1 AA Compliance - Storefront | Core storefront pages (`/`, `/register`, `/login`, `/cart`, PDP) shall be evaluated using `com.deque.html.axe-core:playwright` against WCAG 2.1 AA rule tags (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`). |
 | `REQ-A11Y-002` | P2 | Accessibility Zero Critical Violations | Automated axe scans shall identify and assert zero critical-severity violations (color contrast, missing form labels, button names) on the main navigation and checkout landing pages. |
 
 ---
@@ -159,10 +164,10 @@ To ensure end-to-end traceability across the STLC, every requirement follows a s
 
 | ID | Priority | Title | Description & Acceptance Criteria |
 |---|---|---|---|
-| `REQ-NFR-001` | P1 | Cross-Browser Compatibility *(Deferred — Architectural / CLI Matrix)* | The automated test suite shall support execution across **Chromium**, **Firefox**, and **WebKit** using Playwright Java browser binaries via `-Dbrowser=...`. *Deferred as a standalone test case; verified via CLI/Jenkins browser matrix execution.* |
+| `REQ-NFR-001` | P1 | Cross-Browser Compatibility *(Deferred — Architectural / CLI Matrix)* | The automated test suite shall support execution across **Chromium**, **Firefox**, and **WebKit** using Playwright Java browser binaries via `-Dbrowser=...`. *Deferred as a standalone test case; local smoke evidence covers three engines and the full local baseline covers Chromium.* |
 | `REQ-NFR-002` | P1 | Thread-Safe Concurrency *(Deferred — Architectural Standard)* | The test framework shall isolate browser contexts via `ThreadLocal<Playwright>` and `ThreadLocal<BrowserContext>`, supporting parallel TestNG execution (`thread-count=2`+) with zero race conditions. *Deferred as a standalone test case; verified continuously via parallel `ui.xml`/`regression.xml` runs.* |
 | `REQ-NFR-003` | P1 | Local Container Performance Baseline | The local containerized instance shall render primary storefront routes promptly, keeping k6 median HTTP latency `< 1500 ms` (`p95 < 2500 ms`) and CI document load + header visibility `< 15000 ms`. |
 | `REQ-NFR-004` | P1 | Zero Hardcoded Sleep Policies *(Deferred — Architectural Standard)* | Test automation code shall strictly prohibit `Thread.sleep()`. All synchronizations must leverage Playwright's auto-waiting assertions (`PlaywrightAssertions.assertThat()`) or explicit polling. *Deferred as a standalone test case; enforced globally via static review and CI policy.* |
-| `REQ-NFR-005` | P1 | Automatic Evidence Capture *(Deferred — Architectural Standard)* | Test execution failures must automatically capture a full-resolution screenshot and Playwright zip trace through a TestNG failure listener, attached to surefire/allure reports. *Deferred as a standalone test case; enforced globally via `TestListener` failure hooks.* |
+| `REQ-NFR-005` | P1 | Automatic Evidence Capture *(Deferred — Architectural Standard)* | Browser failures with an active page should capture screenshots and traces when enabled. Shared authenticated CI jobs disable sensitive attachments. *Deferred as a standalone test case; enforced globally via `TestListener` failure hooks.* |
 | `REQ-NFR-006` | P1 | Responsive Storefront Viewport Adaptation | Storefront pages shall adapt cleanly across desktop (`1920x1080`) and mobile (`375x667`) viewports, exposing the mobile menu trigger with zero horizontal overflow. |
 | `REQ-NFR-007` | P2 | Core Asset HTTP Stability | Full storefront page load and dependent asset responses shall complete with zero uncaught HTTP `5xx` internal server errors. |

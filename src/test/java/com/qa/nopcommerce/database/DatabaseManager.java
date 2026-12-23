@@ -13,7 +13,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalInt;
-import java.util.regex.Pattern;
+import java.util.UUID;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.math.BigDecimal;
 
 /**
  * Thread-safe Database Manager providing pooled JDBC verification and isolated test-data
@@ -24,11 +29,46 @@ import java.util.regex.Pattern;
  */
 public class DatabaseManager {
     private static final Logger log = LoggerFactory.getLogger(DatabaseManager.class);
-    private static final Pattern ISOLATED_CUSTOMER_EMAIL = Pattern.compile(
-            "^(?:nop_(?:qa|profile|addr|deladdr|orders|reviewer)_[0-9a-f]{8}|"
-                    + "nop_(?:qa|profile|addr|deladdr|orders|reviewer)_[0-9a-f]{32}|"
-                    + "qa_(?:db_cart|checkout)_[0-9a-f]{32})@example\\.com$",
-            Pattern.CASE_INSENSITIVE);
+    private static final Set<String> issued = ConcurrentHashMap.newKeySet();
+
+    public static String newCustomerEmail(boolean guest) {
+        String email = (guest ? "qa_checkout_" : "nop_qa_") + UUID.randomUUID().toString().replace("-", "") + "@example.com";
+        issued.add(email);
+        return email;
+    }
+
+    public static String newCoupon() {
+        String code = "QAE2E_" + UUID.randomUUID().toString().replace("-", "");
+        issued.add(code);
+        return code;
+    }
+
+    private static void verifyDatabase(Connection connection) throws SQLException {
+        String expected = ConfigReader.get("qaDbId", "");
+        if (expected.isBlank()) {
+            try {
+                expected = Files.readString(Path.of(".qa-db-id")).trim();
+            } catch (java.io.IOException ex) {
+                throw new IllegalStateException("Missing QA database identity. Run docker/bootstrap-aut.sh or set QA_DB_ID.", ex);
+            }
+        }
+        try (PreparedStatement stmt = connection.prepareStatement(
+                "SELECT database_guid FROM sys.database_recovery_status WHERE database_id=DB_ID() AND DB_NAME()='nopcommerce_db'");
+             ResultSet rs = stmt.executeQuery()) {
+            if (!rs.next() || !expected.equalsIgnoreCase(rs.getString(1))) {
+                throw new IllegalStateException("Database does not match the isolated QA instance");
+            }
+        }
+    }
+
+    public static void requireQaDatabase() {
+        try (Connection conn = getConnection()) {
+            verifyDatabase(conn);
+        } catch (SQLException ex) {
+            throw new IllegalStateException("Cannot verify QA database identity", ex);
+        }
+    }
+
     private static volatile HikariDataSource dataSource;
 
     private DatabaseManager() {
@@ -99,7 +139,7 @@ public class DatabaseManager {
     }
 
     public static boolean customerExists(String email) {
-        String sql = "SELECT COUNT(1) AS TotalCount FROM Customer WHERE Email = ? AND Deleted = 0";
+        String sql = "SELECT COUNT(1) AS TotalCount FROM Customer WHERE Email = ? AND Active = 1 AND Deleted = 0";
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, email);
@@ -115,7 +155,7 @@ public class DatabaseManager {
     }
 
     public static OptionalInt findCustomerIdByEmail(String email) {
-        String sql = "SELECT TOP (1) Id FROM Customer WHERE Email = ? AND Deleted = 0 ORDER BY Id DESC";
+        String sql = "SELECT TOP (1) Id FROM Customer WHERE Email = ? AND Active = 1 AND Deleted = 0 ORDER BY Id DESC";
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, email);
@@ -132,48 +172,70 @@ public class DatabaseManager {
                 new IllegalStateException("No active customer found for email " + email));
     }
 
-    public static boolean orderExists(int orderId) {
-        String sql = "SELECT COUNT(1) AS TotalCount FROM [Order] WHERE Id = ? AND Deleted = 0";
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    public static int macBookStock() {
+        try (Connection conn = getConnection(); PreparedStatement s = conn.prepareStatement(
+                "SELECT StockQuantity FROM Product WHERE Id=4 AND Name='Apple MacBook Pro' AND ManageInventoryMethodId=1");
+             ResultSet rs = s.executeQuery()) {
+            if (!rs.next()) throw new IllegalStateException("Expected tracked MacBook fixture");
+            return rs.getInt(1);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Cannot read stock", e);
+        }
+    }
+
+    // The storefront caches product quantities. Incrementing the database value alone loses stock on repeated orders.
+    public static void restoreStock(int before, int orderId, String email) {
+        if (!issued.contains(email)) throw new IllegalArgumentException("Unowned checkout");
+        String sql = """
+                UPDATE p SET StockQuantity=? FROM Product p
+                JOIN OrderItem oi ON oi.ProductId=p.Id JOIN [Order] o ON o.Id=oi.OrderId
+                JOIN Address a ON a.Id=o.BillingAddressId
+                JOIN StockQuantityHistory h ON h.ProductId=p.Id
+                WHERE p.Id=4 AND o.Id=? AND a.Email=? AND oi.Quantity=2
+                  AND h.Id=(SELECT MAX(Id) FROM StockQuantityHistory WHERE ProductId=4)
+                  AND h.Message LIKE ? AND h.QuantityAdjustment=-2 AND p.StockQuantity=h.StockQuantity
+                """;
+        try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            verifyDatabase(conn);
+            stmt.setInt(1, before);
+            stmt.setInt(2, orderId);
+            stmt.setString(3, email);
+            stmt.setString(4, "%#" + orderId);
+            if (stmt.executeUpdate() != 1) throw new IllegalStateException("Unexpected concurrent stock change");
+        } catch (SQLException ex) {
+            throw new IllegalStateException("Stock compensation failed", ex);
+        }
+    }
+
+    /** Match the actual checkout, including its single line item and the seeded offline payment terms. */
+    public static void verifyOrder(int orderId, String email, BigDecimal expectedTotal) {
+        String sql = """
+                SELECT o.OrderTotal, o.OrderSubtotalInclTax, oi.UnitPriceInclTax, oi.PriceInclTax
+                FROM [Order] o JOIN OrderItem oi ON oi.OrderId=o.Id
+                JOIN Customer c ON c.Id=o.CustomerId
+                JOIN Address a ON a.Id=o.BillingAddressId
+                WHERE o.Id=? AND o.Deleted=0 AND o.OrderGuid IS NOT NULL AND a.Email=?
+                  AND (c.Email=? OR NULLIF(c.Email,'') IS NULL)
+                  AND o.PaymentMethodSystemName='Payments.CheckMoneyOrder'
+                  AND o.ShippingMethod='Ground' AND o.OrderShippingInclTax=0
+                  AND o.OrderStatusId=10 AND o.PaymentStatusId=10
+                  AND oi.Quantity=2 AND oi.ProductId=4
+                  AND (SELECT COUNT(*) FROM OrderItem WHERE OrderId=o.Id)=1
+                """;
+        try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, orderId);
+            stmt.setString(2, email);
+            stmt.setString(3, email);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("TotalCount") > 0;
+                if (!rs.next() || rs.getBigDecimal(1).compareTo(expectedTotal) != 0
+                        || rs.getBigDecimal(2).compareTo(new BigDecimal("3600")) != 0
+                        || rs.getBigDecimal(3).compareTo(new BigDecimal("1800")) != 0
+                        || rs.getBigDecimal(4).compareTo(new BigDecimal("3600")) != 0) {
+                    throw new AssertionError("Order " + orderId + " does not match the confirmed MacBook order");
                 }
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Database query failed for orderExists", e);
-        }
-        throw new IllegalStateException("Order existence query returned no result row");
-    }
-
-    public static int getActiveOrderCount() {
-        String sql = "SELECT COUNT(1) AS TotalCount FROM [Order] WHERE Deleted = 0";
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-            if (rs.next()) {
-                return rs.getInt("TotalCount");
-            }
-            throw new IllegalStateException("Active order count query returned no result row");
-        } catch (SQLException e) {
-            throw new IllegalStateException("Database query failed for getActiveOrderCount", e);
-        }
-    }
-
-    public static int getActiveOrderCountWithItems() {
-        String sql = "SELECT COUNT(DISTINCT o.Id) AS TotalCount " +
-                "FROM [Order] o INNER JOIN OrderItem oi ON oi.OrderId = o.Id WHERE o.Deleted = 0";
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-            if (rs.next()) {
-                return rs.getInt("TotalCount");
-            }
-            throw new IllegalStateException("Active order-with-items query returned no result row");
-        } catch (SQLException e) {
-            throw new IllegalStateException("Database query failed for getActiveOrderCountWithItems", e);
+            throw new IllegalStateException("Order verification failed", e);
         }
     }
 
@@ -217,64 +279,23 @@ public class DatabaseManager {
         throw new IllegalStateException("Shopping cart quantity query returned no result row");
     }
 
-    /**
-     * Checks whether a persisted active order exists for the specified registered customer email
-     * or guest billing address email and numeric order ID.
-     */
-    public static boolean orderExistsForCustomerEmail(int orderId, String customerEmail) {
-        String sql = "SELECT COUNT(1) AS TotalCount FROM [Order] o "
-                + "INNER JOIN Customer c ON c.Id = o.CustomerId "
-                + "LEFT JOIN Address ba ON ba.Id = o.BillingAddressId "
-                + "WHERE o.Id = ? AND o.Deleted = 0 AND (c.Email = ? OR ba.Email = ?)";
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, orderId);
-            stmt.setString(2, customerEmail);
-            stmt.setString(3, customerEmail);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("TotalCount") > 0;
-                }
-            }
-        } catch (SQLException e) {
-            throw new IllegalStateException("Database query failed for orderExistsForCustomerEmail", e);
-        }
-        throw new IllegalStateException("Customer order check query returned no result row");
-    }
-
-    public static int deleteShoppingCartItemsForCustomer(int customerId) {
-        String sql = "DELETE FROM ShoppingCartItem WHERE CustomerId = ?";
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, customerId);
-            return stmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new IllegalStateException("Database cleanup failed for ShoppingCartItem", e);
-        }
-    }
-
-    /**
-     * Physically removes one account (or anonymous guest customer matching billing address email)
-     * created by an isolated test, including any test-owned orders, cart items, reviews, generic
-     * attributes, and orphan addresses. The email allowlist protects seeded accounts.
-     */
+    /** Only identities generated in this JVM are eligible. Never expand a match to another account. */
     public static int deleteIsolatedCustomerByEmail(String email) {
-        if (email == null || email.isBlank()) {
-            return 0;
+        if (email == null || !issued.contains(email) || !email.endsWith("@example.com")) {
+            throw new IllegalArgumentException("Refusing cleanup of an unowned customer");
         }
-        if (!ISOLATED_CUSTOMER_EMAIL.matcher(email).matches()) {
-            throw new IllegalArgumentException("Refusing isolated-customer cleanup for an unrecognized test email.");
-        }
-
-        String customerIdsSql = "SELECT DISTINCT Id FROM ("
-                + "SELECT Id FROM Customer WHERE Email = ? "
-                + "UNION "
-                + "SELECT c.Id FROM Customer c INNER JOIN Address a ON c.BillingAddress_Id = a.Id OR c.ShippingAddress_Id = a.Id WHERE a.Email = ? "
-                + "UNION "
-                + "SELECT o.CustomerId AS Id FROM [Order] o INNER JOIN Address a ON o.BillingAddressId = a.Id WHERE a.Email = ? "
-                + "UNION "
-                + "SELECT ca.Customer_Id AS Id FROM CustomerAddresses ca INNER JOIN Address a ON ca.Address_Id = a.Id WHERE a.Email = ?"
-                + ") AS MatchedCustomers";
+        String customerIdsSql = """
+                SELECT c.Id FROM Customer c WITH (UPDLOCK, HOLDLOCK)
+                WHERE c.IsSystemAccount=0 AND NOT EXISTS (
+                    SELECT 1 FROM Customer_CustomerRole_Mapping m JOIN CustomerRole r ON r.Id=m.CustomerRole_Id
+                    WHERE m.Customer_Id=c.Id AND r.SystemName NOT IN ('Guests','Registered'))
+                AND (c.Email=? OR (NULLIF(c.Email,'') IS NULL AND (
+                    EXISTS (SELECT 1 FROM Address a WHERE a.Id=c.BillingAddress_Id AND a.Email=?)
+                    OR EXISTS (SELECT 1 FROM [Order] o JOIN Address a ON a.Id=o.BillingAddressId
+                               WHERE o.CustomerId=c.Id AND a.Email=?)
+                    OR EXISTS (SELECT 1 FROM CustomerAddresses ca JOIN Address a ON a.Id=ca.Address_Id
+                               WHERE ca.Customer_Id=c.Id AND a.Email=?))))
+                """;
         String addressIdsSql = "SELECT DISTINCT AddressId FROM ("
                 + "SELECT Id AS AddressId FROM Address WHERE Email = ? "
                 + "UNION "
@@ -288,7 +309,7 @@ public class DatabaseManager {
                 + "UNION "
                 + "SELECT ShippingAddressId AS AddressId FROM [Order] WHERE CustomerId = ? AND ShippingAddressId IS NOT NULL"
                 + ") AS CandidateAddresses";
-        String orderIdsSql = "SELECT Id FROM [Order] WHERE CustomerId = ?";
+        String orderIdsSql = "SELECT o.Id, a.Email FROM [Order] o WITH (UPDLOCK, HOLDLOCK) LEFT JOIN Address a ON a.Id=o.BillingAddressId WHERE o.CustomerId = ?";
         String deleteOrderNotesSql = "DELETE FROM OrderNote WHERE OrderId = ?";
         String deleteDiscountHistorySql = "DELETE FROM DiscountUsageHistory WHERE OrderId = ?";
         String deleteGiftCardHistorySql = "DELETE FROM GiftCardUsageHistory WHERE UsedWithOrderId = ?";
@@ -313,6 +334,7 @@ public class DatabaseManager {
                 "AND NOT EXISTS (SELECT 1 FROM Affiliate WHERE AddressId = ?)";
 
         try (Connection connection = getConnection()) {
+            verifyDatabase(connection);
             connection.setAutoCommit(false);
             try {
                 List<Integer> customerIds = new ArrayList<>();
@@ -325,6 +347,9 @@ public class DatabaseManager {
                             customerIds.add(result.getInt("Id"));
                         }
                     }
+                }
+                if (customerIds.size() > 1) {
+                    throw new IllegalStateException("Ambiguous cleanup target");
                 }
                 if (customerIds.isEmpty()) {
                     connection.commit();
@@ -353,6 +378,9 @@ public class DatabaseManager {
                         statement.setInt(1, customerId);
                         try (ResultSet result = statement.executeQuery()) {
                             while (result.next()) {
+                                if (!orderIds.isEmpty() || !email.equalsIgnoreCase(result.getString("Email"))) {
+                                    throw new IllegalStateException("Unexpected order ownership");
+                                }
                                 orderIds.add(result.getInt("Id"));
                             }
                         }
@@ -406,7 +434,11 @@ public class DatabaseManager {
                     }
                 }
 
+                if (deletedCustomers != 1) {
+                    throw new IllegalStateException("Expected to delete exactly one test customer");
+                }
                 connection.commit();
+                issued.remove(email);
                 log.info("Deleted {} isolated customer record(s) (orphanAddressesChecked={}) for '{}'",
                         deletedCustomers, addressIds.size(), email);
                 return deletedCustomers;
@@ -423,15 +455,16 @@ public class DatabaseManager {
         }
     }
 
-    public static boolean addressExistsForCustomer(String customerEmail, String address1) {
+    public static boolean addressExistsForCustomer(String customerEmail, String address1, String zip) {
         String sql = "SELECT COUNT(1) AS TotalCount FROM Address a " +
                      "INNER JOIN CustomerAddresses ca ON a.Id = ca.Address_Id " +
                      "INNER JOIN Customer c ON c.Id = ca.Customer_Id " +
-                     "WHERE c.Email = ? AND a.Address1 = ?";
+                     "WHERE c.Email = ? AND a.Address1 = ? AND a.ZipPostalCode = ?";
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, customerEmail);
             stmt.setString(2, address1);
+            stmt.setString(3, zip);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     return rs.getInt("TotalCount") > 0;
@@ -443,39 +476,28 @@ public class DatabaseManager {
         throw new IllegalStateException("Address existence query returned no result row");
     }
 
-    /**
-     * Deletes isolated test product reviews created during automated E2E runs by review title.
-     */
-    public static void deleteProductReviewByTitle(String reviewTitle) {
-        if (reviewTitle == null || reviewTitle.isBlank()) {
-            return;
+    public static void deleteDiscountCouponByCode(String code) {
+        if (code == null || !issued.contains(code) || !code.startsWith("QAE2E_")) {
+            throw new IllegalArgumentException("Refusing cleanup of an unowned discount");
         }
-        String sql = "DELETE FROM ProductReview WHERE Title = ?";
         try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, reviewTitle);
-            int removed = stmt.executeUpdate();
-            log.info("Cleaned up {} isolated ProductReview row(s) with title '{}'", removed, reviewTitle);
+             PreparedStatement stmt = conn.prepareStatement("DELETE FROM Discount WHERE CouponCode=? AND Name=?")) {
+            verifyDatabase(conn);
+            conn.setAutoCommit(false);
+            try {
+                stmt.setString(1, code);
+                stmt.setString(2, "QA_Automated_Discount_" + code);
+                if (stmt.executeUpdate() != 1) {
+                    throw new IllegalStateException("Expected exactly one test discount");
+                }
+                conn.commit();
+                issued.remove(code);
+            } catch (SQLException | RuntimeException e) {
+                conn.rollback();
+                throw e;
+            }
         } catch (SQLException e) {
-            throw new IllegalStateException("Database cleanup failed for isolated ProductReview", e);
-        }
-    }
-
-    /**
-     * Deletes isolated test discount coupon created during automated E2E runs.
-     */
-    public static void deleteDiscountCouponByCode(String couponCode) {
-        if (couponCode == null || couponCode.isBlank()) {
-            return;
-        }
-        String sql = "DELETE FROM Discount WHERE CouponCode = ?";
-        try (Connection conn = getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, couponCode);
-            int removed = stmt.executeUpdate();
-            log.info("Cleaned up {} isolated Discount row(s) with couponCode '{}'", removed, couponCode);
-        } catch (SQLException e) {
-            throw new IllegalStateException("Database cleanup failed for isolated Discount", e);
+            throw new IllegalStateException("Discount cleanup failed", e);
         }
     }
 }

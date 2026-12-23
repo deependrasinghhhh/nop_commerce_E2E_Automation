@@ -152,13 +152,13 @@
     },
     {
       "name": "06_Admin_Login_Portal",
+      "protocolProfileBehavior": { "followRedirects": false },
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/Admin",
-          "host": ["{{baseUrl}}"],
-          "path": ["Admin"]
+          "raw": "{{adminUrl}}",
+          "host": ["{{adminUrl}}"]
         }
       },
       "event": [
@@ -166,8 +166,9 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('Admin login prompt loads with 200 OK (or 302 redirect)', function () {",
-              "    pm.expect([200, 302]).to.include(pm.response.code);",
+              "pm.test('Unauthenticated admin redirects to login', function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get('Location')).to.match(/[/]login([?]|$)/i);",
               "});"
             ],
             "type": "text/javascript"

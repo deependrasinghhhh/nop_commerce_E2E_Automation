@@ -18,7 +18,7 @@ pipeline {
     agent any
 
     parameters {
-        choice(name: 'SUITE', choices: ['suites/regression.xml', 'suites/smoke.xml', 'suites/api.xml', 'suites/ui.xml', 'suites/db.xml', 'suites/nfr.xml', 'suites/a11y.xml'], description: 'TestNG Suite XML file to execute')
+        choice(name: 'SUITE', choices: ['suites/regression.xml', 'suites/commerce.xml', 'suites/smoke.xml', 'suites/api.xml', 'suites/ui.xml', 'suites/db.xml', 'suites/nfr.xml', 'suites/a11y.xml'], description: 'TestNG Suite XML file to execute')
         choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Browser family for UI test execution')
         booleanParam(name: 'HEADLESS', defaultValue: true, description: 'Run browser in headless mode')
         booleanParam(name: 'ENABLE_TREND_HISTORY', defaultValue: true, description: 'Persist Allure report trend history across CI builds')
@@ -27,6 +27,8 @@ pipeline {
 
     environment {
         CI = 'true'
+        // The dedicated containerized agent does not expose browser namespaces.
+        CHROMIUM_SANDBOX = 'false'
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = '0'
         BASE_URL = 'http://nopcommerce_web'
         ADMIN_URL = 'http://nopcommerce_web/Admin'
@@ -36,7 +38,8 @@ pipeline {
 
     options {
         timeout(time: 45, unit: 'MINUTES')
-        buildDiscarder(logRotator(numToKeepStr: '20'))
+        buildDiscarder(logRotator(numToKeepStr: '20', artifactDaysToKeepStr: '5'))
+        disableConcurrentBuilds()
         timestamps()
         ansiColor('xterm')
     }
@@ -135,6 +138,13 @@ pipeline {
             }
         }
 
+        stage('Verify QA database binding') {
+            when { expression { !(params.SUITE in ['suites/api.xml', 'suites/smoke.xml', 'suites/nfr.xml']) } }
+            steps {
+                sh '''test -n "$QA_DB_ID" || { echo "Set QA_DB_ID on this agent from the Docker bootstrap identity file"; exit 1; }'''
+            }
+        }
+
         stage('Execute Test Suite') {
             steps {
                 echo "=== Running Suite: ${params.SUITE} | Browser: ${params.BROWSER} | Headless: ${params.HEADLESS} | Threads: ${params.THREAD_COUNT} ==="
@@ -156,7 +166,7 @@ pipeline {
                                 -DbaseUrl="${BASE_URL}" \
                                 -DadminUrl="${ADMIN_URL}" \
                                 -DdbHost="${DB_HOST}" \
-                                -Ddb.failIfUnavailable=true
+                                -DrecordTrace=false -DcaptureScreenshotOnFailure=false
                         ''')
                     }
                 }
@@ -169,9 +179,12 @@ pipeline {
             script {
                 if (fileExists('target/surefire-reports/testng-results.xml')) {
                     echo "=== Running RTM Traceability Verification ==="
-                    sh 'python3 scripts/reconcile_rtm.py --verify-only'
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        sh 'python3 scripts/reconcile_rtm.py --verify-only --suite "$(basename "$SUITE" .xml)"'
+                    }
                 } else {
-                    echo "Notice: Skipping RTM Traceability Verification because target/surefire-reports/testng-results.xml was not generated in this build."
+                    currentBuild.result = 'FAILURE'
+                    echo "Missing TestNG evidence"
                 }
 
                 if (fileExists('target/surefire-reports/TEST-TestSuite.xml')) {
@@ -191,7 +204,7 @@ pipeline {
                 }
             }
             echo "=== Archiving Test Artifacts and Generating Allure Reports ==="
-            archiveArtifacts artifacts: 'target/surefire-reports/**/*, target/a11y-reports/**/*, evidence/a11y/**/*, evidence/failures/**/*, evidence/traces/**/*, target/allure-results/**/*, docs/*.md', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'target/surefire-reports/**/*, target/a11y-reports/**/*, evidence/failures/**/*, evidence/traces/**/*, target/allure-results/**/*', allowEmptyArchive: true
 
             script {
                 if (fileExists('target/allure-results')) {

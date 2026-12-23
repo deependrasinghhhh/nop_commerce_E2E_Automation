@@ -1,19 +1,26 @@
 # Qase TCM Import Files & Team Upload Guide
 
-Generated directly from `docs/test-cases.csv` (`110` test cases: `63` Automated, `47` Planned).
+Generated directly from `docs/test-cases.csv` (110 test cases, 75 automated and 35 planned).
+
+The linked Jira assignments and Qase plans record the earlier 47-case manual scope. The local import files now contain 75 automated and 35 planned cases. Reconcile the 12 newly automated cases before the next manual run.
 
 ## Files
 | File | Owner Role | Modules | Jira Epics | Cases |
 |---|---|---|---|---:|
-| `qase-all-110-test-cases.csv` | Lead (Master upload) | All 10 modules | `NOPQA-13..46` | 110 |
-| `qase-lead-auth-api.csv` | Deependra Singh (Lead) | `AUTH`, `API` | `NOPQA-13`, `NOPQA-18` | 25 |
-| `qase-member2-cat-adm.csv` | Member 2 | `CAT`, `ADM` | `NOPQA-23`, `NOPQA-28` | 28 |
-| `qase-member3-cart-db-a11y.csv` | Member 3 | `CART`, `DB`, `A11Y` | `NOPQA-31`, `NOPQA-36` | 28 |
-| `qase-member4-chk-cust-nfr.csv` | Member 4 | `CHK`, `CUST`, `NFR` | `NOPQA-41`, `NOPQA-46` | 29 |
+| `qase-all-110-test-cases.csv` | Deependra Singh Rajput (Lead — Master backup) | All 10 modules | `NOPQA-13..46` | 110 |
+| `qase-lead-auth-api.csv` | Deependra Singh Rajput | `AUTH`, `API` | `NOPQA-13`, `NOPQA-18` | 25 |
+| `qase-member2-cat-adm.csv` | Prajakt Kharat | `CAT`, `ADM` | `NOPQA-23`, `NOPQA-28` | 28 |
+| `qase-member3-cart-db-a11y.csv` | Shivam Chauhan | `CART`, `DB`, `A11Y` | `NOPQA-31`, `NOPQA-36` | 28 |
+| `qase-member4-chk-cust-nfr.csv` | Shankar Joshi | `CHK`, `CUST`, `NFR` | `NOPQA-41`, `NOPQA-46` | 29 |
 
-## How to Import into Qase (Free Plan — up to 4 Users)
-1. Create a free workspace at `https://app.qase.io` and invite the 3 teammates (`Settings -> Team`).
-2. Create a project named **nopCommerce QA Automation** (`NOPQA`).
-3. Open **Repository -> Import -> Qase CSV / CSV**, select `qase-all-110-test-cases.csv` (or let each member upload their own file into their suite).
-4. Map columns (`suite` -> Suite, `title` -> Title, `preconditions` -> Pre-conditions, `steps_actions` -> Step Action, `steps_result` -> Expected Result, `priority`, `severity`, `type`, `automation`, `status`, `tags`).
-5. Create a **Test Run** per module for the `47` Planned manual cases and assign each run to its owner; link any defects found to the matching Jira `NOPQA` issue.
+## Live Qase Workspace (`Free plan — 4/4 Seats Allocated`)
+- **Repository (110 cases / 10 suites):** `https://app.qase.io/project/NOPQA`
+- **Historical test plans (47 manual cases)** `https://app.qase.io/plan/NOPQA` ([Plan 1](https://app.qase.io/plan/NOPQA/1) Lead 10 · [Plan 2](https://app.qase.io/plan/NOPQA/2) Prajakt 11 · [Plan 3](https://app.qase.io/plan/NOPQA/3) Shivam 11 · [Plan 4](https://app.qase.io/plan/NOPQA/4) Shankar 15)
+- **Test Runs (`2` active-run Free-plan cap, `30`-day retention):** `https://app.qase.io/run/NOPQA` ([Run 2](https://app.qase.io/run/NOPQA/dashboard/2) Lead · [Run 3](https://app.qase.io/run/NOPQA/dashboard/3) Prajakt)
+
+## Re-Import Guide (Qase v2 CSV)
+1. Open **Repository -> Import**, set **Source type** to **`Qase.io`** (v2 CSV format — no manual column mapping needed), and upload `qase-all-110-test-cases.csv` (or a per-member split; each file starts with `suite_without_cases=1` suite rows and uses `v2.id` with JSON-escaped step strings).
+   - Note: Qase does not include an `accessibility` system `Type` slug, so the 6 `A11Y` cases use `type=usability` with an `accessibility` tag.
+   - `API` cases set `layer=api`; all other modules use `layer=unknown`.
+2. After import, verify `110` test cases appear across all `10` module suites (`AUTH`, `API`, `CAT`, `ADM`, `CART`, `DB`, `A11Y`, `CHK`, `CUST`, `NFR`).
+3. Create/launch Test Runs from Plans 1–4 (`2` active at a time on Free plan) and link any defects found to the matching Jira `NOPQA` issue.

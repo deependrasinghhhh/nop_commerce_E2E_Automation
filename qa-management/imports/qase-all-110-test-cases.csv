@@ -1,253 +1,907 @@
-title,description,preconditions,steps_actions,steps_result,priority,severity,type,behavior,automation,suite,status,tags
-[TC-AUTH-001] Successful User Registration with Valid Data,Requirement: REQ-AUTH-001 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. select gender
-3. enter unique email plus valid name/company/password
-4. click Register",Registration success message is displayed and test customer record is cleaned up afterward,high,critical,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-001,REQ-AUTH-001,owner-lead,NOPQA-13"
-[TC-AUTH-002] Registration with Missing First Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. click Register without filling mandatory fields",FirstName; LastName; Email; and Password/ConfirmPassword required validation errors are visible,medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-002,REQ-AUTH-002,owner-lead,NOPQA-13"
-[TC-AUTH-003] Registration with Missing Last Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. fill all mandatory fields except Last Name
-3. click Register",Inline validation error 'Last name is required.' is displayed,medium,normal,functional,positive,to-be-automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-003,REQ-AUTH-002,owner-lead,NOPQA-13"
-[TC-AUTH-004] Registration with Missing Email,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. fill all mandatory fields except Email
-3. click Register",Inline validation error 'Email is required.' is displayed,medium,normal,functional,positive,to-be-automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-004,REQ-AUTH-002,owner-lead,NOPQA-13"
-[TC-AUTH-005] Registration with Invalid Email Format,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. enter 'invalid-email-format' with valid name and matching passwords
-3. click Register",Inline email format validation error is visible and registration is blocked,medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-005,REQ-AUTH-002,owner-lead,NOPQA-13"
-[TC-AUTH-006] Registration with Existing Registered Email,Requirement: REQ-AUTH-003 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Register unique email via /register
-2. log out
-3. navigate to /register and resubmit exact same email",Validation summary displays 'The specified email already exists' and isolated customer is cleaned up afterward,medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-006,REQ-AUTH-003,owner-lead,NOPQA-13"
-[TC-AUTH-007] Registration with Password Shorter than Policy,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. enter a password shorter than 6 characters
-3. submit form",Minimum password length validation warning is displayed,medium,normal,functional,positive,to-be-automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-007,REQ-AUTH-004,owner-lead,NOPQA-13"
-[TC-AUTH-008] Registration with Mismatched Password Confirmation,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /register
-2. fill unique email and different Password vs ConfirmPassword values
-3. click Register",Confirm password error contains 'The password and confirmation password do not match.',medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-008,REQ-AUTH-004,owner-lead,NOPQA-13"
-[TC-AUTH-009] Successful Login with Valid Registered Credentials,Requirement: REQ-AUTH-005 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Configured customer/admin credentials valid in seeded DB,"1. Navigate to /login
-2. enter valid configured email and password
-3. submit login form",Header displays authenticated account/Log out link,high,critical,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-009,REQ-AUTH-005,owner-lead,NOPQA-13"
-[TC-AUTH-010] Login with Unregistered Email Address,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /login
-2. submit an unregistered email address and arbitrary password",Login error 'Login was unsuccessful' / 'No customer account found' is displayed,high,critical,functional,positive,to-be-automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-010,REQ-AUTH-006,owner-lead,NOPQA-13"
-[TC-AUTH-011] Login with Incorrect Password,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Valid configured account exists in seeded DB,"1. Navigate to /login
-2. enter valid email and randomized wrong password
-3. submit form",Login error message is displayed containing 'Login was unsuccessful',medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-011,REQ-AUTH-006,owner-lead,NOPQA-13"
-[TC-AUTH-012] Login with Blank Credentials,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /login
-2. leave email blank with a password and submit login form",Email validation error contains 'Please enter your email',medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-012,REQ-AUTH-006,owner-lead,NOPQA-13"
-[TC-AUTH-013] Successful Customer Logout,Requirement: REQ-AUTH-007 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Authenticated customer session active via /login,"1. Log in on /login with valid credentials
-2. click Log out link in header",Authenticated session ends and header renders Log in link,medium,normal,functional,positive,automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-013,REQ-AUTH-007,owner-lead,NOPQA-13"
-[TC-AUTH-014] Password Recovery with Valid Email,Requirement: REQ-AUTH-008 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Registered customer account exists,"1. Navigate to /passwordrecovery
-2. enter valid customer email
-3. click Recover",Confirmation message 'Email with instructions has been sent to you.' is displayed,low,minor,functional,positive,to-be-automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-014,REQ-AUTH-008,owner-lead,NOPQA-13"
-[TC-AUTH-015] Password Recovery with Non-Existent Email,Requirement: REQ-AUTH-008 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /passwordrecovery
-2. enter unregistered email
-3. click Recover",Notice 'Email not found.' is displayed without leaking account details,low,minor,functional,positive,to-be-automated,AUTH - Authentication & Account Lifecycle,actual,"TC-AUTH-015,REQ-AUTH-008,owner-lead,NOPQA-13"
-[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /
-2. inspect page title and header controls",Title matches nopCommerce/Your store; logo; top menu; search input; and cart link are visible,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-002] Navigate Category - Computers & Desktops Subcategory,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded catalog categories present,"1. Navigate to /computers then /desktops
-2. verify heading and product grid",Computers title renders and /desktops lists seeded desktop products,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-002,REQ-CAT-001,owner-member-2,NOPQA-23"
-"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /
-2. check top navigation category items",Computers; Electronics; and Apparel links are visible in top menu,medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-004] Navigate Top-Level Category - Apparel,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Apparel category present,Open top menu and select Apparel category,Apparel category listing page loads with products,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-004,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-005] Navigate Category - Digital Downloads,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Digital Downloads category present,Open top menu and select Digital downloads category,Digital downloads category listing page loads with products,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-005,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-006] Navigate Category - Books,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Books category present,Open top menu and select Books category,Books category listing page loads with seeded titles,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-006,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-007] Navigate Category - Jewelry,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Jewelry category present,Open top menu and select Jewelry category,Jewelry category listing page loads with products,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-007,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-008] Navigate Category - Gift Cards,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Gift Cards category present,Open top menu and select Gift Cards category,Gift Cards category listing page loads with gift card items,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-008,REQ-CAT-001,owner-member-2,NOPQA-23"
-[TC-CAT-009] Product Detail Page Elements Rendering,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,"1. Navigate to /build-your-own-computer
-2. inspect title and price elements",Product name contains 'Build your own computer' and price element is visible,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-009,REQ-CAT-002,owner-member-2,NOPQA-23"
-[TC-CAT-010] Product Detail Page Image Gallery Display,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,"1. Navigate to /build-your-own-computer
-2. check gallery image container",Product image gallery renders visible product image,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-010,REQ-CAT-002,owner-member-2,NOPQA-23"
-[TC-CAT-011] Search with Valid Keyword via Top Search Bar,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded computer products present,"1. Navigate to /
-2. enter 'computer' in search box and submit",URL contains 'search' & 'q=computer' and search results grid is visible,high,critical,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-011,REQ-CAT-003,owner-member-2,NOPQA-23"
-[TC-CAT-012] Search Auto-Suggest Dropdown Display,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded products matching prefix present,"1. Navigate to /
-2. type 3+ characters into #small-searchterms without submitting",Auto-suggest dropdown displays matching product suggestions,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-012,REQ-CAT-003,owner-member-2,NOPQA-23"
-[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /
-2. search for 'xyznonexistentproduct999'",URL reflects query and no-result message container is visible,medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23"
-[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Navigate directly to /search?q=a
-2. inspect search warning element",Warning banner is visible containing 'minimum length is 3 characters',medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23"
-[TC-CAT-015] Advanced Search Filtering by Category,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded categories and products present,"1. Navigate to /search
-2. enable Advanced search
-3. select category filter and search",Filtered results display only matching products from selected category,low,minor,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-015,REQ-CAT-004,owner-member-2,NOPQA-23"
-[TC-CAT-016] Sort Products by Price Low to High,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded /desktops category has multiple priced items,"1. Navigate to /desktops
-2. select Sort By option '10' (Price: Low to High)",Products reload and displayed prices are verified in ascending order,medium,normal,functional,positive,automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-016,REQ-CAT-005,owner-member-2,NOPQA-23"
-[TC-CAT-017] Sort Products by Price High to Low,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple priced items,"1. Navigate to /desktops
-2. select Sort By Price: High to Low",Displayed product prices are ordered descending,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-017,REQ-CAT-005,owner-member-2,NOPQA-23"
-[TC-CAT-018] Sort Products by Name A to Z,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple products,"1. Navigate to /desktops
-2. select Sort By Name: A to Z",Displayed product titles are ordered alphabetically ascending,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-018,REQ-CAT-005,owner-member-2,NOPQA-23"
-[TC-CAT-019] Change Products Per Page Display to 3,Requirement: REQ-CAT-006 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Category with >3 products present,"1. Navigate to /desktops
-2. change Display per page dropdown to 3",Product grid renders at most 3 items per page,medium,normal,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-019,REQ-CAT-006,owner-member-2,NOPQA-23"
-[TC-CAT-020] Add Products to Comparison List and Verify,Requirement: REQ-CAT-007 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,At least two seeded products present,"1. Add two products to compare list from catalog/PDP
-2. open /compareproducts",Side-by-side comparison table lists both products and specifications,low,minor,functional,positive,to-be-automated,"CAT - Catalog Browsing, Search & Sorting",actual,"TC-CAT-020,REQ-CAT-007,owner-member-2,NOPQA-23"
-[TC-CART-001] Add Simple Product to Cart from PDP,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product available,"1. Navigate to /apple-icam
-2. click Add to cart
-3. clear cart in finally",Green notification banner confirms 'The product has been added to your shopping cart',high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-001,REQ-CART-001,owner-member-3,NOPQA-31"
-[TC-CART-002] Add Product to Cart with Required Attributes,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Configurable product '/build-your-own-computer' present,"1. Select mandatory RAM/HDD attributes on PDP
-2. click Add to cart",Product is added with chosen configuration and notification banner displays,high,critical,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-002,REQ-CART-001,owner-member-3,NOPQA-31"
-[TC-CART-003] Add Product to Cart with Missing Required Attribute,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Configurable product '/build-your-own-computer' present,"1. Navigate to /build-your-own-computer
-2. leave required dropdown unselected
-3. click Add to cart",Validation error notification prompts user to select required attributes,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-003,REQ-CART-001,owner-member-3,NOPQA-31"
-[TC-CART-004] View Shopping Cart Table & Verify Added Item,Requirement: REQ-CART-002 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product available,"1. Add /apple-icam to cart
-2. navigate to /cart
-3. clear cart in finally",Cart table displays 1 item and checkout button is visible,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-004,REQ-CART-002,owner-member-3,NOPQA-31"
-[TC-CART-005] Verify Flyout Mini-Cart Contents on Hover,Requirement: REQ-CART-002 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Product present in shopping cart,Hover over #topcartlink header element from storefront page,Flyout mini-cart opens displaying item name; quantity; and subtotal,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-005,REQ-CART-002,owner-member-3,NOPQA-31"
-[TC-CART-006] Update Cart Item Quantity and Recalculate Subtotal,Requirement: REQ-CART-003 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product added to cart,"1. Navigate to /cart
-2. record initial subtotal
-3. update line item quantity to 3 via #updatecart",Cart updates item quantity to 3; subtotal triples accurately; clears in cleanup,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-006,REQ-CART-003,owner-member-3,NOPQA-31"
-[TC-CART-007] Remove Item from Shopping Cart and Verify Empty State,Requirement: REQ-CART-004 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product added to cart,"1. Navigate to /cart
-2. click remove button for row 0",Item is removed and cart renders 'Your Shopping Cart is empty!',high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-007,REQ-CART-004,owner-member-3,NOPQA-31"
-[TC-CART-008] Empty Shopping Cart State Display,Requirement: REQ-CART-004 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Fresh browser session with empty cart,Navigate to /cart without adding any products,'Your Shopping Cart is empty!' message is rendered without errors,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-008,REQ-CART-004,owner-member-3,NOPQA-31"
-[TC-CART-009] Add Product to Wishlist from PDP and Verify Counter Increment,Requirement: REQ-CART-005 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Empty wishlist precondition,"1. Clear wishlist
-2. open /apple-icam
-3. set qty 1
-4. add to wishlist
-5. open /wishlist
-6. clear in finally",Wishlist header counter shows '(1)' and Apple iCam appears on /wishlist,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-009,REQ-CART-005,owner-member-3,NOPQA-31"
-[TC-CART-010] Verify Wishlist Sharing URL Page Rendering,Requirement: REQ-CART-005 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Item present in customer wishlist,"1. Open /wishlist
-2. copy public wishlist sharing URL
-3. visit link in fresh context",Shared wishlist page renders wishlist items in read-only mode,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-010,REQ-CART-005,owner-member-3,NOPQA-31"
-[TC-CART-011] Move Item from Wishlist to Shopping Cart,Requirement: REQ-CART-006 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' added to wishlist,"1. Open /wishlist
-2. check Add to cart for Apple iCam and submit
-3. visit /wishlist
-4. clean up in finally",Redirects to /cart containing Apple iCam and wishlist shows 'The wishlist is empty!',high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-011,REQ-CART-006,owner-member-3,NOPQA-31"
-[TC-CART-012] Apply Valid Discount Coupon Code in Shopping Cart,Requirement: REQ-CART-008 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Admin credentials valid; seeded product available,"1. Create unique percentage discount coupon in /Admin/Discount/Create
-2. clear Admin cookies to isolate guest cart session
-3. add /apple-icam and apply coupon on /cart
-4. clean up cart & DB coupon",Coupon banner shows 'The coupon code was applied'; discount row visible; order total decreases,high,critical,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-012,REQ-CART-008,owner-member-3,NOPQA-31"
-[TC-CART-013] Add Gift Card with Valid Recipient Details,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Virtual gift card product present,"1. Open gift card PDP
-2. fill recipient name/email and sender details
-3. click Add to cart",Gift card is added to cart with entered personalization details,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-013,REQ-CART-001,owner-member-3,NOPQA-31"
-[TC-CART-014] Add Gift Card with Missing Recipient Email,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Virtual gift card product present,"1. Open gift card PDP
-2. omit recipient email
-3. click Add to cart",Inline/banner validation error requires recipient email before adding,medium,normal,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-014,REQ-CART-001,owner-member-3,NOPQA-31"
-[TC-CART-015] Apply Invalid Coupon Code Validation in Shopping Cart,Requirement: REQ-CART-008 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' added to cart,"1. Add /apple-icam
-2. visit /cart
-3. submit coupon 'INVALID_DISCOUNT_CODE_999'
-4. clear in cleanup",Coupon validation error message banner is displayed on cart page,medium,normal,functional,positive,automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-015,REQ-CART-008,owner-member-3,NOPQA-31"
-[TC-CART-016] Estimate Shipping Calculation on Shopping Cart,Requirement: REQ-CART-007 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Seeded shippable product added to cart,"1. Navigate to /cart
-2. open Estimate Shipping panel
-3. enter Country/State/Zip and click Estimate shipping",Estimated shipping methods and fee calculations render cleanly,low,minor,functional,positive,to-be-automated,"CART - Shopping Cart, Wishlist & Coupons",actual,"TC-CART-016,REQ-CART-007,owner-member-3,NOPQA-31"
-[TC-CHK-001] Enforce Terms of Service Checkbox and Initiate Checkout,Requirement: REQ-CHK-001 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' present,"1. Add MacBook Pro to cart
-2. open /cart
-3. click Checkout unchecked to verify ToS warning dialog
-4. close dialog
-5. accept Terms of Service and click Checkout
-6. clear cart",ToS warning dialog blocks progression unchecked; after checking ToS navigation proceeds to checkout/login,high,critical,functional,positive,automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-001,REQ-CHK-001,owner-member-4,NOPQA-41"
-[TC-CHK-002] Initiate Guest Checkout and Verify Billing Address Form,Requirement: REQ-CHK-002 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' added to cart,"1. Open /cart
-2. accept terms and click Checkout
-3. click Checkout as Guest
-4. clear cart in cleanup",Checkout billing address form container becomes visible,high,critical,functional,positive,automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-002,REQ-CHK-002,owner-member-4,NOPQA-41"
-[TC-CHK-003] Complete Billing Address Step with Valid Details,Requirement: REQ-CHK-003 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Guest checkout billing step open,Enter valid billing address (US/Texas/Austin) and click Continue,Checkout advances to shipping method selection step,high,critical,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-003,REQ-CHK-003,owner-member-4,NOPQA-41"
-[TC-CHK-004] Billing Address Missing Mandatory City,Requirement: REQ-CHK-003 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Guest checkout billing step open,Omit City field on billing form and click Continue,Validation error indicates City is required and progression stops,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-004,REQ-CHK-003,owner-member-4,NOPQA-41"
-[TC-CHK-005] Billing Address Missing Mandatory Phone,Requirement: REQ-CHK-003 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Guest checkout billing step open,Omit Phone number field on billing form and click Continue,Validation error indicates Phone is required and progression stops,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-005,REQ-CHK-003,owner-member-4,NOPQA-41"
-[TC-CHK-006] Select Shipping Method - Ground,Requirement: REQ-CHK-004 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Shipping method step open in checkout,Select Ground ($0.00) shipping option and click Continue,Checkout advances to payment method selection,high,critical,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-006,REQ-CHK-004,owner-member-4,NOPQA-41"
-[TC-CHK-007] Select Shipping Method - Next Day Air,Requirement: REQ-CHK-004 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Shipping method step open in checkout,Select Next Day Air shipping option and click Continue,Shipping fee is added to order summary and checkout advances,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-007,REQ-CHK-004,owner-member-4,NOPQA-41"
-[TC-CHK-008] Verify Guest Checkout Exposes a Payment Method Option,Requirement: REQ-CHK-005 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' added to cart; DB accessible or cleanup runs,"1. Add product
-2. start guest checkout
-3. complete valid billing and shipping steps
-4. clear cart and guest customer/address in DB",Payment method step opens showing at least one enabled payment option (Check / Money Order visible),high,critical,functional,positive,automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-008,REQ-CHK-005,owner-member-4,NOPQA-41"
-[TC-CHK-009] Verify Payment Information Instructions,Requirement: REQ-CHK-005 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Payment method Check / Money Order selected,Proceed to Payment Information step in checkout,Offline payment mail/instructions block renders before Continue button,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-009,REQ-CHK-005,owner-member-4,NOPQA-41"
-[TC-CHK-010] Confirm and Finalize Guest Order Placement,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' and Check / Money Order payment enabled,"1. Complete guest billing/shipping/payment steps and click Confirm
-2. verify DB [Order] row and empty /cart
-3. clean up isolated guest/order in DB",Order confirmation page displays 'Your order has been successfully processed!' with valid Order Number; DB order persists; cart empties,high,critical,functional,positive,automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-010,REQ-CHK-006,owner-member-4,NOPQA-41"
-[TC-CHK-011] Checkout with Authenticated User and Saved Address,Requirement: REQ-CHK-007 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Logged-in customer with saved address,"1. Add item to cart
-2. open /checkout
-3. verify billing address dropdown",Previously saved customer address is pre-selected for billing,high,critical,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-011,REQ-CHK-007,owner-member-4,NOPQA-41"
-[TC-CHK-012] Verify Order Details Link on Completed Order Page,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Order confirmed on /checkout/completed,Click 'Click here for order details.' link on confirmation screen,Order details page (/orderdetails/{id}) renders matching order summary,high,critical,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-012,REQ-CHK-006,owner-member-4,NOPQA-41"
-[TC-CHK-013] Verify Order PDF Invoice Download Link,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Order details page open,Click 'PDF Invoice' button on /orderdetails/{id},Browser receives valid PDF response/download for the order,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-013,REQ-CHK-006,owner-member-4,NOPQA-41"
-[TC-CHK-014] Checkout for Downloadable Product (No Shipping Required),Requirement: REQ-CHK-004 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Downloadable product added to cart,Proceed through checkout after filling billing address,Checkout skips shipping method step and moves straight to payment method,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-014,REQ-CHK-004,owner-member-4,NOPQA-41"
-[TC-CHK-015] Cart Cleared After Successful Order Placement,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Order completed via checkout,"1. After order confirmation
-2. check header cart badge and /cart",Header cart count resets to (0) and shopping cart is empty,medium,normal,functional,positive,to-be-automated,CHK - Checkout Flow & Order Placement,actual,"TC-CHK-015,REQ-CHK-006,owner-member-4,NOPQA-41"
-[TC-CUST-001] View and Update Customer Personal Info,Requirement: REQ-CUST-001 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,"1. Navigate to /customer/info
-2. assert email & name
-3. update First/Last name to Alexander UpdatedQA",Customer info page saves updated name and reflects 'Alexander' after reload,high,critical,functional,positive,automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-001,REQ-CUST-001,owner-member-4,NOPQA-46"
-"[TC-CUST-002] Create, Edit, and Delete Address in Customer Address Book",Requirement: REQ-CUST-002 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,"1. Open /customer/addresses
-2. add unique street address
-3. edit street/city/state/zip
-4. delete address",Created & edited address cards appear with Seattle; deletion leaves 'No addresses',high,critical,functional,positive,automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-002,REQ-CUST-002,owner-member-4,NOPQA-46"
-[TC-CUST-003] Delete Address from Customer Address Book and Verify Empty State,Requirement: REQ-CUST-002 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,"1. Open /customer/addresses
-2. create ephemeral address
-3. click delete on card",Address card disappears and page displays 'No addresses',medium,normal,functional,positive,automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-003,REQ-CUST-002,owner-member-4,NOPQA-46"
-[TC-CUST-004] View Customer Order History Page,Requirement: REQ-CUST-003 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,Navigate to /order/history while logged in,URL contains order/history and page heading contains 'My account - Orders',high,critical,functional,positive,automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-004,REQ-CUST-003,owner-member-4,NOPQA-46"
-[TC-CUST-005] Submit Product Review as Registered User with Cleanup,Requirement: REQ-CUST-004 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered; seeded '/build-your-own-computer' present,"1. Open product reviews section
-2. submit unique title/body review
-3. clean up review & customer in DB",Notification confirms 'Product review is successfully added' and review title renders in list,high,critical,functional,positive,automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-005,REQ-CUST-004,owner-member-4,NOPQA-46"
-[TC-CUST-006] Product Review Submission Blocked for Unauthenticated Guest,Requirement: REQ-CUST-004 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Unauthenticated session on '/build-your-own-computer',"1. Navigate to product page without login
-2. click add review link",Validation error displays 'Only registered users can write reviews',medium,normal,functional,positive,automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-006,REQ-CUST-004,owner-member-4,NOPQA-46"
-[TC-CUST-007] Submit Contact Us Form with Valid Data,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /contactus
-2. fill Full Name
-3. Email
-4. and Enquiry
-5. submit form",Success banner displays 'Your enquiry has been successfully sent to the store owner.',low,minor,functional,positive,to-be-automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-007,REQ-CUST-005,owner-member-4,NOPQA-46"
-[TC-CUST-008] Submit Contact Us Form with Missing Email,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,"1. Navigate to /contactus
-2. omit Email field
-3. submit enquiry form",Inline email required validation warning is displayed,low,minor,functional,positive,to-be-automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-008,REQ-CUST-005,owner-member-4,NOPQA-46"
-[TC-CUST-009] Change Password from Customer Account,Requirement: REQ-CUST-001 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Authenticated test customer account,"1. Navigate to /customer/changepassword
-2. submit old/new passwords",Success confirmation shows password changed and new password authenticates,medium,normal,functional,positive,to-be-automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-009,REQ-CUST-001,owner-member-4,NOPQA-46"
-[TC-CUST-010] View Reward Points History,Requirement: REQ-CUST-001 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Authenticated test customer account,Navigate to /rewardpoints/history while logged in,Reward points balance and transaction history table render cleanly,low,minor,functional,positive,to-be-automated,"CUST - Customer Profile, Address CRUD & Reviews",actual,"TC-CUST-010,REQ-CUST-001,owner-member-4,NOPQA-46"
-[TC-ADM-001] Admin Panel Login with Valid Credentials,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL / ADMIN_PASSWORD valid,"1. Navigate to /Admin
-2. enter admin credentials and submit login form",Admin dashboard header is visible after successful authentication,high,critical,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-001,REQ-ADM-001,owner-member-2,NOPQA-28"
-[TC-ADM-002] Admin Login Page Rendering & Unauthenticated Gate,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Unauthenticated browser session,Navigate directly to /Admin without logging in,Title matches login gate and email input; password input; and login button are visible,high,critical,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-002,REQ-ADM-001,owner-member-2,NOPQA-28"
-[TC-ADM-003] Admin Dashboard Metrics Card Display,Requirement: REQ-ADM-002 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,Log into /Admin dashboard and inspect main content widgets,Admin dashboard container and >=1 statistics cards render cleanly,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-003,REQ-ADM-002,owner-member-2,NOPQA-28"
-[TC-ADM-004] Admin Catalog Product List Page Verification,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Product/List
-3. wait for grid
-4. search 'Build your own computer'",URL matches Product/List; DataTables product grid renders and search returns matching row(s),medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-004,REQ-ADM-003,owner-member-2,NOPQA-28"
-[TC-ADM-005] Admin Sales Order List Page Verification,Requirement: REQ-ADM-004 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Order/List
-3. wait for grid",URL matches Order/List and DataTables sales order grid is visible,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-005,REQ-ADM-004,owner-member-2,NOPQA-28"
-[TC-ADM-006] Admin Catalog Category List Rendering,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Category/List
-3. wait for grid",URL matches Category/List and DataTables category grid is visible,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-006,REQ-ADM-003,owner-member-2,NOPQA-28"
-[TC-ADM-007] Admin Customer List Verification,Requirement: REQ-ADM-005 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,"1. Log into /Admin
-2. navigate to /Admin/Customer/List
-3. wait for grid",URL matches Customer/List and DataTables customer grid is visible,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-007,REQ-ADM-005,owner-member-2,NOPQA-28"
-[TC-ADM-008] Admin Login Invalid Password Rejection,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL exists in DB,"1. Navigate to /Admin
-2. submit valid admin email with randomized wrong password",Admin login fails and displays authentication error message,medium,normal,functional,positive,automated,ADM - Administration Portal,actual,"TC-ADM-008,REQ-ADM-001,owner-member-2,NOPQA-28"
-[TC-API-001] HTTP GET Public Route - Home Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send Playwright APIRequestContext GET / request,HTTP 200 OK received and HTML payload contains 'nopCommerce',high,critical,integration,positive,automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-001,REQ-API-001,owner-lead,NOPQA-18"
-[TC-API-002] HTTP GET Public Route - Register Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send Playwright APIRequestContext GET /register request,HTTP 200 OK received and response text contains 'Register',high,critical,integration,positive,automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-002,REQ-API-001,owner-lead,NOPQA-18"
-[TC-API-003] HTTP GET Public Route - Login Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send Playwright APIRequestContext GET /login request,HTTP 200 OK received with non-null content-type header containing 'text/html',high,critical,integration,positive,automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-003,REQ-API-001,owner-lead,NOPQA-18"
-[TC-API-004] HTTP GET Public Route - Cart Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send Playwright APIRequestContext GET /cart request,HTTP 200 OK received with shopping cart page HTML,high,critical,integration,positive,to-be-automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-004,REQ-API-001,owner-lead,NOPQA-18"
-[TC-API-005] HTTP GET Non-Existent Route 404 Handling,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send GET /non-existent-page-qa-probe-404 via APIRequestContext,Response status is HTTP 404 Not Found or 302 redirect,medium,normal,integration,positive,automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-005,REQ-API-001,owner-lead,NOPQA-18"
-[TC-API-006] HTTP GET Protected Route - Customer Info Redirect,Requirement: REQ-API-002 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Unauthenticated APIRequestContext active,Send GET /customer/info without session cookies (maxRedirects=0),HTTP 302 Found redirects unauthenticated caller to /login,medium,normal,integration,positive,to-be-automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-006,REQ-API-002,owner-lead,NOPQA-18"
-[TC-API-007] HTTP GET Protected Route - Admin Dashboard Redirect,Requirement: REQ-API-002 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send GET /Admin via APIRequestContext with maxRedirects=0,Response returns HTTP 302 Found with Location header redirecting to login,medium,normal,integration,positive,automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-007,REQ-API-002,owner-lead,NOPQA-18"
-[TC-API-008] Anti-Forgery Token Issuance in Registration Form,Requirement: REQ-API-003 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,"1. Send GET /register
-2. parse DOM for __RequestVerificationToken and cookies",Hidden input token and anti-forgery cookie are both present,medium,normal,integration,positive,to-be-automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-008,REQ-API-003,owner-lead,NOPQA-18"
-[TC-API-009] HTTP POST Login without Anti-Forgery Token Rejection,Requirement: REQ-API-004 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send POST /login with form fields Email/Password and no anti-forgery token,Server rejects forged/tokenless POST with HTTP 400 Bad Request,medium,normal,integration,positive,automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-009,REQ-API-004,owner-lead,NOPQA-18"
-[TC-API-010] Security Headers Presence on HTTP Responses,Requirement: REQ-API-005 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,Send GET / and inspect response headers,Expected hardening headers (e.g. X-Content-Type-Options) are verified,low,minor,integration,positive,to-be-automated,API - HTTP Protocol & CSRF Security Probes,actual,"TC-API-010,REQ-API-005,owner-lead,NOPQA-18"
-[TC-DB-001] Verify Customer Persistence in Database,Requirement: REQ-DB-001 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable & DB credentials set,Query Customer table via DatabaseManager.customerExists(adminEmail),Returns true confirming configured admin record is active (Deleted = 0),high,critical,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-001,REQ-DB-001,owner-member-3,NOPQA-36"
-[TC-DB-002] Verify Active Order and Order Item Rows in Seeded Database,Requirement: REQ-DB-002 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable with baseline seed,Execute SQL joining [Order] and [OrderItem] where Deleted = 0,At least one non-deleted order joins to a persisted OrderItem row,high,critical,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-002,REQ-DB-002,owner-member-3,NOPQA-36"
-[TC-DB-003] Verify Storefront Cart Item Persistence in Database,Requirement: REQ-DB-003 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container & storefront active,"1. Register unique customer via UI
-2. add /apple-icam
-3. query ShoppingCartItem count and Quantity for ShoppingCartTypeId=1 and apple-icam
-4. clean up",ShoppingCartItem row count increases from 0 to 1 with Quantity=1 for apple-icam and ShoppingCartTypeId=1,medium,normal,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-003,REQ-DB-003,owner-member-3,NOPQA-36"
-[TC-DB-004] Verify Database Connection Health & Query Execution,Requirement: REQ-DB-006 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable via HikariCP,"1. Open JDBC connection from DatabaseManager pool
-2. run SELECT 1",Connection is open; ResultSet returns row with scalar value 1,medium,normal,functional,positive,automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-004,REQ-DB-006,owner-member-3,NOPQA-36"
-[TC-DB-005] Verify Customer Address Record Persistence,Requirement: REQ-DB-005 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Planned,Isolated customer adds address via UI,"1. Create address on /customer/addresses
-2. query Address & CustomerAddresses tables",Persisted Address row matches entered street and postal code,medium,normal,functional,positive,to-be-automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-005,REQ-DB-005,owner-member-3,NOPQA-36"
-[TC-DB-006] Verify Product Inventory & Stock Consistency in Database,Requirement: REQ-DB-004 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Planned,MSSQL container reachable with seeded catalog,Query [Product] StockQuantity and ManageInventoryMethodId against UI availability for seeded product,Database stock quantity matches UI stock availability status,medium,normal,functional,positive,to-be-automated,DB - Database Persistence (MSSQL 2022),actual,"TC-DB-006,REQ-DB-004,owner-member-3,NOPQA-36"
-[TC-A11Y-001] Storefront Home Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront root reachable; a11y threshold configured,"1. Navigate to /
-2. execute AxeBuilder with wcag2a/wcag2aa tags
-3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-001,REQ-A11Y-001,owner-member-3,NOPQA-36"
-[TC-A11Y-002] Registration Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /register reachable; a11y threshold configured,"1. Navigate to /register
-2. run AxeBuilder WCAG 2.1 AA scan
-3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-002,REQ-A11Y-001,owner-member-3,NOPQA-36"
-[TC-A11Y-003] Login Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /login reachable; a11y threshold configured,"1. Navigate to /login
-2. run AxeBuilder WCAG 2.1 AA scan
-3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-003,REQ-A11Y-001,owner-member-3,NOPQA-36"
-[TC-A11Y-004] Shopping Cart Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /cart reachable; a11y threshold configured,"1. Navigate to /cart
-2. run AxeBuilder WCAG 2.1 AA scan
-3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-004,REQ-A11Y-001,owner-member-3,NOPQA-36"
-[TC-A11Y-005] Category Desktops Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /desktops reachable; a11y threshold configured,"1. Navigate to /desktops
-2. run AxeBuilder WCAG 2.1 AA scan
-3. save JSON report",Zero violations meeting/exceeding configured threshold (default critical),medium,normal,accessibility,positive,automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-005,REQ-A11Y-001,owner-member-3,NOPQA-36"
-[TC-A11Y-006] Checkout Billing Step Accessibility Scan,Requirement: REQ-A11Y-002 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Planned,Guest checkout billing step open,"1. Navigate to checkout billing form
-2. run AxeBuilder WCAG 2.1 AA scan",Zero critical violations on checkout form controls and labels,medium,normal,accessibility,positive,to-be-automated,A11Y - Accessibility Compliance (WCAG 2.1 AA),actual,"TC-A11Y-006,REQ-A11Y-002,owner-member-3,NOPQA-36"
-[TC-NFR-001] Responsive Viewport Layout Adaptation (Desktop & Mobile),Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Load / with WaitUntilState.LOAD and verify .header-menu .menu visible at 1920x1080
-2. resize to 375x667
-3. check #small-searchterms & horizontal scrollWidth",Desktop menu visible; mobile search visible; zero horizontal overflow on mobile,high,critical,performance,positive,automated,"NFR - Non-Functional, Responsive & SLA",actual,"TC-NFR-001,REQ-NFR-006,owner-member-4,NOPQA-46"
-[TC-NFR-002] Mobile Viewport Navigation Hamburger Menu Trigger,Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Resize viewport to 375x667
-2. load / with WaitUntilState.LOAD
-3. inspect mobile menu toggle",Mobile trigger .header-menu #menu-1.menu__toggle is visible,medium,normal,performance,positive,automated,"NFR - Non-Functional, Responsive & SLA",actual,"TC-NFR-002,REQ-NFR-006,owner-member-4,NOPQA-46"
-[TC-NFR-003] Storefront Page Load Performance SLA (<15000ms),Requirement: REQ-NFR-003 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,Measure elapsed monotonic System.nanoTime() for full load navigate('/' WaitUntilState.LOAD) plus .header-logo visibility,Elapsed full page load plus header visibility completes under 15000 ms,high,critical,performance,positive,automated,"NFR - Non-Functional, Responsive & SLA",actual,"TC-NFR-003,REQ-NFR-003,owner-member-4,NOPQA-46"
-[TC-NFR-004] Verify Zero HTTP 500 Internal Server Errors on Core Assets,Requirement: REQ-NFR-007 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,"1. Attach Playwright onResponse listener recording status >= 500
-2. load / with WaitUntilState.LOAD
-3. check header logo",Zero sub-resource or document responses return HTTP >= 500,medium,normal,performance,positive,automated,"NFR - Non-Functional, Responsive & SLA",actual,"TC-NFR-004,REQ-NFR-007,owner-member-4,NOPQA-46"
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,AUTH - Authentication & Account Lifecycle,1,,
+,,,,,,,,,,,,,,,,,,,,2,,API - HTTP Protocol & CSRF Security Probes,1,,
+,,,,,,,,,,,,,,,,,,,,3,,"CAT - Catalog Browsing, Search & Sorting",1,,
+,,,,,,,,,,,,,,,,,,,,4,,ADM - Administration Portal,1,,
+,,,,,,,,,,,,,,,,,,,,5,,"CART - Shopping Cart, Wishlist & Coupons",1,,
+,,,,,,,,,,,,,,,,,,,,6,,DB - Database Persistence (MSSQL 2022),1,,
+,,,,,,,,,,,,,,,,,,,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),1,,
+,,,,,,,,,,,,,,,,,,,,8,,CHK - Checkout Flow & Order Placement,1,,
+,,,,,,,,,,,,,,,,,,,,9,,"CUST - Customer Profile, Address CRUD & Reviews",1,,
+,,,,,,,,,,,,,,,,,,,,10,,"NFR - Non-Functional, Responsive & SLA",1,,
+1,[TC-AUTH-001] Successful User Registration with Valid Data,Requirement: REQ-AUTH-001 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-001,REQ-AUTH-001,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""select gender""
+3. ""enter unique email plus valid name\/company\/password""
+4. ""click Register""
+","1. """"
+2. """"
+3. """"
+4. ""Registration success message is displayed and test customer record is cleaned up afterward""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+2,[TC-AUTH-002] Registration with Missing First Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-002,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""click Register without filling mandatory fields""
+","1. """"
+2. ""FirstName; LastName; Email; and Password\/ConfirmPassword required validation errors are visible""
+","1. """"
+2. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+3,[TC-AUTH-003] Registration with Missing Last Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-003,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""fill all mandatory fields except Last Name""
+3. ""click Register""
+","1. """"
+2. """"
+3. ""Inline validation error 'Last name is required.' is displayed""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+4,[TC-AUTH-004] Registration with Missing Email,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-004,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""fill all mandatory fields except Email""
+3. ""click Register""
+","1. """"
+2. """"
+3. ""Inline validation error 'Email is required.' is displayed""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+5,[TC-AUTH-005] Registration with Invalid Email Format,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-005,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""enter 'invalid-email-format' with valid name and matching passwords""
+3. ""click Register""
+","1. """"
+2. """"
+3. ""Inline email format validation error is visible and registration is blocked""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+6,[TC-AUTH-006] Registration with Existing Registered Email,Requirement: REQ-AUTH-003 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-006,REQ-AUTH-003,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Register unique email via \/register""
+2. ""log out""
+3. ""navigate to \/register and resubmit exact same email""
+","1. """"
+2. """"
+3. ""Validation summary displays 'The specified email already exists' and isolated customer is cleaned up afterward""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+7,[TC-AUTH-007] Registration with Password Shorter than Policy,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-007,REQ-AUTH-004,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""enter a password shorter than 6 characters""
+3. ""submit form""
+","1. """"
+2. """"
+3. ""Minimum password length validation warning is displayed""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+8,[TC-AUTH-008] Registration with Mismatched Password Confirmation,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-008,REQ-AUTH-004,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""fill unique email and different Password vs ConfirmPassword values""
+3. ""click Register""
+","1. """"
+2. """"
+3. ""Confirm password error contains 'The password and confirmation password do not match.'""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+9,[TC-AUTH-009] Successful Login with Valid Registered Credentials,Requirement: REQ-AUTH-005 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated registered non-admin customer,,"TC-AUTH-009,REQ-AUTH-005,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Register and sign out""
+2. ""submit valid customer credentials on \/login""
+3. ""open \/customer\/info""
+","1. """"
+2. """"
+3. ""Account link is visible and the email matches the registered customer""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+10,[TC-AUTH-010] Login with Unregistered Email Address,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-010,REQ-AUTH-006,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
+2. ""submit an unregistered email address and arbitrary password""
+","1. """"
+2. ""Login error 'Login was unsuccessful' \/ 'No customer account found' is displayed""
+","1. """"
+2. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+11,[TC-AUTH-011] Login with Incorrect Password,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Valid configured account exists in seeded DB,,"TC-AUTH-011,REQ-AUTH-006,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
+2. ""enter valid email and randomized wrong password""
+3. ""submit form""
+","1. """"
+2. """"
+3. ""Login error message is displayed containing 'Login was unsuccessful'""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+12,[TC-AUTH-012] Login with Blank Credentials,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-012,REQ-AUTH-006,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
+2. ""leave email blank with a password and submit login form""
+","1. """"
+2. ""Email validation error contains 'Please enter your email'""
+","1. """"
+2. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+13,[TC-AUTH-013] Successful Customer Logout,Requirement: REQ-AUTH-007 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated registered customer,,"TC-AUTH-013,REQ-AUTH-007,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Register""
+2. ""log out""
+3. ""request \/customer\/info""
+","1. """"
+2. """"
+3. ""Login link appears and the protected page redirects to login""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+14,[TC-AUTH-014] Password Recovery with Valid Email,Requirement: REQ-AUTH-008 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Registered customer account exists,,"TC-AUTH-014,REQ-AUTH-008,owner-lead,NOPQA-13",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/passwordrecovery""
+2. ""enter valid customer email""
+3. ""click Recover""
+","1. """"
+2. """"
+3. ""Confirmation message 'Email with instructions has been sent to you.' is displayed""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+15,[TC-AUTH-015] Password Recovery with Non-Existent Email,Requirement: REQ-AUTH-008 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-015,REQ-AUTH-008,owner-lead,NOPQA-13",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/passwordrecovery""
+2. ""enter unregistered email""
+3. ""click Recover""
+","1. """"
+2. """"
+3. ""Notice 'Email not found.' is displayed without leaking account details""
+","1. """"
+2. """"
+3. """"
+",,,1,,AUTH - Authentication & Account Lifecycle,,,no
+16,[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""inspect page title and header controls""
+","1. """"
+2. ""Title matches nopCommerce\/Your store; logo; top menu; search input; and cart link are visible""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+17,[TC-CAT-002] Navigate Category - Computers & Desktops Subcategory,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded catalog categories present,,"TC-CAT-002,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Follow Computers from the top menu""
+2. ""click the Desktops subcategory""
+","1. """"
+2. ""Computers title renders and \/desktops lists seeded desktop products""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+18,"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""check top navigation category items""
+","1. """"
+2. ""Computers; Electronics; and Apparel links are visible in top menu""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+19,[TC-CAT-004] Navigate Top-Level Category - Apparel,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Apparel category present,,"TC-CAT-004,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Apparel category""
+","1. ""Apparel category listing page loads with products""
+","1. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+20,[TC-CAT-005] Navigate Category - Digital Downloads,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Digital Downloads category present,,"TC-CAT-005,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Digital downloads category""
+","1. ""Digital downloads category listing page loads with products""
+","1. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+21,[TC-CAT-006] Navigate Category - Books,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Books category present,,"TC-CAT-006,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Books category""
+","1. ""Books category listing page loads with seeded titles""
+","1. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+22,[TC-CAT-007] Navigate Category - Jewelry,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Jewelry category present,,"TC-CAT-007,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Jewelry category""
+","1. ""Jewelry category listing page loads with products""
+","1. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+23,[TC-CAT-008] Navigate Category - Gift Cards,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded Gift Cards category present,,"TC-CAT-008,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open top menu and select Gift Cards category""
+","1. ""Gift Cards category listing page loads with gift card items""
+","1. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+24,[TC-CAT-009] Product Detail Page Elements Rendering,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,,"TC-CAT-009,REQ-CAT-002,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/build-your-own-computer""
+2. ""inspect title and price elements""
+","1. """"
+2. ""Product name contains 'Build your own computer' and price element is visible""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+25,[TC-CAT-010] Product Detail Page Image Gallery Display,Requirement: REQ-CAT-002 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded product '/build-your-own-computer' present,,"TC-CAT-010,REQ-CAT-002,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/build-your-own-computer""
+2. ""check gallery image container""
+","1. """"
+2. ""Product image gallery renders visible product image""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+26,[TC-CAT-011] Search with Valid Keyword via Top Search Bar,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded computer products present,,"TC-CAT-011,REQ-CAT-003,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""enter 'computer' in search box and submit""
+","1. """"
+2. ""Search URL contains q=computer and results include Build your own computer""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+27,[TC-CAT-012] Search Auto-Suggest Dropdown Display,Requirement: REQ-CAT-003 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded products matching prefix present,,"TC-CAT-012,REQ-CAT-003,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""type 3+ characters into #small-searchterms without submitting""
+","1. """"
+2. ""Auto-suggest dropdown displays matching product suggestions""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+28,[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""search for 'xyznonexistentproduct999'""
+","1. """"
+2. ""URL reflects query and no-result message container is visible""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+29,[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/search?q=a""
+2. ""inspect search warning element""
+","1. """"
+2. ""Warning banner is visible containing 'minimum length is 3 characters'""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+30,[TC-CAT-015] Advanced Search Filtering by Category,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded categories and products present,,"TC-CAT-015,REQ-CAT-004,owner-member-2,NOPQA-23",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/search""
+2. ""enable Advanced search""
+3. ""select category filter and search""
+","1. """"
+2. """"
+3. ""Filtered results display only matching products from selected category""
+","1. """"
+2. """"
+3. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+31,[TC-CAT-016] Sort Products by Price Low to High,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Seeded /desktops category has multiple priced items,,"TC-CAT-016,REQ-CAT-005,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Open \/desktops""
+2. ""sort high to low""
+3. ""reverse to low to high""
+","1. """"
+2. """"
+3. ""Both directions show distinct numeric prices ordered as selected""
+","1. """"
+2. """"
+3. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+32,[TC-CAT-017] Sort Products by Price High to Low,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple priced items,,"TC-CAT-017,REQ-CAT-005,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""select Sort By Price: High to Low""
+","1. """"
+2. ""Displayed product prices are ordered descending""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+33,[TC-CAT-018] Sort Products by Name A to Z,Requirement: REQ-CAT-005 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Seeded /desktops category has multiple products,,"TC-CAT-018,REQ-CAT-005,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""select Sort By Name: A to Z""
+","1. """"
+2. ""Displayed product titles are ordered alphabetically ascending""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+34,[TC-CAT-019] Change Products Per Page Display to 3,Requirement: REQ-CAT-006 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,Category with >3 products present,,"TC-CAT-019,REQ-CAT-006,owner-member-2,NOPQA-23",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""change Display per page dropdown to 3""
+","1. """"
+2. ""Product grid renders at most 3 items per page""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+35,[TC-CAT-020] Add Products to Comparison List and Verify,Requirement: REQ-CAT-007 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Planned,At least two seeded products present,,"TC-CAT-020,REQ-CAT-007,owner-member-2,NOPQA-23",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Add two products to compare list from catalog\/PDP""
+2. ""open \/compareproducts""
+","1. """"
+2. ""Side-by-side comparison table lists both products and specifications""
+","1. """"
+2. """"
+",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
+36,[TC-CART-001] Add Simple Product to Cart from PDP,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product available,,"TC-CART-001,REQ-CART-001,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/apple-icam""
+2. ""click Add to cart""
+3. ""clear cart in finally""
+","1. """"
+2. """"
+3. ""Green notification banner confirms 'The product has been added to your shopping cart'""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+37,[TC-CART-002] Add Product to Cart with Required Attributes,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Configurable product '/build-your-own-computer' present,,"TC-CART-002,REQ-CART-001,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Select mandatory RAM\/HDD attributes on PDP""
+2. ""click Add to cart""
+","1. """"
+2. ""Product is added with chosen configuration and notification banner displays""
+","1. """"
+2. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+38,[TC-CART-003] Add Product to Cart with Missing Required Attribute,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Configurable product '/build-your-own-computer' present,,"TC-CART-003,REQ-CART-001,owner-member-3,NOPQA-31",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/build-your-own-computer""
+2. ""leave required dropdown unselected""
+3. ""click Add to cart""
+","1. """"
+2. """"
+3. ""Validation error notification prompts user to select required attributes""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+39,[TC-CART-004] View Shopping Cart Table & Verify Added Item,Requirement: REQ-CART-002 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product available,,"TC-CART-004,REQ-CART-002,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Add \/apple-icam to cart""
+2. ""navigate to \/cart""
+3. ""clear cart in finally""
+","1. """"
+2. """"
+3. ""Cart table displays 1 item and checkout button is visible""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+40,[TC-CART-005] Verify Flyout Mini-Cart Contents on Hover,Requirement: REQ-CART-002 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Product present in shopping cart,,"TC-CART-005,REQ-CART-002,owner-member-3,NOPQA-31",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Hover over #topcartlink header element from storefront page""
+","1. ""Flyout mini-cart opens displaying item name; quantity; and subtotal""
+","1. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+41,[TC-CART-006] Update Cart Item Quantity and Recalculate Subtotal,Requirement: REQ-CART-003 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product added to cart,,"TC-CART-006,REQ-CART-003,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/cart""
+2. ""record initial subtotal""
+3. ""update line item quantity to 3 via #updatecart""
+","1. """"
+2. """"
+3. ""Cart updates item quantity to 3; subtotal triples accurately; clears in cleanup""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+42,[TC-CART-007] Remove Item from Shopping Cart and Verify Empty State,Requirement: REQ-CART-004 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' product added to cart,,"TC-CART-007,REQ-CART-004,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/cart""
+2. ""click remove button for row 0""
+","1. """"
+2. ""Item is removed and cart renders 'Your Shopping Cart is empty!'""
+","1. """"
+2. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+43,[TC-CART-008] Empty Shopping Cart State Display,Requirement: REQ-CART-004 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Fresh browser session with empty cart,,"TC-CART-008,REQ-CART-004,owner-member-3,NOPQA-31",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/cart without adding any products""
+","1. ""'Your Shopping Cart is empty!' message is rendered without errors""
+","1. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+44,[TC-CART-009] Add Product to Wishlist from PDP and Verify Counter Increment,Requirement: REQ-CART-005 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Empty wishlist precondition,,"TC-CART-009,REQ-CART-005,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Clear wishlist""
+2. ""open \/apple-icam""
+3. ""set qty 1""
+4. ""add to wishlist""
+5. ""open \/wishlist""
+6. ""clear in finally""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+6. ""Wishlist header counter shows '(1)' and Apple iCam appears on \/wishlist""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+6. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+45,[TC-CART-010] Verify Wishlist Sharing URL Page Rendering,Requirement: REQ-CART-005 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Item present in customer wishlist,,"TC-CART-010,REQ-CART-005,owner-member-3,NOPQA-31",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open \/wishlist""
+2. ""copy public wishlist sharing URL""
+3. ""visit link in fresh context""
+","1. """"
+2. """"
+3. ""Shared wishlist page renders wishlist items in read-only mode""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+46,[TC-CART-011] Move Item from Wishlist to Shopping Cart,Requirement: REQ-CART-006 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' added to wishlist,,"TC-CART-011,REQ-CART-006,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Open \/wishlist""
+2. ""check Add to cart for Apple iCam and submit""
+3. ""visit \/wishlist""
+4. ""clean up in finally""
+","1. """"
+2. """"
+3. """"
+4. ""Redirects to \/cart containing Apple iCam and wishlist shows 'The wishlist is empty!'""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+47,[TC-CART-012] Apply Valid Discount Coupon Code in Shopping Cart,Requirement: REQ-CART-008 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Admin credentials valid; seeded product available,,"TC-CART-012,REQ-CART-008,owner-member-3,NOPQA-31",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Create unique percentage discount coupon in \/Admin\/Discount\/Create""
+2. ""clear Admin cookies to isolate guest cart session""
+3. ""add \/apple-icam and apply coupon on \/cart""
+4. ""clean up cart & DB coupon""
+","1. """"
+2. """"
+3. """"
+4. ""Coupon applied successfully with a discount row and exactly 10% reduction""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+48,[TC-CART-013] Add Gift Card with Valid Recipient Details,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Virtual gift card product present,,"TC-CART-013,REQ-CART-001,owner-member-3,NOPQA-31",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open gift card PDP""
+2. ""fill recipient name\/email and sender details""
+3. ""click Add to cart""
+","1. """"
+2. """"
+3. ""Gift card is added to cart with entered personalization details""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+49,[TC-CART-014] Add Gift Card with Missing Recipient Email,Requirement: REQ-CART-001 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Virtual gift card product present,,"TC-CART-014,REQ-CART-001,owner-member-3,NOPQA-31",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Open gift card PDP""
+2. ""omit recipient email""
+3. ""click Add to cart""
+","1. """"
+2. """"
+3. ""Inline\/banner validation error requires recipient email before adding""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+50,[TC-CART-015] Apply Invalid Coupon Code Validation in Shopping Cart,Requirement: REQ-CART-008 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Automated,Seeded '/apple-icam' added to cart,,"TC-CART-015,REQ-CART-008,owner-member-3,NOPQA-31",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Add \/apple-icam""
+2. ""visit \/cart""
+3. ""submit coupon 'INVALID_DISCOUNT_CODE_999'""
+4. ""clear in cleanup""
+","1. """"
+2. """"
+3. """"
+4. ""Coupon cannot be found and total remains unchanged with no discount or removal control""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+51,[TC-CART-016] Estimate Shipping Calculation on Shopping Cart,Requirement: REQ-CART-007 | Test Type: UI | Jira Epic: NOPQA-31 | Catalog Status: Planned,Seeded shippable product added to cart,,"TC-CART-016,REQ-CART-007,owner-member-3,NOPQA-31",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/cart""
+2. ""open Estimate Shipping panel""
+3. ""enter Country\/State\/Zip and click Estimate shipping""
+","1. """"
+2. """"
+3. ""Estimated shipping methods and fee calculations render cleanly""
+","1. """"
+2. """"
+3. """"
+",,,5,,"CART - Shopping Cart, Wishlist & Coupons",,,no
+52,[TC-CHK-001] Enforce Terms of Service Checkbox and Initiate Checkout,Requirement: REQ-CHK-001 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' present,,"TC-CHK-001,REQ-CHK-001,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Add MacBook Pro to cart""
+2. ""open \/cart""
+3. ""click Checkout unchecked to verify ToS warning dialog""
+4. ""close dialog""
+5. ""accept Terms of Service and click Checkout""
+6. ""clear cart""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+6. ""ToS warning dialog blocks progression unchecked; after checking ToS navigation proceeds to checkout\/login""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+6. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+53,[TC-CHK-002] Initiate Guest Checkout and Verify Billing Address Form,Requirement: REQ-CHK-002 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' added to cart,,"TC-CHK-002,REQ-CHK-002,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Open \/cart""
+2. ""accept terms and click Checkout""
+3. ""click Checkout as Guest""
+4. ""clear cart in cleanup""
+","1. """"
+2. """"
+3. """"
+4. ""Checkout billing address form container becomes visible""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+54,[TC-CHK-003] Complete Billing Address Step with Valid Details,Requirement: REQ-CHK-003 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Guest checkout billing step open,,"TC-CHK-003,REQ-CHK-003,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Enter valid billing address (US\/Texas\/Austin) and click Continue""
+","1. ""Checkout advances to shipping method selection step""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+55,[TC-CHK-004] Billing Address Missing Mandatory City,Requirement: REQ-CHK-003 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Guest checkout billing step open,,"TC-CHK-004,REQ-CHK-003,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Omit City field on billing form and click Continue""
+","1. ""Validation error indicates City is required and progression stops""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+56,[TC-CHK-005] Billing Address Missing Mandatory Phone,Requirement: REQ-CHK-003 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Guest checkout billing step open,,"TC-CHK-005,REQ-CHK-003,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Omit Phone number field on billing form and click Continue""
+","1. ""Validation error indicates Phone is required and progression stops""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+57,[TC-CHK-006] Select Shipping Method - Ground,Requirement: REQ-CHK-004 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Shipping method step open in checkout,,"TC-CHK-006,REQ-CHK-004,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Select Ground ($0.00) shipping option and click Continue""
+","1. ""Checkout advances to payment method selection""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+58,[TC-CHK-007] Select Shipping Method - Next Day Air,Requirement: REQ-CHK-004 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Shipping method step open in checkout,,"TC-CHK-007,REQ-CHK-004,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Select Next Day Air shipping option and click Continue""
+","1. ""Shipping fee is added to order summary and checkout advances""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+59,[TC-CHK-008] Verify Guest Checkout Exposes a Payment Method Option,Requirement: REQ-CHK-005 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' added to cart; DB accessible or cleanup runs,,"TC-CHK-008,REQ-CHK-005,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Add product""
+2. ""start guest checkout""
+3. ""complete valid billing and shipping steps""
+4. ""clear cart and guest customer\/address in DB""
+","1. """"
+2. """"
+3. """"
+4. ""Payment method step opens showing at least one enabled payment option (Check \/ Money Order visible)""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+60,[TC-CHK-009] Verify Payment Information Instructions,Requirement: REQ-CHK-005 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Payment method Check / Money Order selected,,"TC-CHK-009,REQ-CHK-005,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Proceed to Payment Information step in checkout""
+","1. ""Offline payment mail\/instructions block renders before Continue button""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+61,[TC-CHK-010] Confirm and Finalize Guest Order Placement,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Seeded '/apple-macbook-pro' and Check / Money Order payment enabled,,"TC-CHK-010,REQ-CHK-006,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Complete guest checkout with two MacBooks""
+2. ""verify order and its item in SQL""
+3. ""check cart and header""
+4. ""remove isolated records""
+","1. """"
+2. """"
+3. """"
+4. ""Matching order ID and email with Ground shipping and offline payment and two units at $1800 each; cart and header empty""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+62,[TC-CHK-011] Checkout with Authenticated User and Saved Address,Requirement: REQ-CHK-007 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Logged-in customer with saved address,,"TC-CHK-011,REQ-CHK-007,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Add item to cart""
+2. ""open \/checkout""
+3. ""verify billing address dropdown""
+","1. """"
+2. """"
+3. ""Previously saved customer address is pre-selected for billing""
+","1. """"
+2. """"
+3. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+63,[TC-CHK-012] Verify Order Details Link on Completed Order Page,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Automated,Order confirmed on /checkout/completed,,"TC-CHK-012,REQ-CHK-006,owner-member-4,NOPQA-41",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Click 'Click here for order details.' link on confirmation screen""
+","1. ""Order details page (\/orderdetails\/{id}) renders matching order summary""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+64,[TC-CHK-013] Verify Order PDF Invoice Download Link,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Order details page open,,"TC-CHK-013,REQ-CHK-006,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Click 'PDF Invoice' button on \/orderdetails\/{id}""
+","1. ""Browser receives valid PDF response\/download for the order""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+65,[TC-CHK-014] Checkout for Downloadable Product (No Shipping Required),Requirement: REQ-CHK-004 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Downloadable product added to cart,,"TC-CHK-014,REQ-CHK-004,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Proceed through checkout after filling billing address""
+","1. ""Checkout skips shipping method step and moves straight to payment method""
+","1. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+66,[TC-CHK-015] Cart Cleared After Successful Order Placement,Requirement: REQ-CHK-006 | Test Type: UI | Jira Epic: NOPQA-41 | Catalog Status: Planned,Order completed via checkout,,"TC-CHK-015,REQ-CHK-006,owner-member-4,NOPQA-41",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""After order confirmation""
+2. ""check header cart badge and \/cart""
+","1. """"
+2. ""Header cart count resets to (0) and shopping cart is empty""
+","1. """"
+2. """"
+",,,8,,CHK - Checkout Flow & Order Placement,,,no
+67,[TC-CUST-001] View and Update Customer Personal Info,Requirement: REQ-CUST-001 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,,"TC-CUST-001,REQ-CUST-001,owner-member-4,NOPQA-46",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/customer\/info""
+2. ""assert email & name""
+3. ""update First\/Last name to Alexander UpdatedQA""
+","1. """"
+2. """"
+3. ""Customer info page saves updated name and reflects 'Alexander' after reload""
+","1. """"
+2. """"
+3. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+68,"[TC-CUST-002] Create, Edit, and Delete Address in Customer Address Book",Requirement: REQ-CUST-002 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,,"TC-CUST-002,REQ-CUST-002,owner-member-4,NOPQA-46",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Open \/customer\/addresses""
+2. ""add unique street address""
+3. ""edit street\/city\/state\/zip""
+4. ""delete address""
+","1. """"
+2. """"
+3. """"
+4. ""Created & edited address cards appear with Seattle; deletion leaves 'No addresses'""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+69,[TC-CUST-003] Delete Address from Customer Address Book and Verify Empty State,Requirement: REQ-CUST-002 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered with DB cleanup,,"TC-CUST-003,REQ-CUST-002,owner-member-4,NOPQA-46",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Open \/customer\/addresses""
+2. ""create ephemeral address""
+3. ""click delete on card""
+","1. """"
+2. """"
+3. ""Address card disappears and page displays 'No addresses'""
+","1. """"
+2. """"
+3. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+70,[TC-CUST-004] Verify Customer Order History and Details,Requirement: REQ-CUST-003 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated registered customer,,"TC-CUST-004,REQ-CUST-003,owner-member-4,NOPQA-46",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Place an order""
+2. ""find its number in \/order\/history""
+3. ""open Details""
+","1. """"
+2. """"
+3. ""Pending status and date and $3600 total appear with the matching product and quantity in Details""
+","1. """"
+2. """"
+3. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+71,[TC-CUST-005] Submit Product Review as Registered User with Cleanup,Requirement: REQ-CUST-004 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated customer registered; seeded '/build-your-own-computer' present,,"TC-CUST-005,REQ-CUST-004,owner-member-4,NOPQA-46",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Open product reviews section""
+2. ""submit unique title\/body review""
+3. ""clean up review & customer in DB""
+","1. """"
+2. """"
+3. ""Notification confirms 'Product review is successfully added' and review title renders in list""
+","1. """"
+2. """"
+3. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+72,[TC-CUST-006] Product Review Submission Blocked for Unauthenticated Guest,Requirement: REQ-CUST-004 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Automated,Unauthenticated session on '/build-your-own-computer',,"TC-CUST-006,REQ-CUST-004,owner-member-4,NOPQA-46",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to product page without login""
+2. ""click add review link""
+","1. """"
+2. ""Validation error displays 'Only registered users can write reviews'""
+","1. """"
+2. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+73,[TC-CUST-007] Submit Contact Us Form with Valid Data,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-CUST-007,REQ-CUST-005,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/contactus""
+2. ""fill Full Name""
+3. ""Email""
+4. ""and Enquiry""
+5. ""submit form""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. ""Success banner displays 'Your enquiry has been successfully sent to the store owner.'""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+74,[TC-CUST-008] Submit Contact Us Form with Missing Email,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-CUST-008,REQ-CUST-005,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/contactus""
+2. ""omit Email field""
+3. ""submit enquiry form""
+","1. """"
+2. """"
+3. ""Inline email required validation warning is displayed""
+","1. """"
+2. """"
+3. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+75,[TC-CUST-009] Change Password from Customer Account,Requirement: REQ-CUST-001 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Authenticated test customer account,,"TC-CUST-009,REQ-CUST-001,owner-member-4,NOPQA-46",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/customer\/changepassword""
+2. ""submit old\/new passwords""
+","1. """"
+2. ""Success confirmation shows password changed and new password authenticates""
+","1. """"
+2. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+76,[TC-CUST-010] View Reward Points History,Requirement: REQ-CUST-001 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Authenticated test customer account,,"TC-CUST-010,REQ-CUST-001,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/rewardpoints\/history while logged in""
+","1. ""Reward points balance and transaction history table render cleanly""
+","1. """"
+",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
+77,[TC-ADM-001] Admin Panel Login with Valid Credentials,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL / ADMIN_PASSWORD valid,,"TC-ADM-001,REQ-ADM-001,owner-member-2,NOPQA-28",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/Admin""
+2. ""enter admin credentials and submit login form""
+","1. """"
+2. ""Admin dashboard header is visible after successful authentication""
+","1. """"
+2. """"
+",,,4,,ADM - Administration Portal,,,no
+78,[TC-ADM-002] Admin Login Page Rendering & Unauthenticated Gate,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Unauthenticated browser session,,"TC-ADM-002,REQ-ADM-001,owner-member-2,NOPQA-28",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/Admin without logging in""
+","1. ""Title matches login gate and email input; password input; and login button are visible""
+","1. """"
+",,,4,,ADM - Administration Portal,,,no
+79,[TC-ADM-003] Admin Dashboard Metrics Card Display,Requirement: REQ-ADM-002 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-003,REQ-ADM-002,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin dashboard and inspect main content widgets""
+","1. ""Admin dashboard container and >=1 statistics cards render cleanly""
+","1. """"
+",,,4,,ADM - Administration Portal,,,no
+80,[TC-ADM-004] Admin Catalog Product List Page Verification,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-004,REQ-ADM-003,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin""
+2. ""navigate to \/Admin\/Product\/List""
+3. ""wait for grid""
+4. ""search 'Build your own computer'""
+","1. """"
+2. """"
+3. """"
+4. ""URL matches Product\/List; DataTables product grid renders and search returns matching row(s)""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,4,,ADM - Administration Portal,,,no
+81,[TC-ADM-005] Admin Sales Order List Page Verification,Requirement: REQ-ADM-004 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Fresh guest order and admin access,,"TC-ADM-005,REQ-ADM-004,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Place guest order""
+2. ""sign in as admin""
+3. ""locate order in sales grid""
+","1. """"
+2. """"
+3. ""Matching email and order link with Pending status and $3600 total""
+","1. """"
+2. """"
+3. """"
+",,,4,,ADM - Administration Portal,,,no
+82,[TC-ADM-006] Admin Catalog Category List Rendering,Requirement: REQ-ADM-003 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-006,REQ-ADM-003,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin""
+2. ""navigate to \/Admin\/Category\/List""
+3. ""wait for grid""
+","1. """"
+2. """"
+3. ""URL matches Category\/List and DataTables category grid is visible""
+","1. """"
+2. """"
+3. """"
+",,,4,,ADM - Administration Portal,,,no
+83,[TC-ADM-007] Admin Customer List Verification,Requirement: REQ-ADM-005 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Authenticated admin session active,,"TC-ADM-007,REQ-ADM-005,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Log into \/Admin""
+2. ""navigate to \/Admin\/Customer\/List""
+3. ""wait for grid""
+","1. """"
+2. """"
+3. ""URL matches Customer\/List and DataTables customer grid is visible""
+","1. """"
+2. """"
+3. """"
+",,,4,,ADM - Administration Portal,,,no
+84,[TC-ADM-008] Admin Login Invalid Password Rejection,Requirement: REQ-ADM-001 | Test Type: UI | Jira Epic: NOPQA-28 | Catalog Status: Automated,Configured ADMIN_EMAIL exists in DB,,"TC-ADM-008,REQ-ADM-001,owner-member-2,NOPQA-28",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/Admin""
+2. ""submit valid admin email with randomized wrong password""
+","1. """"
+2. ""Admin login fails and displays authentication error message""
+","1. """"
+2. """"
+",,,4,,ADM - Administration Portal,,,no
+85,[TC-API-001] HTTP GET Public Route - Home Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-001,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/ request""
+","1. ""HTTP 200 OK received and HTML payload contains 'nopCommerce'""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+86,[TC-API-002] HTTP GET Public Route - Register Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-002,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/register request""
+","1. ""HTTP 200 OK received and response text contains 'Register'""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+87,[TC-API-003] HTTP GET Public Route - Login Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-003,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/login request""
+","1. ""HTTP 200 OK received with non-null content-type header containing 'text\/html'""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+88,[TC-API-004] HTTP GET Public Route - Cart Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-004,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/cart request""
+","1. ""HTTP 200 OK received with shopping cart page HTML""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+89,[TC-API-005] HTTP GET Non-Existent Route 404 Handling,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-005,REQ-API-001,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/non-existent-page-qa-probe-404 via APIRequestContext""
+","1. ""Response status is HTTP 404 Not Found or 302 redirect""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+90,[TC-API-006] HTTP GET Protected Route - Customer Info Redirect,Requirement: REQ-API-002 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Unauthenticated APIRequestContext active,,"TC-API-006,REQ-API-002,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/customer\/info without session cookies (maxRedirects=0)""
+","1. ""HTTP 302 Found redirects unauthenticated caller to \/login""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+91,[TC-API-007] HTTP GET Protected Route - Admin Dashboard Redirect,Requirement: REQ-API-002 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-007,REQ-API-002,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/Admin via APIRequestContext with maxRedirects=0""
+","1. ""Response returns HTTP 302 Found with Location header redirecting to login""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+92,[TC-API-008] Anti-Forgery Token Issuance in Registration Form,Requirement: REQ-API-003 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-008,REQ-API-003,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/register""
+2. ""parse DOM for __RequestVerificationToken and cookies""
+","1. """"
+2. ""Hidden input token and anti-forgery cookie are both present""
+","1. """"
+2. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+93,[TC-API-009] HTTP POST Login without Anti-Forgery Token Rejection,Requirement: REQ-API-004 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-009,REQ-API-004,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send POST \/login with form fields Email\/Password and no anti-forgery token""
+","1. ""Server rejects forged\/tokenless POST with HTTP 400 Bad Request""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+94,[TC-API-010] Security Headers Presence on HTTP Responses,Requirement: REQ-API-005 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-010,REQ-API-005,owner-lead,NOPQA-18",low,minor,integration,positive,to-be-automated,actual,no,api,classic,"1. ""Send GET \/ and inspect response headers""
+","1. ""Expected hardening headers (e.g. X-Content-Type-Options) are verified""
+","1. """"
+",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
+95,[TC-DB-001] Verify Customer Persistence in Database,Requirement: REQ-DB-001 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,Isolated storefront and QA database available,,"TC-DB-001,REQ-DB-001,owner-member-3,NOPQA-36",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Register unique customer""
+2. ""verify matching Customer email""
+3. ""clean up""
+","1. """"
+2. """"
+3. ""New record has Active = 1 and Deleted = 0""
+","1. """"
+2. """"
+3. """"
+",,,6,,DB - Database Persistence (MSSQL 2022),,,no
+96,[TC-DB-002] Verify New Order and Order Item Integrity,Requirement: REQ-DB-002 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,Isolated storefront and QA database available,,"TC-DB-002,REQ-DB-002,owner-member-3,NOPQA-36",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Place guest order""
+2. ""compare its confirmation and purchased items against SQL""
+3. ""clean up""
+","1. """"
+2. """"
+3. ""Matching active order and unique line with expected customer and product and quantity and amounts""
+","1. """"
+2. """"
+3. """"
+",,,6,,DB - Database Persistence (MSSQL 2022),,,no
+97,[TC-DB-003] Verify Storefront Cart Item Persistence in Database,Requirement: REQ-DB-003 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container & storefront active,,"TC-DB-003,REQ-DB-003,owner-member-3,NOPQA-36",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Register unique customer via UI""
+2. ""add \/apple-icam""
+3. ""query ShoppingCartItem count and Quantity for ShoppingCartTypeId=1 and apple-icam""
+4. ""clean up""
+","1. """"
+2. """"
+3. """"
+4. ""ShoppingCartItem row count increases from 0 to 1 with Quantity=1 for apple-icam and ShoppingCartTypeId=1""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,6,,DB - Database Persistence (MSSQL 2022),,,no
+98,[TC-DB-004] Verify Database Connection Health & Query Execution,Requirement: REQ-DB-006 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,MSSQL container reachable via HikariCP,,"TC-DB-004,REQ-DB-006,owner-member-3,NOPQA-36",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Open JDBC connection from DatabaseManager pool""
+2. ""run SELECT 1""
+","1. """"
+2. ""Connection is open; ResultSet returns row with scalar value 1""
+","1. """"
+2. """"
+",,,6,,DB - Database Persistence (MSSQL 2022),,,no
+99,[TC-DB-005] Verify Customer Address Record Persistence,Requirement: REQ-DB-005 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Automated,Isolated customer adds address via UI,,"TC-DB-005,REQ-DB-005,owner-member-3,NOPQA-36",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Create address on \/customer\/addresses""
+2. ""query Address & CustomerAddresses tables""
+","1. """"
+2. ""Persisted Address row matches entered street and postal code""
+","1. """"
+2. """"
+",,,6,,DB - Database Persistence (MSSQL 2022),,,no
+100,[TC-DB-006] Verify Product Inventory & Stock Consistency in Database,Requirement: REQ-DB-004 | Test Type: DB | Jira Epic: NOPQA-36 | Catalog Status: Planned,MSSQL container reachable with seeded catalog,,"TC-DB-006,REQ-DB-004,owner-member-3,NOPQA-36",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Query [Product] StockQuantity and ManageInventoryMethodId against UI availability for seeded product""
+","1. ""Database stock quantity matches UI stock availability status""
+","1. """"
+",,,6,,DB - Database Persistence (MSSQL 2022),,,no
+101,[TC-A11Y-001] Storefront Home Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront root reachable; a11y threshold configured,,"TC-A11Y-001,REQ-A11Y-001,owner-member-3,NOPQA-36,accessibility",medium,normal,usability,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+2. ""run axe with WCAG 2.0 and 2.1 A and AA tags""
+3. ""save JSON""
+","1. """"
+2. """"
+3. ""Zero violations meeting\/exceeding configured threshold (default critical)""
+","1. """"
+2. """"
+3. """"
+",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
+102,[TC-A11Y-002] Registration Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /register reachable; a11y threshold configured,,"TC-A11Y-002,REQ-A11Y-001,owner-member-3,NOPQA-36,accessibility",medium,normal,usability,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2. ""run AxeBuilder WCAG 2.1 AA scan""
+3. ""save JSON report""
+","1. """"
+2. """"
+3. ""Zero violations meeting\/exceeding configured threshold (default critical)""
+","1. """"
+2. """"
+3. """"
+",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
+103,[TC-A11Y-003] Login Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /login reachable; a11y threshold configured,,"TC-A11Y-003,REQ-A11Y-001,owner-member-3,NOPQA-36,accessibility",medium,normal,usability,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
+2. ""run AxeBuilder WCAG 2.1 AA scan""
+3. ""save JSON report""
+","1. """"
+2. """"
+3. ""Zero violations meeting\/exceeding configured threshold (default critical)""
+","1. """"
+2. """"
+3. """"
+",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
+104,[TC-A11Y-004] Product Details and Populated Cart Accessibility,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Seeded Apple iCam available,,"TC-A11Y-004,REQ-A11Y-001,owner-member-3,NOPQA-36,accessibility",medium,normal,usability,positive,automated,actual,no,unknown,classic,"1. ""Scan product details""
+2. ""add item and scan populated cart""
+3. ""clean up""
+","1. """"
+2. """"
+3. ""Zero violations meeting\/exceeding configured threshold (default critical)""
+","1. """"
+2. """"
+3. """"
+",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
+105,[TC-A11Y-005] Category Desktops Page Automated Accessibility Scan,Requirement: REQ-A11Y-001 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Storefront /desktops reachable; a11y threshold configured,,"TC-A11Y-005,REQ-A11Y-001,owner-member-3,NOPQA-36,accessibility",medium,normal,usability,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/desktops""
+2. ""run AxeBuilder WCAG 2.1 AA scan""
+3. ""save JSON report""
+","1. """"
+2. """"
+3. ""Zero violations meeting\/exceeding configured threshold (default critical)""
+","1. """"
+2. """"
+3. """"
+",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
+106,[TC-A11Y-006] Checkout Billing and Payment Accessibility,Requirement: REQ-A11Y-002 | Test Type: A11Y | Jira Epic: NOPQA-36 | Catalog Status: Automated,Guest checkout available,,"TC-A11Y-006,REQ-A11Y-002,owner-member-3,NOPQA-36,accessibility",medium,normal,usability,positive,automated,actual,no,unknown,classic,"1. ""Run WCAG 2.1 A and AA rule scans at billing and payment""
+2. ""save JSON""
+3. ""clean up""
+","1. """"
+2. """"
+3. ""No critical violations at billing or payment""
+","1. """"
+2. """"
+3. """"
+",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
+107,[TC-NFR-001] Responsive Viewport Layout Adaptation (Desktop & Mobile),Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-001,REQ-NFR-006,owner-member-4,NOPQA-46",high,critical,performance,positive,automated,actual,no,unknown,classic,"1. ""Load \/ with WaitUntilState.LOAD and verify .header-menu .menu visible at 1920x1080""
+2. ""resize to 375x667""
+3. ""check #small-searchterms & horizontal scrollWidth""
+","1. """"
+2. """"
+3. ""Desktop menu visible; mobile search visible; zero horizontal overflow on mobile""
+","1. """"
+2. """"
+3. """"
+",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no
+108,[TC-NFR-002] Mobile Viewport Navigation Hamburger Menu Trigger,Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-002,REQ-NFR-006,owner-member-4,NOPQA-46",medium,normal,performance,positive,automated,actual,no,unknown,classic,"1. ""Resize viewport to 375x667""
+2. ""load \/ with WaitUntilState.LOAD""
+3. ""inspect mobile menu toggle""
+","1. """"
+2. """"
+3. ""Mobile trigger .header-menu #menu-1.menu__toggle is visible""
+","1. """"
+2. """"
+3. """"
+",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no
+109,[TC-NFR-003] Storefront Page Load Performance SLA (<15000ms),Requirement: REQ-NFR-003 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-003,REQ-NFR-003,owner-member-4,NOPQA-46",high,critical,performance,positive,automated,actual,no,unknown,classic,"1. ""Measure elapsed monotonic System.nanoTime() for full load navigate('\/' WaitUntilState.LOAD) plus .header-logo visibility""
+","1. ""Elapsed full page load plus header visibility completes under 15000 ms""
+","1. """"
+",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no
+110,[TC-NFR-004] Verify Zero HTTP 500 Internal Server Errors on Core Assets,Requirement: REQ-NFR-007 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-004,REQ-NFR-007,owner-member-4,NOPQA-46",medium,normal,performance,positive,automated,actual,no,unknown,classic,"1. ""Attach Playwright onResponse listener recording status >= 500""
+2. ""load \/ with WaitUntilState.LOAD""
+3. ""check header logo""
+","1. """"
+2. """"
+3. ""Zero sub-resource or document responses return HTTP >= 500""
+","1. """"
+2. """"
+3. """"
+",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no

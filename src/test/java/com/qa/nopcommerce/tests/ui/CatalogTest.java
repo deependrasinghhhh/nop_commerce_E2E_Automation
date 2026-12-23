@@ -26,12 +26,14 @@ public class CatalogTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify navigating to Computers and Desktops subcategory displays matching products")
     public void testCategoryNavigation() {
-        navigateTo("/computers");
+        navigateTo("/");
+        new HomePage(getPage()).navigateToCategory("Computers");
         CategoryPage categoryPage = new CategoryPage(getPage());
         Assert.assertTrue(categoryPage.getCategoryTitle().contains("Computers"),
                 "Expected category title to contain Computers");
 
-        navigateTo("/desktops");
+        categoryPage.clickSubcategory("Desktops");
+        PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*/desktops"));
         CategoryPage desktopsPage = new CategoryPage(getPage());
         Assert.assertTrue(desktopsPage.hasProducts(), "Expected products in desktops category");
     }
@@ -108,6 +110,8 @@ public class CatalogTest extends BaseTest {
         navigateTo("/desktops");
         CategoryPage categoryPage = new CategoryPage(getPage());
 
+        categoryPage.selectSortOption("11");
+        Assert.assertTrue(categoryPage.waitForProductPricesDescending(), "Expected highest prices first");
         categoryPage.selectSortOption("10");
         Assert.assertTrue(categoryPage.hasProducts(), "Expected products to be displayed after sorting");
         Assert.assertTrue(categoryPage.waitForProductPricesAscending(),

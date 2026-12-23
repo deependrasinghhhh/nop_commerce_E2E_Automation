@@ -99,6 +99,10 @@ public abstract class BasePage {
         }, timeoutMs);
     }
 
+    protected void requireReady(boolean condition, String description) {
+        if (!condition) throw new IllegalStateException("Timed out waiting for " + description + " on " + page.url());
+    }
+
     protected boolean waitForCondition(BooleanSupplier condition) {
         return waitForCondition(condition, getDefaultWaitTimeoutMs());
     }

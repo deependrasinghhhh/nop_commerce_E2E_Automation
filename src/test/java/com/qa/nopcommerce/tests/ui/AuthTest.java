@@ -1,8 +1,7 @@
 package com.qa.nopcommerce.tests.ui;
 
 import com.qa.nopcommerce.annotation.TestCase;
-import com.qa.nopcommerce.base.BaseTest;
-import com.qa.nopcommerce.config.ConfigReader;
+import com.qa.nopcommerce.base.StoreTest;
 import com.qa.nopcommerce.database.DatabaseManager;
 import com.qa.nopcommerce.pages.HomePage;
 import com.qa.nopcommerce.pages.LoginPage;
@@ -19,25 +18,14 @@ import java.util.UUID;
 
 @Epic("Storefront Core")
 @Feature("Authentication & Account Lifecycle")
-public class AuthTest extends BaseTest {
+public class AuthTest extends StoreTest {
 
     @Test(groups = {"ui", "auth", "smoke"})
     @TestCase(value = "TC-AUTH-001", requirementId = "REQ-AUTH-001")
     @Severity(SeverityLevel.BLOCKER)
     @Description("Verify valid customer registration with all mandatory fields completed")
     public void testValidCustomerRegistration() {
-        String uniqueEmail = "nop_qa_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
-        String dynamicPassword = "QaAuth@" + UUID.randomUUID().toString().substring(0, 8);
-        runWithCleanup("registration customer " + uniqueEmail, () -> {
-            navigateTo("/register");
-            RegisterPage registerPage = new RegisterPage(getPage());
-            registerPage.selectGender("male");
-            registerPage.fillRegistrationForm(
-                    "Alex", "QA Tester", uniqueEmail, "QA Corp", dynamicPassword, dynamicPassword);
-            registerPage.clickRegisterButton();
-            Assert.assertTrue(registerPage.isRegistrationSuccess(),
-                    "Expected registration to complete successfully");
-        }, () -> DatabaseManager.deleteIsolatedCustomerByEmail(uniqueEmail));
+        withCustomer(customer -> Assert.assertTrue(DatabaseManager.customerExists(customer.email())));
     }
 
     @Test(groups = {"ui", "auth"})
@@ -76,7 +64,7 @@ public class AuthTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify registration with an already-registered email is rejected cleanly")
     public void testRegistrationDuplicateEmailRejected() {
-        String existingEmail = "nop_qa_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
+        String existingEmail = DatabaseManager.newCustomerEmail(false);
         String dynamicPassword = "QaAuth@" + UUID.randomUUID().toString().substring(0, 8);
         runWithCleanup("duplicate email registration " + existingEmail, () -> {
             navigateTo("/register");
@@ -124,13 +112,27 @@ public class AuthTest extends BaseTest {
     @Severity(SeverityLevel.BLOCKER)
     @Description("Verify customer login with valid registered credentials")
     public void testCustomerLoginValidCredentials() {
+        withCustomer(customer -> {
+            HomePage home = new HomePage(getPage());
+            home.clickLogout();
+            navigateTo("/login");
+            new LoginPage(getPage()).login(customer.email(), customer.password());
+            Assert.assertTrue(home.isCustomerLoggedIn());
+            navigateTo("/customer/info");
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(getPage().locator("#Email"))
+                    .hasValue(customer.email());
+        });
+    }
+
+    @Test(groups = {"ui", "auth"})
+    @TestCase(value = "TC-AUTH-010", requirementId = "REQ-AUTH-006")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testUnregisteredLogin() {
         navigateTo("/login");
-        LoginPage loginPage = new LoginPage(getPage());
-
-        loginPage.login(ConfigReader.getAdminEmail(), ConfigReader.getAdminPassword());
-
-        HomePage homePage = new HomePage(getPage());
-        Assert.assertTrue(homePage.isCustomerLoggedIn(), "Expected customer account or logout link to be visible");
+        LoginPage form = new LoginPage(getPage());
+        form.login(UUID.randomUUID() + "@example.com", "Invalid_" + UUID.randomUUID());
+        Assert.assertTrue(form.getErrorMessage().contains("Login was unsuccessful"));
+        Assert.assertTrue(new HomePage(getPage()).isLoginLinkVisible());
     }
 
     @Test(groups = {"ui", "auth"})
@@ -138,7 +140,7 @@ public class AuthTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify customer login with invalid password displays authentication error")
     public void testCustomerLoginInvalidPassword() {
-        String isolatedEmail = "nop_qa_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
+        String isolatedEmail = DatabaseManager.newCustomerEmail(false);
         String validPassword = "QaAuth@" + UUID.randomUUID().toString().substring(0, 8);
         String invalidPassword = "Invalid_" + UUID.randomUUID().toString().substring(0, 8);
 
@@ -183,13 +185,29 @@ public class AuthTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify customer logout clears session and restores login link in header")
     public void testCustomerLogout() {
-        navigateTo("/login");
-        LoginPage loginPage = new LoginPage(getPage());
-        loginPage.login(ConfigReader.getAdminEmail(), ConfigReader.getAdminPassword());
+        withCustomer(customer -> {
+            HomePage home = new HomePage(getPage());
+            home.clickLogout();
+            Assert.assertTrue(home.isLoginLinkVisible());
+            navigateTo("/customer/info");
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(getPage())
+                    .hasURL(java.util.regex.Pattern.compile(".*/login.*"));
+        });
+    }
 
-        HomePage homePage = new HomePage(getPage());
-        homePage.clickLogout();
-
-        Assert.assertTrue(homePage.isLoginLinkVisible(), "Expected login link to be visible after logout");
+    @Test(groups = {"ui", "auth"})
+    @TestCase(value = "TC-AUTH-007", requirementId = "REQ-AUTH-004")
+    @Severity(SeverityLevel.NORMAL)
+    public void testPasswordBelowMinimum() {
+        String email = DatabaseManager.newCustomerEmail(false);
+        runWithCleanup("short password", () -> {
+            navigateTo("/register");
+            RegisterPage form = new RegisterPage(getPage());
+            form.fillRegistrationForm("QA", "Tester", email, "QA", "Aa1!a", "Aa1!a");
+            form.clickRegisterButton();
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                    getPage().locator("#Password-error, .validation-summary-errors").first()).containsText("6");
+            Assert.assertFalse(DatabaseManager.customerExists(email));
+        }, () -> DatabaseManager.deleteIsolatedCustomerByEmail(email));
     }
 }

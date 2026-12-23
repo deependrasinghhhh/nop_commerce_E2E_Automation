@@ -180,7 +180,11 @@ public class ConfigReader {
                     "Point BASE_URL / baseUrl to an isolated nopCommerce test instance."
             );
         }
-        return url.replaceAll("/+$", "");
+        String normalized = url.replaceAll("/+$", "");
+        if (!normalized.matches("http://(?:(?:127[.]0[.]0[.]1|localhost):5000|nopcommerce_web)(?:/Admin)?")) {
+            throw new IllegalStateException("Only the local QA stack or its Docker service may be targeted");
+        }
+        return normalized;
     }
 
     public static String getAppUrl() {
@@ -195,11 +199,15 @@ public class ConfigReader {
                     "Point ADMIN_URL / adminUrl to an isolated nopCommerce test instance."
             );
         }
-        return url.replaceAll("/+$", "");
+        String normalized = url.replaceAll("/+$", "");
+        if (!normalized.matches("http://(?:(?:127[.]0[.]0[.]1|localhost):5000|nopcommerce_web)(?:/Admin)?")) {
+            throw new IllegalStateException("Only the local QA stack or its Docker service may be targeted");
+        }
+        return normalized;
     }
 
     public static String getBrowser() {
-        return get("browserName", get("browser", "chromium"));
+        return get("browser", "chromium");
     }
 
     public static String getBrowserChannel() {
@@ -221,20 +229,36 @@ public class ConfigReader {
         return get("cdpUrl", "none");
     }
 
+    private static boolean flag(String key, String fallback) {
+        String value = get(key, fallback);
+        if (!List.of("true", "false").contains(value.toLowerCase(Locale.ROOT))) {
+            throw new IllegalArgumentException("Expected true or false for " + key);
+        }
+        return Boolean.parseBoolean(value);
+    }
+
+    public static boolean isChromiumSandbox() {
+        return flag("chromiumSandbox", "true");
+    }
+
     public static boolean isHeadless() {
-        return Boolean.parseBoolean(get("headless", "true"));
+        return flag("headless", "true");
     }
 
     public static boolean isIgnoreHttpsErrors() {
-        return Boolean.parseBoolean(get("ignoreHttpsErrors", "false"));
+        return flag("ignoreHttpsErrors", "false");
     }
 
     public static double getSlowMo() {
-        return Double.parseDouble(get("slowMo", "0"));
+        double value = Double.parseDouble(get("slowMo", "0"));
+        if (!Double.isFinite(value) || value < 0) throw new IllegalArgumentException("Invalid slowMo");
+        return value;
     }
 
     public static double getDefaultTimeout() {
-        return Double.parseDouble(get("defaultTimeout", "45000"));
+        double value = Double.parseDouble(get("defaultTimeout", "45000"));
+        if (!Double.isFinite(value) || value <= 0) throw new IllegalArgumentException("Invalid defaultTimeout");
+        return value;
     }
 
     /**
@@ -256,15 +280,25 @@ public class ConfigReader {
     // --- Database Configuration ---
 
     public static String getDbHost() {
-        return get("dbHost", "127.0.0.1");
+        String host = get("dbHost", "127.0.0.1");
+        if (!List.of("127.0.0.1", "localhost", "nopcommerce_database").contains(host)
+                || host.equals("nopcommerce_database") != getBaseUrl().startsWith("http://nopcommerce_web")) {
+            throw new IllegalArgumentException("DB_HOST must match the isolated storefront environment");
+        }
+        return host;
     }
 
     public static int getDbPort() {
-        return Integer.parseInt(get("dbPort", "1433"));
+        int port = Integer.parseInt(get("dbPort", "1433"));
+        if (port < 1 || port > 65535) throw new IllegalArgumentException("Invalid DB_PORT");
+        return port;
     }
 
     public static String getDbName() {
-        return get("dbName", "nopcommerce_db");
+        if (!"nopcommerce_db".equals(get("dbName", "nopcommerce_db"))) {
+            throw new IllegalArgumentException("Use the isolated nopcommerce_db catalog");
+        }
+        return "nopcommerce_db";
     }
 
     /**
@@ -284,23 +318,23 @@ public class ConfigReader {
     }
 
     public static boolean isDbEncrypt() {
-        return Boolean.parseBoolean(get("dbEncrypt", "false"));
+        return flag("dbEncrypt", "false");
     }
 
     public static boolean isDbTrustServerCertificate() {
-        return Boolean.parseBoolean(get("dbTrustServerCertificate", "true"));
+        return flag("dbTrustServerCertificate", "true");
     }
 
     public static boolean isRecordTrace() {
-        return Boolean.parseBoolean(get("recordTrace", "true"));
+        return flag("recordTrace", "true");
     }
 
     public static boolean isRecordVideo() {
-        return Boolean.parseBoolean(get("recordVideo", "false"));
+        return flag("recordVideo", "false");
     }
 
     public static boolean isCaptureScreenshotOnFailure() {
-        return Boolean.parseBoolean(get("captureScreenshotOnFailure", "true"));
+        return flag("captureScreenshotOnFailure", "true");
     }
 
     public static String getTestEnvName() {

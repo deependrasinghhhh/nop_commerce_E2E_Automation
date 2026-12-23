@@ -8,8 +8,9 @@
 
 | Defect ID | Type | Title | Severity | Priority | Status | Traceable Requirement |
 |---|---|---|---|---|---|---|
-| **DEF-001** | REAL | Public Storefront & Admin Intercepted by Cloudflare Turnstile Bot Challenge | Blocker | P1 | Open (Blocked by Env) | REQ-NFR-001, REQ-API-001 |
+| **DEF-001** | REAL | Public Storefront & Admin Intercepted by Cloudflare Turnstile Bot Challenge | Blocker | P1 | Mitigated by isolated stack | REQ-NFR-001, REQ-API-001 |
 | **DEF-A11Y-001** | REAL | Upstream Stock Storefront CSS WCAG 2.1 AA Color-Contrast Violations | Major | P2 | Open (Accepted Upstream Debt) | REQ-A11Y-001, REQ-A11Y-002 |
+| **DEF-A11Y-002** | REAL | Apple iCam manufacturer link lacks a non-color cue | Major | P2 | Open, local observation | REQ-A11Y-001 |
 | **DEF-002** | [SIMULATED] | Order Subtotal Currency Rounding Discrepancy on Fractional Discount Coupons | Major | P2 | Under Review | REQ-CART-008 |
 | **DEF-003** | [SIMULATED] | Address Line 2 Silent String Truncation Beyond 128 Characters in Customer Address Book | Minor | P3 | Ready for Retest | REQ-CUST-002 |
 
@@ -50,16 +51,20 @@
   - `/` (`evidence/a11y/homepage-axe-results.json`): 15 `color-contrast` nodes (`serious`)
   - `/register` (`evidence/a11y/register-page-axe-results.json`): 4 `color-contrast` nodes (`serious`)
   - `/login` (`evidence/a11y/login-page-axe-results.json`): 5 `color-contrast` nodes (`serious`)
-  - `/cart` (`evidence/a11y/cart-page-axe-results.json`): 3 `color-contrast` nodes (`serious`)
+  - `/cart` (`evidence/a11y/cart-page-axe-results.json`): 12 `color-contrast` nodes (`serious`, populated cart)
   - `/desktops` (`evidence/a11y/category-desktops-page-axe-results.json`): 13 `color-contrast` nodes (`serious`)
 - **Expected Result:**
   - Normal text elements meet WCAG 2.1 Level AA minimum contrast ratio of 4.5:1 (`serious` impact rule `color-contrast` passes).
 - **Actual Result:**
-  - Stock nopCommerce theme renders white text (`#ffffff`) on `#4ab2f1` primary buttons/links at **2.35:1** contrast ratio (`serious` violation). Zero `critical` violations exist across all 5 scanned pages.
+  - Stock nopCommerce theme renders white text (`#ffffff`) on `#4ab2f1` primary buttons/links at **2.35:1** contrast ratio (`serious` violation). The eight stored scans include 72 serious contrast occurrences and zero critical findings. Product details add 11 contrast nodes, billing adds 5 and payment adds 7. Across all rules 87 incomplete node checks require review.
 - **Mitigation / Quality Gate Strategy:**
   - Because storefront CSS resides inside the external upstream `nopcommerceteam/nopcommerce:4.90.8` image, default automated CI runs gate on `a11y.failOnImpact=critical` while retaining full violation JSONs. Run strict mode on demand with `mvn test -Pa11y -Da11y.failOnImpact=serious`.
 
 ---
+
+### DEF-A11Y-002 — Product manufacturer link
+
+The Apple iCam product scan reports a serious `link-in-text-block` finding on the manufacturer link. See [product evidence](../evidence/a11y/product-page-axe-results.json). Recheck with a visible underline or another persistent distinguishing cue in the upstream theme. This local finding has no assigned Jira ID.
 
 ### DEF-002: [SIMULATED] Order Subtotal Currency Rounding Discrepancy on Fractional Discount Coupons
 - **Type:** [SIMULATED] (Demonstration Only)

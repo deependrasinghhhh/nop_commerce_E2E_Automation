@@ -38,3 +38,7 @@ ms-playwright/
 jenkins/*.jar
 .ci/
 
+
+.qa-db-id
+__pycache__/
+.baseline-*/

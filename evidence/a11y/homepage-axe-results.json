@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/",
-  "timestamp" : "2026-12-12T11:35:40.449Z",
+  "timestamp" : "2026-12-23T19:05:01.712Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -261,8 +261,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-c8b9e7a9c7b1092ca\" aria-live=\"off\">",
-      "target" : [ "#swiper-wrapper-c8b9e7a9c7b1092ca" ],
+      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-f5b35270a630053f\" aria-live=\"off\">",
+      "target" : [ "#swiper-wrapper-f5b35270a630053f" ],
       "impact" : null,
       "any" : [ {
         "id" : "aria-allowed-attr",
@@ -3869,8 +3869,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-c8b9e7a9c7b1092ca\" aria-live=\"off\">",
-      "target" : [ "#swiper-wrapper-c8b9e7a9c7b1092ca" ],
+      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-f5b35270a630053f\" aria-live=\"off\">",
+      "target" : [ "#swiper-wrapper-f5b35270a630053f" ],
       "impact" : null,
       "any" : [ ],
       "all" : [ {
@@ -4395,8 +4395,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-c8b9e7a9c7b1092ca\" aria-live=\"off\">",
-      "target" : [ "#swiper-wrapper-c8b9e7a9c7b1092ca" ],
+      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-f5b35270a630053f\" aria-live=\"off\">",
+      "target" : [ "#swiper-wrapper-f5b35270a630053f" ],
       "impact" : null,
       "any" : [ {
         "id" : "aria-valid-attr",
@@ -4602,6 +4602,196 @@
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "autocomplete-valid",
+    "description" : "Ensure the autocomplete attribute is correct and suitable for the form field",
+    "help" : "autocomplete attribute must be used correctly",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/autocomplete-valid?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.forms", "wcag21aa", "wcag135", "ACT" ],
+    "nodes" : [ {
+      "html" : "<input type=\"text\" class=\"search-box-text ui-autocomplete-input\" id=\"small-searchterms\" autocomplete=\"off\" name=\"q\" placeholder=\"Search store\" aria-label=\"Search store\">",
+      "target" : [ "#small-searchterms" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "autocomplete-valid",
+        "impact" : "serious",
+        "message" : "the autocomplete attribute is correctly formatted",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "avoid-inline-spacing",
+    "description" : "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+    "help" : "Inline text spacing must be adjustable with custom stylesheets",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/avoid-inline-spacing?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
+    "nodes" : [ {
+      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-f5b35270a630053f\" aria-live=\"off\">",
+      "target" : [ "#swiper-wrapper-f5b35270a630053f" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"swiper-slide swiper-slide-visible swiper-slide-fully-visible swiper-slide-active\" role=\"group\" aria-label=\"1 / 2\" style=\"width: 1200px; opacity: 1; transform: translate3d(0px, 0px, 0px);\">",
+      "target" : [ ".swiper-slide-visible" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 100%\">\n                    </div>",
+      "target" : [ "div[title=\"2 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 100%\">\n                    </div>",
+      "target" : [ "article[data-productid=\"4\"] > .details > .product-rating-box[title=\"1 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 0%\">\n                    </div>",
+      "target" : [ "div[title=\"0 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 80%\">\n                    </div>",
+      "target" : [ "article[data-productid=\"42\"] > .details > .product-rating-box[title=\"1 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
       "none" : [ ],
       "failureSummary" : null
     } ],
@@ -6840,14 +7030,14 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-c8b9e7a9c7b1092ca\" aria-live=\"off\">",
-      "target" : [ "#swiper-wrapper-c8b9e7a9c7b1092ca" ],
+      "html" : "<div class=\"swiper-wrapper\" style=\"cursor: grab; height: 505px;\" id=\"swiper-wrapper-f5b35270a630053f\" aria-live=\"off\">",
+      "target" : [ "#swiper-wrapper-f5b35270a630053f" ],
       "impact" : null,
       "any" : [ {
         "id" : "duplicate-id",
         "impact" : "minor",
         "message" : "Document has no static elements that share the same id attribute",
-        "data" : "swiper-wrapper-c8b9e7a9c7b1092ca",
+        "data" : "swiper-wrapper-f5b35270a630053f",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],

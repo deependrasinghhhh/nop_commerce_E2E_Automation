@@ -58,11 +58,11 @@ public class CheckoutPage extends BasePage {
 
         this.shippingContinueButton = page.locator("#shipping-buttons-container button.new-address-next-step-button");
 
-        this.shippingMethodGroundRadio = page.locator("#shippingoption_0");
+        this.shippingMethodGroundRadio = page.locator("input[name=shippingoption][value^=Ground]");
         this.shippingMethodContinueButton = page.locator("#shipping-method-buttons-container button.shipping-method-next-step-button");
 
         this.paymentMethodCheckMoneyOrderRadio = page.locator("input[value='Payments.CheckMoneyOrder']");
-        this.paymentMethodOptions = page.locator("input[name='paymentmethod']");
+        this.paymentMethodOptions = page.locator("input[name='paymentmethod']:enabled:visible");
         this.paymentMethodContinueButton = page.locator("#payment-method-buttons-container button.payment-method-next-step-button");
 
         this.paymentInfoContinueButton = page.locator("#payment-info-buttons-container button.payment-info-next-step-button");
@@ -114,6 +114,15 @@ public class CheckoutPage extends BasePage {
         }
     }
 
+    public void expectGroundShipping() {
+        if (!waitForAnyVisible(shippingContinueButton, shippingMethodGroundRadio)) {
+            throw new IllegalStateException("Billing did not advance: " + getBillingValidationMessages());
+        }
+        continueShipping();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(shippingMethodGroundRadio).isEnabled();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(shippingMethodGroundRadio).isVisible();
+    }
+
     public void selectShippingMethodAndContinue() {
         if (!waitForVisible(shippingMethodGroundRadio, 15_000)) {
             throw new IllegalStateException("Shipping method step did not expose a selectable Ground option");
@@ -134,7 +143,7 @@ public class CheckoutPage extends BasePage {
     }
 
     public boolean isPaymentMethodOptionVisible() {
-        return waitForVisible(paymentMethodCheckMoneyOrderRadio);
+        return waitForVisible(paymentMethodCheckMoneyOrderRadio) && paymentMethodCheckMoneyOrderRadio.isEnabled();
     }
 
     public int getPaymentMethodOptionCount() {

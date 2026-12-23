@@ -1,11 +1,12 @@
 # Master Test Plan — nopCommerce 4.90.8 Release
 
-> **Document ID:** PLAN-NOP-4.90.8  
-> **Release Target:** nopCommerce 4.90.8 (.NET 9, Docker Image: `nopcommerceteam/nopcommerce:4.90.8`)  
-> **Target Database:** Microsoft SQL Server 2022 (`mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04`)  
-> **Author & Approver:** Project Author acting as QA Lead (Self-assessed; no other reviewer was involved).  
-> **Last Reviewed:** 2026-12-19  
-> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)  
+> **Document ID:** PLAN-NOP-4.90.8<br>
+> **Release Target:** nopCommerce 4.90.8 (.NET 9, Docker Image: `nopcommerceteam/nopcommerce:4.90.8`)<br>
+> **Target Database:** Microsoft SQL Server 2022 (`mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04`)<br>
+> **Author & Approver:** Project Author acting as QA Lead (Self-assessed; no other reviewer was involved).<br>
+> **Last Reviewed:** 2026-12-24<br>
+> **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)<br>
+> **Qase TCM Project:** `NOPQA` (`https://app.qase.io/project/NOPQA` · Plans: `https://app.qase.io/plan/NOPQA` · Runs: `https://app.qase.io/run/NOPQA`)<br>
 
 ---
 
@@ -17,23 +18,25 @@ This Master Test Plan operationalizes the quality assurance mandate for the nopC
 * **P1 Commercial Flow Integrity:** 100% automated pass rate across critical registration, login, search, cart, and checkout paths.
 * **Backend State Reliability:** 100% pass rate on transactional database assertions (Customer registration persistence, Order creation rows, Cart state).
 * **Defect Discovery & Resolution:** 0 open Critical (P1) or High (P2) defects at milestone completion.
-* **Automated Evidence Generation:** Machine-generated Surefire and Allure test reports retained in `evidence/`.
+* **Automated Evidence Generation:** Retain sanitized Surefire reports under `evidence/` and generate Allure locally or in CI.
 
 ---
 
 ## 2. Features Under Test & Team Module Distribution
 
-### 2.1 4-Member Module Ownership (Jira `NOPQA`)
+### 2.1 4-Member Module Ownership (Jira `NOPQA` & Qase `NOPQA`)
 
-| Member / Role | Assigned Modules | Jira Epics | Automated | Planned (Manual) | Total Cases |
-|---|---|---|---:|---:|---:|
-| **Deependra Singh (Lead)** | `AUTH` (15), `API` (10), Framework & CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | 15 | 10 | **25** |
-| **Member 2** *(pending invite)* | `CAT` (20), `ADM` (8) | `NOPQA-23`, `NOPQA-28` | 17 | 11 | **28** |
-| **Member 3** *(pending invite)* | `CART` (16), `DB` (6), `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | 17 | 11 | **28** |
-| **Member 4** *(pending invite)* | `CHK` (15), `CUST` (10), `NFR` (4) | `NOPQA-41`, `NOPQA-46` | 14 | 15 | **29** |
-| **Total** | **10 Modules (110 Cases)** | **10 Epics** | **63** | **47** | **110** |
+| Member / Role | Assigned Modules | Jira Epics | Qase Plan (Planned) | Automated | Planned (Manual) | Total Cases |
+|---|---|---|---|---:|---:|---:|
+| **Deependra Singh Rajput (Lead)** | `AUTH` (15), `API` (10), Framework & CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | [Plan 1](https://app.qase.io/plan/NOPQA/1) (`10`) · [Run 2](https://app.qase.io/run/NOPQA/dashboard/2) | 20 | 5 | **25** |
+| **Prajakt Kharat** | `CAT` (20), `ADM` (8) | `NOPQA-23`, `NOPQA-28` | [Plan 2](https://app.qase.io/plan/NOPQA/2) (`11`) · [Run 3](https://app.qase.io/run/NOPQA/dashboard/3) | 17 | 11 | **28** |
+| **Shivam Chauhan** | `CART` (16), `DB` (6), `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | [Plan 3](https://app.qase.io/plan/NOPQA/3) (`11`) | 20 | 8 | **28** |
+| **Shankar Joshi** | `CHK` (15), `CUST` (10), `NFR` (4) | `NOPQA-41`, `NOPQA-46` | [Plan 4](https://app.qase.io/plan/NOPQA/4) (`15`) | 18 | 11 | **29** |
+| **Total** | **10 Modules (110 Cases)** | **10 Epics** | **4 original plans** | **75** | **35** | **110** |
 
-*All tickets are currently assigned to the QA Lead in Jira with `owner-lead` / `owner-member-2` / `owner-member-3` / `owner-member-4` labels (`NOPQA-58`) for one-step reassignment once teammates accept Jira invites. Test cases are prepared in `docs/test-cases.csv` / `docs/test-cases.md` for upload into the team's TCM tool (recommended: Qase Free, up to 4 users).*
+The linked Jira assignments and Qase plans record the earlier 47-case manual scope. The local import files now contain 75 automated and 35 planned cases. Reconcile the 12 newly automated cases before the next manual run.
+
+*All module tickets are assigned in Jira (`NOPQA-58` Done; labels `owner-lead`, `owner-prajakt`, `owner-shivam`, `owner-shankar`), and all 110 test cases are imported into **Qase (`https://app.qase.io/project/NOPQA`)** across 10 module suites (original import of 63 automated and 47 planned). Individual planned cases may be reassigned back to the QA Lead in Jira/Qase during execution if any teammate requires support. Qase Free allows 2 concurrent active Test Runs (`Run 2` & `Run 3` active; `Plans 3 & 4` ready to launch next) with 30-day run retention; canonical CSV backups remain in `docs/test-cases.csv` and `qa-management/imports/`.*
 
 ### 2.2 In-Scope Features (Grounded in Verified AUT)
 
@@ -52,7 +55,7 @@ This Master Test Plan operationalizes the quality assurance mandate for the nopC
 
 ### 2.3 Features Excluded from Testing (With Real Rationales)
 * **REST API Endpoints:** Excluded because core nopCommerce does not bundle a REST API (requires commercial paid Web API plugin).
-* **Live Payment Gateway Gateways:** Excluded to prevent external charges and sandbox flakiness; tests use built-in "Check / Money Order".
+* **Live Payment Gateways:** Excluded to prevent external charges and sandbox flakiness; tests use built-in "Check / Money Order".
 * **Outbound Email Transmission:** Excluded because external SMTP servers are not provisioned; form submissions verify UI success prompts and database logs.
 * **B2B Advanced Modules:** Excluded as they require custom enterprise catalog configurations outside the core baseline store.
 
@@ -60,16 +63,16 @@ This Master Test Plan operationalizes the quality assurance mandate for the nopC
 
 ## 3. Enforceable Quality Criteria
 
-Unlike conventional placeholder test plans, the criteria below represent **strict, enforceable gates** in the execution workflow:
+Automation enforces the execution and evidence checks. The QA lead evaluates environment stability, outstanding risks and release readiness.
 
 ### 3.1 Entry Criteria (Prerequisites to Initiate Test Runs)
 1. **Container Availability:** `nopcommerce_web` container is running and responds with HTTP `200 OK` on `http://127.0.0.1:5000` (or configured port) within 60 seconds.
-2. **Database Availability:** `nopcommerce_mssql` container is reachable on `127.0.0.1:1433`, and JDBC connection healthcheck succeeds in `@BeforeClass` (`DatabaseVerificationTest`).
-3. **Configuration Ready:** Local `.env` file exists with valid non-default credentials populated from `.env.example`.
+2. **Database Availability:** `nopcommerce_mssql` container is reachable on `127.0.0.1:1433`, and the database GUID matches the bootstrap identity before fixture writes.
+3. **Configuration Ready:** Provide required credentials through the local .env or CI environment.
 4. **Clean Build:** `mvn clean compile test-compile` passes with zero compilation errors.
 
 ### 3.2 Suspension Criteria (Triggers to Halt Execution)
-Execution halts immediately upon any of the following blocking conditions:
+The operator should suspend the run upon any of the following blocking conditions:
 1. **Container Crash:** The nopCommerce web container stops responding (HTTP 500/502/Connection Refused) across all endpoints.
 2. **Database Connectivity Breakdown:** Three (3) consecutive JDBC connection timeout exceptions during test execution.
 3. **Authentication Blocker:** Complete failure of `REQ-AUTH-001` or `REQ-AUTH-005` rendering downstream customer flows unexecutable.
@@ -81,10 +84,10 @@ Execution halts immediately upon any of the following blocking conditions:
 3. Test environment state reset via clean seed migration or fresh container spin-up.
 
 ### 3.4 Exit Criteria (Prerequisites for Test Sign-Off)
-1. **100% Execution of Automated P1 Scope:** All implemented Priority 1 automated test cases execute with 100% pass rate (remaining unautomated P1/P2/P3 catalog cases in `docs/test-cases.csv` stay explicitly marked `Planned`).
-2. **≥ 95% Regression Pass Rate:** Overall automated regression suite pass rate ≥ 95% (with zero unresolved Critical/High defects).
+1. **100% Execution of Automated P1 Scope:** All implemented Priority 1 automated test cases execute with 100% pass rate (remaining unautomated P2/P3 catalog cases in `docs/test-cases.csv` stay explicitly marked `Planned`).
+2. **Full regression** requires all 75 automated cases to pass without skips. Critical and high defects require resolution or documented owner acceptance before release.
 3. **Zero Critical a11y Violations:** Automated axe-core scan detects zero critical-severity violations on primary storefront templates.
-4. **Evidence Persisted:** TestNG XML/HTML results, Allure results, and performance k6 summary JSON are archived in `evidence/`.
+4. **Evidence Persisted:** Sanitized TestNG reports, axe JSON and the k6 summary are archived in `evidence/`. Allure results remain local or in CI for a limited time.
 5. **Machine-Reconciled RTM:** The Requirements Traceability Matrix is verified and generated directly from execution evidence (`scripts/reconcile_rtm.py`).
 
 ---
@@ -96,6 +99,7 @@ To avoid known Maven/Surefire group filtering friction (`-Dgroups` vs `suiteXmlF
 | Suite Name | XML Configuration File | Target Scope | Target Execution Time |
 |---|---|---|---|
 | **Smoke Suite** | `src/test/resources/suites/smoke.xml` | Critical P1 storefront smoke checks (homepage render, storefront search box, admin login page render) | < 3 minutes |
+| **Commerce Suite** | `src/test/resources/suites/commerce.xml` | 19 authentication and checkout cases on pull requests | < 12 minutes |
 | **Storefront UI Suite** | `src/test/resources/suites/ui.xml` | Parallel (`classes`, `thread-count=2`) UI functional flows across Auth, Catalog, Cart, Checkout, Customer Account, and Admin | < 3 minutes |
 | **API Protocol Suite** | `src/test/resources/suites/api.xml` | Fast HTTP route health, anti-forgery, form POSTs | < 45 seconds |
 | **Database Suite** | `src/test/resources/suites/db.xml` | Direct HikariCP JDBC verification of Customer, Order/OrderItem, Cart persistence, and `SELECT 1` health | < 30 seconds |
@@ -123,5 +127,5 @@ To avoid known Maven/Surefire group filtering friction (`-Dgroups` vs `suiteXmlF
 
 ## 6. Execution Approvals & Sign-Off
 
-> **Sign-off Governance:**  
-> This Master Test Plan is self-assessed by the project author acting as QA Lead. No external stakeholders, Product Owners, or Development Leads are fabricated. Quality criteria are enforced directly through automated CI/CD pipeline assertions and artifact verification.
+> **Sign-off Governance:**<br>
+> This Master Test Plan is self-assessed by the project author acting as QA Lead. No external stakeholders, Product Owners, or Development Leads are fabricated. The local results support a separate release decision after risk review.

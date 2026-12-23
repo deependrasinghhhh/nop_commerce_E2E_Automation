@@ -91,7 +91,7 @@ public class CartPage extends BasePage {
         Locator removeBtn = cartRows.nth(rowIndex).locator("button.remove-btn");
         click(removeBtn);
         if (before > 0) {
-            waitForCountLessThan(cartRows, before);
+            requireReady(waitForCountLessThan(cartRows, before), "cartRows");
         }
         waitForLoad();
     }
@@ -132,13 +132,21 @@ public class CartPage extends BasePage {
         if (waitForVisible(removeDiscountButton, 2_000)) {
             click(removeDiscountButton);
             waitForLoad();
-            waitForCondition(() -> !isVisible(removeDiscountButton), 5_000);
+            requireReady(waitForCondition(() -> !isVisible(removeDiscountButton), 5_000), "discount to be removed");
         }
     }
 
     public String getCouponMessageText() {
-        waitForVisible(couponMessage);
+        requireReady(waitForVisible(couponMessage), "couponMessage");
         return getOptionalText(couponMessage);
+    }
+
+    public void assertCouponRejected() {
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.locator(".coupon-box .message-failure, .coupon-box .message:not(.message-success)").first())
+                .containsText("The coupon code cannot be found");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(discountRowSummary).hasCount(0);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(removeDiscountButton).hasCount(0);
     }
 
     public boolean isCouponMessageDisplayed() {
@@ -198,10 +206,10 @@ public class CartPage extends BasePage {
     public void closeTermsWarningDialog() {
         if (waitForVisible(termsWarningCloseButton, 2_000)) {
             click(termsWarningCloseButton);
-            waitForCondition(() -> !isVisible(termsWarningDialog), 5_000);
+            requireReady(waitForCondition(() -> !isVisible(termsWarningDialog), 5_000), "terms dialog to close");
         } else if (isVisible(termsWarningDialog)) {
             page.keyboard().press("Escape");
-            waitForCondition(() -> !isVisible(termsWarningDialog), 5_000);
+            requireReady(waitForCondition(() -> !isVisible(termsWarningDialog), 5_000), "terms dialog to close");
         }
     }
 

@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/desktops",
-  "timestamp" : "2026-12-12T11:35:39.173Z",
+  "timestamp" : "2026-12-23T19:04:53.591Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -4086,6 +4086,508 @@
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "autocomplete-valid",
+    "description" : "Ensure the autocomplete attribute is correct and suitable for the form field",
+    "help" : "autocomplete attribute must be used correctly",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/autocomplete-valid?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.forms", "wcag21aa", "wcag135", "ACT" ],
+    "nodes" : [ {
+      "html" : "<input type=\"text\" class=\"search-box-text ui-autocomplete-input\" id=\"small-searchterms\" autocomplete=\"off\" name=\"q\" placeholder=\"Search store\" aria-label=\"Search store\">",
+      "target" : [ "#small-searchterms" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "autocomplete-valid",
+        "impact" : "serious",
+        "message" : "the autocomplete attribute is correctly formatted",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "avoid-inline-spacing",
+    "description" : "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+    "help" : "Inline text spacing must be adjustable with custom stylesheets",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/avoid-inline-spacing?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
+    "nodes" : [ {
+      "html" : "<a href=\"/apparel-2\" style=\"font-size:90%;\">apparel</a>",
+      "target" : [ "a[href$=\"apparel-2\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/awesome\" style=\"font-size:150%;\">awesome</a>",
+      "target" : [ "a[href$=\"awesome\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/book\" style=\"font-size:85%;\">book</a>",
+      "target" : [ "a[href$=\"book\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/camera\" style=\"font-size:85%;\">camera</a>",
+      "target" : [ "a[href$=\"camera\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/cell\" style=\"font-size:90%;\">cell</a>",
+      "target" : [ "a[href$=\"cell\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/compact\" style=\"font-size:90%;\">compact</a>",
+      "target" : [ "a[href$=\"compact\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/computer\" style=\"font-size:120%;\">computer</a>",
+      "target" : [ "li:nth-child(7) > a[href$=\"computer\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/cool\" style=\"font-size:150%;\">cool</a>",
+      "target" : [ "a[href$=\"cool\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/digital\" style=\"font-size:85%;\">digital</a>",
+      "target" : [ "a[href$=\"digital\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/game\" style=\"font-size:85%;\">game</a>",
+      "target" : [ "a[href$=\"game\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/jeans\" style=\"font-size:85%;\">jeans</a>",
+      "target" : [ "a[href$=\"jeans\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/jewelry-2\" style=\"font-size:85%;\">jewelry</a>",
+      "target" : [ "a[href$=\"jewelry-2\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/nice\" style=\"font-size:90%;\">nice</a>",
+      "target" : [ "a[href$=\"nice\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/shirt\" style=\"font-size:85%;\">shirt</a>",
+      "target" : [ "a[href$=\"shirt\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/shoes-2\" style=\"font-size:85%;\">shoes</a>",
+      "target" : [ "a[href$=\"shoes-2\"]" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 100%\">\n                    </div>",
+      "target" : [ "div[title=\"2 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 0%\">\n                    </div>",
+      "target" : [ "div[title=\"0 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"width: 80%\">\n                    </div>",
+      "target" : [ "div[title=\"1 review(s)\"] > .rating > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
       "none" : [ ],
       "failureSummary" : null
     } ],

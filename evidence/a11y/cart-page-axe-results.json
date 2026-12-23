@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/cart",
-  "timestamp" : "2026-12-12T11:35:37.928Z",
+  "timestamp" : "2026-12-23T19:04:51.469Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -237,6 +237,136 @@
     }, {
       "html" : "<a href=\"/apparel\" aria-expanded=\"false\" aria-haspopup=\"menu\" role=\"button\" class=\"menu__link\" tabindex=\"0\">Apparel</a>",
       "target" : [ "a[href$=\"apparel\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-allowed-attr",
+        "impact" : "critical",
+        "message" : "ARIA attributes are used correctly for the defined role",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "aria-unsupported-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute is supported",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-prohibited-attr",
+        "impact" : "serious",
+        "message" : "ARIA attribute is allowed",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-allowed-attr",
+        "impact" : "critical",
+        "message" : "ARIA attributes are used correctly for the defined role",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "aria-unsupported-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute is supported",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-prohibited-attr",
+        "impact" : "serious",
+        "message" : "ARIA attribute is allowed",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "target" : [ ".remove-btn" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-allowed-attr",
+        "impact" : "critical",
+        "message" : "ARIA attributes are used correctly for the defined role",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "aria-unsupported-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute is supported",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-prohibited-attr",
+        "impact" : "serious",
+        "message" : "ARIA attribute is allowed",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-allowed-attr",
+        "impact" : "critical",
+        "message" : "ARIA attributes are used correctly for the defined role",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "aria-unsupported-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute is supported",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-prohibited-attr",
+        "impact" : "serious",
+        "message" : "ARIA attribute is allowed",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-allowed-attr",
+        "impact" : "critical",
+        "message" : "ARIA attributes are used correctly for the defined role",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "aria-unsupported-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute is supported",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-prohibited-attr",
+        "impact" : "serious",
+        "message" : "ARIA attribute is allowed",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
       "impact" : null,
       "any" : [ {
         "id" : "aria-allowed-attr",
@@ -539,6 +669,20 @@
     }, {
       "html" : "<div class=\"menu__item\" role=\"menuitem\">\n                    \n\n<a href=\"/gift-cards\" role=\"button\" class=\"menu__link\" tabindex=\"0\">Gift Cards</a>\n\n                </div>",
       "target" : [ ".menu__item[role=\"menuitem\"]:nth-child(7)" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "has-visible-text",
+        "impact" : "minor",
+        "message" : "Element has text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a class=\"read\" id=\"read-terms\" role=\"button\" tabindex=\"0\">(read)</a>",
+      "target" : [ "#read-terms" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -1063,6 +1207,20 @@
     }, {
       "html" : "<a href=\"/gift-cards\" role=\"button\" class=\"menu__link\" tabindex=\"0\">Gift Cards</a>",
       "target" : [ "a[href$=\"gift-cards\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-required-attr",
+        "impact" : "critical",
+        "message" : "All required ARIA attributes are present",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a class=\"read\" id=\"read-terms\" role=\"button\" tabindex=\"0\">(read)</a>",
+      "target" : [ "#read-terms" ],
       "impact" : null,
       "any" : [ {
         "id" : "aria-required-attr",
@@ -2405,6 +2563,38 @@
       } ],
       "failureSummary" : null
     }, {
+      "html" : "<a class=\"read\" id=\"read-terms\" role=\"button\" tabindex=\"0\">(read)</a>",
+      "target" : [ "#read-terms" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "invalidrole",
+        "impact" : "critical",
+        "message" : "ARIA role is valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "abstractrole",
+        "impact" : "serious",
+        "message" : "Abstract roles are not used",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "unsupportedrole",
+        "impact" : "critical",
+        "message" : "ARIA role is supported",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "deprecatedrole",
+        "impact" : "minor",
+        "message" : "ARIA role is not deprecated",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
       "html" : "<div class=\"footer-menu\" role=\"none\">",
       "target" : [ ".footer-menu[role=\"none\"]:nth-child(1)" ],
       "impact" : null,
@@ -3449,6 +3639,136 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "aria-valid-attr-value",
+        "impact" : "critical",
+        "message" : "ARIA attribute values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-errormessage",
+        "impact" : "critical",
+        "message" : "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-level",
+        "impact" : "serious",
+        "message" : "aria-level values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "target" : [ ".remove-btn" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "aria-valid-attr-value",
+        "impact" : "critical",
+        "message" : "ARIA attribute values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-errormessage",
+        "impact" : "critical",
+        "message" : "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-level",
+        "impact" : "serious",
+        "message" : "aria-level values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "aria-valid-attr-value",
+        "impact" : "critical",
+        "message" : "ARIA attribute values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-errormessage",
+        "impact" : "critical",
+        "message" : "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-level",
+        "impact" : "serious",
+        "message" : "aria-level values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "aria-valid-attr-value",
+        "impact" : "critical",
+        "message" : "ARIA attribute values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-errormessage",
+        "impact" : "critical",
+        "message" : "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-level",
+        "impact" : "serious",
+        "message" : "aria-level values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "aria-valid-attr-value",
+        "impact" : "critical",
+        "message" : "ARIA attribute values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-errormessage",
+        "impact" : "critical",
+        "message" : "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "aria-level",
+        "impact" : "serious",
+        "message" : "aria-level values are valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
       "html" : "<h2 id=\"footer-menu-3\" class=\"footer-menu__title footer-menu__toggle\" aria-haspopup=\"menu\" aria-expanded=\"false\">\n                Information\n            </h2>",
       "target" : [ "#footer-menu-3" ],
       "impact" : null,
@@ -3767,6 +4087,76 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-valid-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute name is valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "target" : [ ".remove-btn" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-valid-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute name is valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-valid-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute name is valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-valid-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute name is valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-valid-attr",
+        "impact" : "critical",
+        "message" : "ARIA attribute name is valid",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
       "html" : "<h2 id=\"footer-menu-3\" class=\"footer-menu__title footer-menu__toggle\" aria-haspopup=\"menu\" aria-expanded=\"false\">\n                Information\n            </h2>",
       "target" : [ "#footer-menu-3" ],
       "impact" : null,
@@ -3868,6 +4258,92 @@
     "url" : null,
     "createdDate" : null
   }, {
+    "id" : "autocomplete-valid",
+    "description" : "Ensure the autocomplete attribute is correct and suitable for the form field",
+    "help" : "autocomplete attribute must be used correctly",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/autocomplete-valid?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.forms", "wcag21aa", "wcag135", "ACT" ],
+    "nodes" : [ {
+      "html" : "<input type=\"text\" class=\"search-box-text ui-autocomplete-input\" id=\"small-searchterms\" autocomplete=\"off\" name=\"q\" placeholder=\"Search store\" aria-label=\"Search store\">",
+      "target" : [ "#small-searchterms" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "autocomplete-valid",
+        "impact" : "serious",
+        "message" : "the autocomplete attribute is correctly formatted",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "avoid-inline-spacing",
+    "description" : "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+    "help" : "Inline text spacing must be adjustable with custom stylesheets",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/avoid-inline-spacing?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
+    "nodes" : [ {
+      "html" : "<div class=\"ajax-loading-block-window\" style=\"overflow: hidden; height: 20.9443px; padding: 0px; margin: -10.4721px 0px 0px -10.4721px; width: 20.9443px; opacity: 0.654508;\">\n</div>",
+      "target" : [ ".ajax-loading-block-window" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div style=\"margin-top:10px;\"><a class=\"rfq-button-2\" href=\"/rfq/requestforquote\">Request a quote</a></div>",
+      "target" : [ ".checkout-buttons > div" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
     "id" : "button-name",
     "description" : "Ensures buttons have discernible text",
     "help" : "Buttons must have discernible text",
@@ -3877,6 +4353,76 @@
     "nodes" : [ {
       "html" : "<button type=\"submit\" class=\"button-1 search-box-button\">Search</button>",
       "target" : [ ".search-box-button" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "button-has-visible-text",
+        "impact" : "critical",
+        "message" : "Element has inner text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "target" : [ ".remove-btn" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-labelledby",
+        "impact" : "serious",
+        "message" : "aria-labelledby attribute exists and references elements that are visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"continueshopping\" class=\"button-2 continue-shopping-button\">Continue shopping</button>",
+      "target" : [ ".continue-shopping-button" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "button-has-visible-text",
+        "impact" : "critical",
+        "message" : "Element has inner text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"applydiscountcouponcode\" id=\"applydiscountcouponcode\" class=\"button-2 apply-discount-coupon-code-button\">Apply coupon</button>",
+      "target" : [ "#applydiscountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "button-has-visible-text",
+        "impact" : "critical",
+        "message" : "Element has inner text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"applygiftcardcouponcode\" id=\"applygiftcardcouponcode\" class=\"button-2 apply-gift-card-coupon-code-button\">Add gift card</button>",
+      "target" : [ "#applygiftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "button-has-visible-text",
+        "impact" : "critical",
+        "message" : "Element has inner text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" id=\"checkout\" name=\"checkout\" value=\"checkout\" class=\"button-1 checkout-button\">\n                                        Checkout\n                                    </button>",
+      "target" : [ "#checkout" ],
       "impact" : null,
       "any" : [ {
         "id" : "button-has-visible-text",
@@ -3930,6 +4476,12 @@
         "relatedNodes" : [ {
           "html" : "<h1>Shopping cart</h1>",
           "target" : [ "h1" ]
+        }, {
+          "html" : "<h2 class=\"title\">\n            Discount Code\n        </h2>",
+          "target" : [ ".coupon-box > .title" ]
+        }, {
+          "html" : "<h2 class=\"title\">\n            Gift Cards\n        </h2>",
+          "target" : [ ".giftcard-box > .title" ]
         }, {
           "html" : "<h2 id=\"footer-menu-3\" class=\"footer-menu__title footer-menu__toggle\" aria-haspopup=\"menu\" aria-expanded=\"false\">\n                Information\n            </h2>",
           "target" : [ "#footer-menu-3" ]
@@ -4243,8 +4795,218 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"no-data\">\n            Your Shopping Cart is empty!\n        </div>",
-      "target" : [ ".no-data" ],
+      "html" : "<th class=\"sku\">\n                                    SKU\n                                </th>",
+      "target" : [ "thead > tr > .sku" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<th class=\"product-picture\">\n                                    Image\n                                </th>",
+      "target" : [ "thead > tr > .product-picture" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<th class=\"product\">\n                                Product(s)\n                            </th>",
+      "target" : [ "thead > tr > .product" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<th class=\"unit-price\">\n                                Price\n                            </th>",
+      "target" : [ "thead > tr > .unit-price" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<th class=\"quantity\">\n                                Qty.\n                            </th>",
+      "target" : [ "thead > tr > .quantity" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<th class=\"subtotal\">\n                                Total\n                            </th>",
+      "target" : [ "thead > tr > .subtotal" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<th class=\"remove-from-cart\">\n                                    Remove\n                                </th>",
+      "target" : [ "thead > tr > .remove-from-cart" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 4.93",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#f6f6f6",
+          "contrastRatio" : 4.93,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<span class=\"sku-number\">APPLE_CAM</span>",
+      "target" : [ ".sku-number" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/apple-icam\" class=\"product-name\">Apple iCam</a>",
+      "target" : [ ".product-name" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "bold",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<span class=\"product-unit-price\">$1,300.00</span>",
+      "target" : [ ".product-unit-price" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
       "impact" : null,
       "any" : [ {
         "id" : "color-contrast",
@@ -4254,6 +5016,411 @@
           "fgColor" : "#6b6b6b",
           "bgColor" : "#ffffff",
           "contrastRatio" : 5.32,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<span class=\"product-subtotal\">$1,300.00</span>",
+      "target" : [ ".product-subtotal" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select class=\"estimate-shipping-address-control\" data-trigger=\"country-select\" data-url=\"/country/getstatesbycountryid\" data-stateprovince=\"#StateProvinceId\" data-loading=\"#estimate-shipping-loading-progress\" aria-label=\"Country\" id=\"CountryId\" name=\"CountryId\">",
+      "target" : [ "#CountryId" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element is hidden",
+        "data" : {
+          "messageKey" : "hidden"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select class=\"estimate-shipping-address-control\" aria-label=\"State / province\" id=\"StateProvinceId\" name=\"StateProvinceId\"><option value=\"0\">Other</option>\n</select>",
+      "target" : [ "#StateProvinceId" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element is hidden",
+        "data" : {
+          "messageKey" : "hidden"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input class=\"estimate-shipping-address-control\" placeholder=\"Zip / postal code\" type=\"text\" id=\"ZipPostalCode\" name=\"ZipPostalCode\" value=\"\">",
+      "target" : [ "#ZipPostalCode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element is hidden",
+        "data" : {
+          "messageKey" : "hidden"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<label id=\"checkout_attribute_1_textprompt\" class=\"text-prompt\">\n                        Gift wrapping\n                    </label>",
+      "target" : [ "#checkout_attribute_1_textprompt" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "bold",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 5.32",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 5.32,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"selected-checkout-attributes\">\n    Gift wrapping: No\n</div>",
+      "target" : [ ".selected-checkout-attributes" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<h2 class=\"title\">\n            Discount Code\n        </h2>",
+      "target" : [ ".coupon-box > .title" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "13.5pt (18px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"hint\">\n            Enter your coupon here\n        </div>",
+      "target" : [ ".coupon-box > .hint" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 5.32",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 5.32,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 5.32",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 5.32,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<h2 class=\"title\">\n            Gift Cards\n        </h2>",
+      "target" : [ ".giftcard-box > .title" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.73",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 9.73,
+          "fontSize" : "13.5pt (18px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"hint\">Enter gift card code</div>",
+      "target" : [ ".giftcard-box > .hint" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 5.32",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 5.32,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 5.32",
+        "data" : {
+          "fgColor" : "#6b6b6b",
+          "bgColor" : "#ffffff",
+          "contrastRatio" : 5.32,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<label>Sub-Total:</label>",
+      "target" : [ ".order-subtotal > .cart-total-left > label" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<span class=\"value-summary\">$1,300.00</span>",
+      "target" : [ ".order-subtotal > .cart-total-right > .value-summary" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<label>Shipping:</label>",
+      "target" : [ ".shipping-cost > .cart-total-left > label" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<span class=\"value-summary\">$0.00</span>",
+      "target" : [ ".shipping-cost > .cart-total-right > .value-summary" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<label>Tax:</label>",
+      "target" : [ ".tax-value > .cart-total-left > label" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<span class=\"value-summary\">$0.00</span>",
+      "target" : [ ".tax-value > .cart-total-right > .value-summary" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<label for=\"termsofservice\">I agree with the terms of service and I adhere to them unconditionally</label>",
+      "target" : [ "label[for=\"termsofservice\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has sufficient color contrast of 9.25",
+        "data" : {
+          "fgColor" : "#444444",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 9.25,
           "fontSize" : "10.5pt (14px)",
           "fontWeight" : "normal",
           "expectedContrastRatio" : "4.5:1"
@@ -4813,6 +5980,74 @@
     "url" : null,
     "createdDate" : null
   }, {
+    "id" : "definition-list",
+    "description" : "Ensures <dl> elements are structured correctly",
+    "help" : "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/definition-list?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag2a", "wcag131" ],
+    "nodes" : [ {
+      "html" : "<dl>",
+      "target" : [ "dl" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "structured-dlitems",
+        "impact" : "serious",
+        "message" : "When not empty, element has both <dt> and <dd> elements",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "only-dlitems",
+        "impact" : "serious",
+        "message" : "dl element only has direct children that are allowed inside; <dt>, <dd>, or <div> elements",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "dlitem",
+    "description" : "Ensures <dt> and <dd> elements are contained by a <dl>",
+    "help" : "<dt> and <dd> elements must be contained by a <dl>",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/dlitem?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag2a", "wcag131" ],
+    "nodes" : [ {
+      "html" : "<dt id=\"checkout_attribute_label_1\">\n                    <label id=\"checkout_attribute_1_textprompt\" class=\"text-prompt\">\n                        Gift wrapping\n                    </label>\n                        <span class=\"required\">*</span>\n                </dt>",
+      "target" : [ "#checkout_attribute_label_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "dlitem",
+        "impact" : "serious",
+        "message" : "Description list item has a <dl> parent element",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<dd id=\"checkout_attribute_input_1\">",
+      "target" : [ "#checkout_attribute_input_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "dlitem",
+        "impact" : "serious",
+        "message" : "Description list item has a <dl> parent element",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
     "id" : "document-title",
     "description" : "Ensures each HTML document contains a non-empty <title> element",
     "help" : "Documents must have <title> element to aid in navigation",
@@ -4852,6 +6087,118 @@
         "impact" : "serious",
         "message" : "Document has no active elements that share the same id attribute",
         "data" : "small-searchterms",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"#estimate-shipping-popup\" id=\"open-estimate-shipping-popup\" data-effect=\"estimate-shipping-popup-zoom-in\" class=\"estimate-shipping-button\">\n    Estimate shipping\n</a>",
+      "target" : [ "#open-estimate-shipping-popup" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "open-estimate-shipping-popup",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "checkout_attribute_1",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "discountcouponcode",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"applydiscountcouponcode\" id=\"applydiscountcouponcode\" class=\"button-2 apply-discount-coupon-code-button\">Apply coupon</button>",
+      "target" : [ "#applydiscountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "applydiscountcouponcode",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "giftcardcouponcode",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"applygiftcardcouponcode\" id=\"applygiftcardcouponcode\" class=\"button-2 apply-gift-card-coupon-code-button\">Add gift card</button>",
+      "target" : [ "#applygiftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "applygiftcardcouponcode",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a class=\"read\" id=\"read-terms\" role=\"button\" tabindex=\"0\">(read)</a>",
+      "target" : [ "#read-terms" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "read-terms",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" id=\"checkout\" name=\"checkout\" value=\"checkout\" class=\"button-1 checkout-button\">\n                                        Checkout\n                                    </button>",
+      "target" : [ "#checkout" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-active",
+        "impact" : "serious",
+        "message" : "Document has no active elements that share the same id attribute",
+        "data" : "checkout",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
@@ -4904,6 +6251,62 @@
         "impact" : "critical",
         "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
         "data" : "menu-1",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-aria",
+        "impact" : "critical",
+        "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
+        "data" : "itemquantity22280",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input type=\"checkbox\" name=\"removefromcart\" id=\"removefromcart22280\" value=\"22280\" aria-label=\"Remove\">",
+      "target" : [ "#removefromcart22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-aria",
+        "impact" : "critical",
+        "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
+        "data" : "removefromcart22280",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<label id=\"checkout_attribute_1_textprompt\" class=\"text-prompt\">\n                        Gift wrapping\n                    </label>",
+      "target" : [ "#checkout_attribute_1_textprompt" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-aria",
+        "impact" : "critical",
+        "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
+        "data" : "checkout_attribute_1_textprompt",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input id=\"termsofservice\" type=\"checkbox\" name=\"termsofservice\">",
+      "target" : [ "#termsofservice" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id-aria",
+        "impact" : "critical",
+        "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
+        "data" : "termsofservice",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
@@ -5018,7 +6421,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<li id=\"topcartlink\">\n                <a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(0)</span>\n                </a>\n            </li>",
+      "html" : "<li id=\"topcartlink\">\n                <a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(1)</span>\n                </a>\n            </li>",
       "target" : [ "#topcartlink" ],
       "impact" : null,
       "any" : [ {
@@ -5032,7 +6435,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div id=\"flyout-cart\" class=\"flyout-cart\">\n    <div class=\"mini-shopping-cart\">\n        <div class=\"count\">\nYou have no items in your shopping cart.        </div>\n    </div>\n</div>",
+      "html" : "<div id=\"flyout-cart\" class=\"flyout-cart\">",
       "target" : [ "#flyout-cart" ],
       "impact" : null,
       "any" : [ {
@@ -5082,6 +6485,160 @@
         "impact" : "minor",
         "message" : "Document has no static elements that share the same id attribute",
         "data" : "main",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<form method=\"post\" enctype=\"multipart/form-data\" id=\"shopping-cart-form\" action=\"/cart\">",
+      "target" : [ "#shopping-cart-form" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "shopping-cart-form",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"quantity up\" id=\"quantity-up-22280\"></div>",
+      "target" : [ "#quantity-up-22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "quantity-up-22280",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"quantity down\" id=\"quantity-down-22280\"></div>",
+      "target" : [ "#quantity-down-22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "quantity-down-22280",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"updatecart\" id=\"updatecart\" class=\"button-2 update-cart-button\" style=\"display: none;\">Update shopping cart</button>",
+      "target" : [ "#updatecart" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "updatecart",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div id=\"estimate-shipping-popup\" class=\"estimate-shipping-popup mfp-with-anim mfp-hide\">",
+      "target" : [ "#estimate-shipping-popup" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "estimate-shipping-popup",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select class=\"estimate-shipping-address-control\" data-trigger=\"country-select\" data-url=\"/country/getstatesbycountryid\" data-stateprovince=\"#StateProvinceId\" data-loading=\"#estimate-shipping-loading-progress\" aria-label=\"Country\" id=\"CountryId\" name=\"CountryId\">",
+      "target" : [ "#CountryId" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "CountryId",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select class=\"estimate-shipping-address-control\" aria-label=\"State / province\" id=\"StateProvinceId\" name=\"StateProvinceId\"><option value=\"0\">Other</option>\n</select>",
+      "target" : [ "#StateProvinceId" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "StateProvinceId",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input class=\"estimate-shipping-address-control\" placeholder=\"Zip / postal code\" type=\"text\" id=\"ZipPostalCode\" name=\"ZipPostalCode\" value=\"\">",
+      "target" : [ "#ZipPostalCode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "ZipPostalCode",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<dt id=\"checkout_attribute_label_1\">\n                    <label id=\"checkout_attribute_1_textprompt\" class=\"text-prompt\">\n                        Gift wrapping\n                    </label>\n                        <span class=\"required\">*</span>\n                </dt>",
+      "target" : [ "#checkout_attribute_label_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "checkout_attribute_label_1",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<dd id=\"checkout_attribute_input_1\">",
+      "target" : [ "#checkout_attribute_input_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "checkout_attribute_input_1",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div id=\"terms-of-service-warning-box\" title=\"Terms of service\" style=\"display: none;\">\n                                <p>Please accept the terms of service before the next step.</p>\n                            </div>",
+      "target" : [ "#terms-of-service-warning-box" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "terms-of-service-warning-box",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
@@ -5151,6 +6708,79 @@
         "message" : "Form field does not have multiple label elements",
         "data" : null,
         "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "multiple-label",
+        "impact" : "moderate",
+        "message" : "Form field does not have multiple label elements",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "multiple-label",
+        "impact" : "moderate",
+        "message" : "Form field does not have multiple label elements",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "multiple-label",
+        "impact" : "moderate",
+        "message" : "Form field does not have multiple label elements",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "multiple-label",
+        "impact" : "moderate",
+        "message" : "Form field does not have multiple label elements",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input id=\"termsofservice\" type=\"checkbox\" name=\"termsofservice\">",
+      "target" : [ "#termsofservice" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "multiple-label",
+        "impact" : "moderate",
+        "message" : "Form field does not have multiple label elements",
+        "data" : null,
+        "relatedNodes" : [ {
+          "html" : "<label for=\"termsofservice\">I agree with the terms of service and I adhere to them unconditionally</label>",
+          "target" : [ "label[for=\"termsofservice\"]" ]
+        } ]
       } ],
       "failureSummary" : null
     }, {
@@ -5227,12 +6857,38 @@
     "tags" : [ "cat.text-alternatives", "wcag2a", "wcag111", "section508", "section508.22.a", "ACT" ],
     "nodes" : [ {
       "html" : "<img alt=\"Your store name\" src=\"http://127.0.0.1:5000/Themes/DefaultClean/Content/images/logo.png\">",
-      "target" : [ "img" ],
+      "target" : [ "img[alt=\"Your store name\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-alt",
         "impact" : "critical",
         "message" : "Element has an alt attribute",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "alt-space-value",
+        "impact" : "critical",
+        "message" : "Element has a valid alt attribute value",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<img alt=\"Picture of Apple iCam\" src=\"http://127.0.0.1:5000/images/thumbs/0000040_apple-icam_80.jpeg\" title=\"Show details for Apple iCam\" width=\"80\">",
+      "target" : [ "img[width=\"80\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "has-alt",
+        "impact" : "critical",
+        "message" : "Element has an alt attribute",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "non-empty-title",
+        "impact" : "serious",
+        "message" : "Element has a title attribute",
         "data" : null,
         "relatedNodes" : [ ]
       } ],
@@ -5271,6 +6927,100 @@
         "message" : "Element has a placeholder attribute",
         "data" : null,
         "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "hidden-explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has a visible explicit <label>",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity22280" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has an explicit <label>",
+        "data" : null,
+        "relatedNodes" : [ {
+          "html" : "<label class=\"td-title\" for=\"itemquantity22280\">Qty.:</label>",
+          "target" : [ "label[for=\"itemquantity22280\"]" ]
+        } ]
+      }, {
+        "id" : "aria-label",
+        "impact" : "serious",
+        "message" : "aria-label attribute exists and is not empty",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "hidden-explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has a visible explicit <label>",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"discountcouponcode\" id=\"discountcouponcode\" type=\"text\" class=\"discount-coupon-code\" aria-label=\"Enter discount coupon code\">",
+      "target" : [ "#discountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-label",
+        "impact" : "serious",
+        "message" : "aria-label attribute exists and is not empty",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "hidden-explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has a visible explicit <label>",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input name=\"giftcardcouponcode\" id=\"giftcardcouponcode\" type=\"text\" class=\"gift-card-coupon-code\" aria-label=\"Enter gift card code\">",
+      "target" : [ "#giftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-label",
+        "impact" : "serious",
+        "message" : "aria-label attribute exists and is not empty",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "hidden-explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has a visible explicit <label>",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input id=\"termsofservice\" type=\"checkbox\" name=\"termsofservice\">",
+      "target" : [ "#termsofservice" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has an explicit <label>",
+        "data" : {
+          "explicitLabel" : "I agree with the terms of service and I adhere to them unconditionally"
+        },
+        "relatedNodes" : [ {
+          "html" : "<label for=\"termsofservice\">I agree with the terms of service and I adhere to them unconditionally</label>",
+          "target" : [ "label[for=\"termsofservice\"]" ]
+        } ]
       } ],
       "all" : [ ],
       "none" : [ {
@@ -5398,7 +7148,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(0)</span>\n                </a>",
+      "html" : "<a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(1)</span>\n                </a>",
       "target" : [ ".ico-cart" ],
       "impact" : null,
       "any" : [ {
@@ -5560,6 +7310,86 @@
     }, {
       "html" : "<a href=\"/gift-cards\" role=\"button\" class=\"menu__link\" tabindex=\"0\">Gift Cards</a>",
       "target" : [ "a[href$=\"gift-cards\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "has-visible-text",
+        "impact" : "minor",
+        "message" : "Element has text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "focusable-no-name",
+        "impact" : "serious",
+        "message" : "Element is not in tab order or has accessible text",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/apple-icam\">\n                                            <img alt=\"Picture of Apple iCam\" src=\"http://127.0.0.1:5000/images/thumbs/0000040_apple-icam_80.jpeg\" title=\"Show details for Apple iCam\" width=\"80\">\n                                        </a>",
+      "target" : [ ".product-picture > a[href$=\"apple-icam\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "has-visible-text",
+        "impact" : "minor",
+        "message" : "Element has text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "focusable-no-name",
+        "impact" : "serious",
+        "message" : "Element is not in tab order or has accessible text",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"/apple-icam\" class=\"product-name\">Apple iCam</a>",
+      "target" : [ ".product-name" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "has-visible-text",
+        "impact" : "minor",
+        "message" : "Element has text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "focusable-no-name",
+        "impact" : "serious",
+        "message" : "Element is not in tab order or has accessible text",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a href=\"#estimate-shipping-popup\" id=\"open-estimate-shipping-popup\" data-effect=\"estimate-shipping-popup-zoom-in\" class=\"estimate-shipping-button\">\n    Estimate shipping\n</a>",
+      "target" : [ "#open-estimate-shipping-popup" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "has-visible-text",
+        "impact" : "minor",
+        "message" : "Element has text that is visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "focusable-no-name",
+        "impact" : "serious",
+        "message" : "Element is not in tab order or has accessible text",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a class=\"rfq-button-2\" href=\"/rfq/requestforquote\">Request a quote</a>",
+      "target" : [ ".rfq-button-2" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -6148,7 +7978,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<li id=\"topcartlink\">\n                <a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(0)</span>\n                </a>\n            </li>",
+      "html" : "<li id=\"topcartlink\">\n                <a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(1)</span>\n                </a>\n            </li>",
       "target" : [ "#topcartlink" ],
       "impact" : null,
       "any" : [ {
@@ -6267,7 +8097,7 @@
     "tags" : [ "cat.keyboard", "wcag2a", "wcag412" ],
     "nodes" : [ {
       "html" : "<img alt=\"Your store name\" src=\"http://127.0.0.1:5000/Themes/DefaultClean/Content/images/logo.png\">",
-      "target" : [ "img" ],
+      "target" : [ "img[alt=\"Your store name\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "no-focusable-content",
@@ -6392,6 +8222,146 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
+      "html" : "<img alt=\"Picture of Apple iCam\" src=\"http://127.0.0.1:5000/images/thumbs/0000040_apple-icam_80.jpeg\" title=\"Show details for Apple iCam\" width=\"80\">",
+      "target" : [ "img[width=\"80\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "target" : [ ".remove-btn" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"continueshopping\" class=\"button-2 continue-shopping-button\">Continue shopping</button>",
+      "target" : [ ".continue-shopping-button" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<option selected=\"selected\" value=\"1\">No</option>",
+      "target" : [ "#checkout_attribute_1 > option[value=\"1\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<option value=\"2\">Yes [+$10.00]</option>",
+      "target" : [ "#checkout_attribute_1 > option[value=\"2\"]" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"applydiscountcouponcode\" id=\"applydiscountcouponcode\" class=\"button-2 apply-discount-coupon-code-button\">Apply coupon</button>",
+      "target" : [ "#applydiscountcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" name=\"applygiftcardcouponcode\" id=\"applygiftcardcouponcode\" class=\"button-2 apply-gift-card-coupon-code-button\">Add gift card</button>",
+      "target" : [ "#applygiftcardcouponcode" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input id=\"termsofservice\" type=\"checkbox\" name=\"termsofservice\">",
+      "target" : [ "#termsofservice" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<a class=\"read\" id=\"read-terms\" role=\"button\" tabindex=\"0\">(read)</a>",
+      "target" : [ "#read-terms" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<button type=\"submit\" id=\"checkout\" name=\"checkout\" value=\"checkout\" class=\"button-1 checkout-button\">\n                                        Checkout\n                                    </button>",
+      "target" : [ "#checkout" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "no-focusable-content",
+        "impact" : "serious",
+        "message" : "Element does not have focusable descendants",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
       "html" : "<button type=\"button\" id=\"newsletter-subscribe-button\" class=\"button-1 newsletter-subscribe-button\">Subscribe</button>",
       "target" : [ "#newsletter-subscribe-button" ],
       "impact" : null,
@@ -6403,6 +8373,98 @@
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "select-name",
+    "description" : "Ensures select element has an accessible name",
+    "help" : "Select element must have an accessible name",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/select-name?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.forms", "wcag2a", "wcag412", "section508", "section508.22.n", "ACT" ],
+    "nodes" : [ {
+      "html" : "<select name=\"checkout_attribute_1\" id=\"checkout_attribute_1\" aria-labelledby=\"checkout_attribute_1_textprompt\">",
+      "target" : [ "#checkout_attribute_1" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "aria-labelledby",
+        "impact" : "serious",
+        "message" : "aria-labelledby attribute exists and references elements that are visible to screen readers",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ {
+        "id" : "hidden-explicit-label",
+        "impact" : "critical",
+        "message" : "Form element has a visible explicit <label>",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "td-headers-attr",
+    "description" : "Ensure that each cell in a table that uses the headers attribute refers only to other cells in that table",
+    "help" : "Table cells that use the headers attribute must only refer to cells in the same table",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/td-headers-attr?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.tables", "wcag2a", "wcag131", "section508", "section508.22.g" ],
+    "nodes" : [ {
+      "html" : "<table class=\"cart\">",
+      "target" : [ ".cart" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "td-headers-attr",
+        "impact" : "serious",
+        "message" : "The headers attribute is exclusively used to refer to other cells in the table",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<table class=\"cart-total\">",
+      "target" : [ ".cart-total" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "td-headers-attr",
+        "impact" : "serious",
+        "message" : "The headers attribute is exclusively used to refer to other cells in the table",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "th-has-data-cells",
+    "description" : "Ensure that <th> elements and elements with role=columnheader/rowheader have data cells they describe",
+    "help" : "Table headers in a data table must refer to data cells",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/th-has-data-cells?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.tables", "wcag2a", "wcag131", "section508", "section508.22.g" ],
+    "nodes" : [ {
+      "html" : "<table class=\"cart\">",
+      "target" : [ ".cart" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "th-has-data-cells",
+        "impact" : "serious",
+        "message" : "All table header cells refer to data cells",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
       "none" : [ ],
       "failureSummary" : null
     } ],
@@ -6441,6 +8503,231 @@
       "all" : [ ],
       "none" : [ ],
       "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<button type=\"submit\" name=\"continueshopping\" class=\"button-2 continue-shopping-button\">Continue shopping</button>",
+      "target" : [ ".continue-shopping-button" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#ffffff",
+          "bgColor" : "#4ab2f1",
+          "contrastRatio" : 2.35,
+          "fontSize" : "11.3pt (15px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<button type=\"submit\" name=\"continueshopping\" class=\"button-2 continue-shopping-button\">Continue shopping</button>",
+          "target" : [ ".continue-shopping-button" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<a href=\"#estimate-shipping-popup\" id=\"open-estimate-shipping-popup\" data-effect=\"estimate-shipping-popup-zoom-in\" class=\"estimate-shipping-button\">\n    Estimate shipping\n</a>",
+      "target" : [ "#open-estimate-shipping-popup" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#ffffff",
+          "bgColor" : "#4ab2f1",
+          "contrastRatio" : 2.35,
+          "fontSize" : "11.3pt (15px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<a href=\"#estimate-shipping-popup\" id=\"open-estimate-shipping-popup\" data-effect=\"estimate-shipping-popup-zoom-in\" class=\"estimate-shipping-button\">\n    Estimate shipping\n</a>",
+          "target" : [ "#open-estimate-shipping-popup" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<button type=\"submit\" name=\"applydiscountcouponcode\" id=\"applydiscountcouponcode\" class=\"button-2 apply-discount-coupon-code-button\">Apply coupon</button>",
+      "target" : [ "#applydiscountcouponcode" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#ffffff",
+          "bgColor" : "#4ab2f1",
+          "contrastRatio" : 2.35,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<button type=\"submit\" name=\"applydiscountcouponcode\" id=\"applydiscountcouponcode\" class=\"button-2 apply-discount-coupon-code-button\">Apply coupon</button>",
+          "target" : [ "#applydiscountcouponcode" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<button type=\"submit\" name=\"applygiftcardcouponcode\" id=\"applygiftcardcouponcode\" class=\"button-2 apply-gift-card-coupon-code-button\">Add gift card</button>",
+      "target" : [ "#applygiftcardcouponcode" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#ffffff",
+          "bgColor" : "#4ab2f1",
+          "contrastRatio" : 2.35,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<button type=\"submit\" name=\"applygiftcardcouponcode\" id=\"applygiftcardcouponcode\" class=\"button-2 apply-gift-card-coupon-code-button\">Add gift card</button>",
+          "target" : [ "#applygiftcardcouponcode" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<label>Total:</label>",
+      "target" : [ ".order-total > .cart-total-left > label" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.23 (foreground color: #4ab2f1, background color: #f9f9f9, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#4ab2f1",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 2.23,
+          "fontSize" : "15.0pt (20px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<div class=\"totals\">",
+          "target" : [ ".cart-footer > .totals" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.23 (foreground color: #4ab2f1, background color: #f9f9f9, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<strong>$1,300.00</strong>",
+      "target" : [ ".value-summary > strong" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.23 (foreground color: #4ab2f1, background color: #f9f9f9, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#4ab2f1",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 2.23,
+          "fontSize" : "15.0pt (20px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<div class=\"totals\">",
+          "target" : [ ".cart-footer > .totals" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.23 (foreground color: #4ab2f1, background color: #f9f9f9, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<a class=\"read\" id=\"read-terms\" role=\"button\" tabindex=\"0\">(read)</a>",
+      "target" : [ "#read-terms" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.23 (foreground color: #4ab2f1, background color: #f9f9f9, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#4ab2f1",
+          "bgColor" : "#f9f9f9",
+          "contrastRatio" : 2.23,
+          "fontSize" : "10.5pt (14px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<div class=\"totals\">",
+          "target" : [ ".cart-footer > .totals" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.23 (foreground color: #4ab2f1, background color: #f9f9f9, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<button type=\"submit\" id=\"checkout\" name=\"checkout\" value=\"checkout\" class=\"button-1 checkout-button\">\n                                        Checkout\n                                    </button>",
+      "target" : [ "#checkout" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#ffffff",
+          "bgColor" : "#4ab2f1",
+          "contrastRatio" : 2.35,
+          "fontSize" : "12.0pt (16px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<button type=\"submit\" id=\"checkout\" name=\"checkout\" value=\"checkout\" class=\"button-1 checkout-button\">\n                                        Checkout\n                                    </button>",
+          "target" : [ "#checkout" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ffffff, background color: #4ab2f1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }, {
+      "html" : "<a class=\"rfq-button-2\" href=\"/rfq/requestforquote\">Request a quote</a>",
+      "target" : [ ".rfq-button-2" ],
+      "impact" : "serious",
+      "any" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "message" : "Element has insufficient color contrast of 2.32 (foreground color: #ffffff, background color: #aaaaaa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "data" : {
+          "fgColor" : "#ffffff",
+          "bgColor" : "#aaaaaa",
+          "contrastRatio" : 2.32,
+          "fontSize" : "11.3pt (15px)",
+          "fontWeight" : "normal",
+          "messageKey" : null,
+          "expectedContrastRatio" : "4.5:1"
+        },
+        "relatedNodes" : [ {
+          "html" : "<a class=\"rfq-button-2\" href=\"/rfq/requestforquote\">Request a quote</a>",
+          "target" : [ ".rfq-button-2" ]
+        } ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : "Fix any of the following:\n  Element has insufficient color contrast of 2.32 (foreground color: #ffffff, background color: #aaaaaa, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
     }, {
       "html" : "<button type=\"button\" id=\"newsletter-subscribe-button\" class=\"button-1 newsletter-subscribe-button\">Subscribe</button>",
       "target" : [ "#newsletter-subscribe-button" ],
@@ -6519,7 +8806,7 @@
           "expectedContrastRatio" : "4.5:1"
         },
         "relatedNodes" : [ {
-          "html" : "<a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(0)</span>\n                </a>",
+          "html" : "<a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(1)</span>\n                </a>",
           "target" : [ ".ico-cart" ]
         } ]
       } ],
@@ -6527,7 +8814,7 @@
       "none" : [ ],
       "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
     }, {
-      "html" : "<span class=\"cart-qty\">(0)</span>",
+      "html" : "<span class=\"cart-qty\">(1)</span>",
       "target" : [ ".cart-qty" ],
       "impact" : "serious",
       "any" : [ {
@@ -6543,7 +8830,7 @@
           "expectedContrastRatio" : "4.5:1"
         },
         "relatedNodes" : [ {
-          "html" : "<a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(0)</span>\n                </a>",
+          "html" : "<a href=\"/cart\" class=\"ico-cart\">\n                    <span class=\"cart-label\">Shopping cart</span>\n                    <span class=\"cart-qty\">(1)</span>\n                </a>",
           "target" : [ ".ico-cart" ]
         } ]
       } ],
@@ -6775,26 +9062,6 @@
     "url" : null,
     "createdDate" : null
   }, {
-    "id" : "definition-list",
-    "description" : "Ensures <dl> elements are structured correctly",
-    "help" : "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
-    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/definition-list?application=PlaywrightJava",
-    "impact" : "",
-    "tags" : [ "cat.structure", "wcag2a", "wcag131" ],
-    "nodes" : [ ],
-    "url" : null,
-    "createdDate" : null
-  }, {
-    "id" : "dlitem",
-    "description" : "Ensures <dt> and <dd> elements are contained by a <dl>",
-    "help" : "<dt> and <dd> elements must be contained by a <dl>",
-    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/dlitem?application=PlaywrightJava",
-    "impact" : "",
-    "tags" : [ "cat.structure", "wcag2a", "wcag131" ],
-    "nodes" : [ ],
-    "url" : null,
-    "createdDate" : null
-  }, {
     "id" : "frame-focusable-content",
     "description" : "Ensures <frame> and <iframe> elements with focusable content do not have tabindex=-1",
     "help" : "Frames with focusable content must not have tabindex=-1",
@@ -6915,16 +9182,6 @@
     "url" : null,
     "createdDate" : null
   }, {
-    "id" : "select-name",
-    "description" : "Ensures select element has an accessible name",
-    "help" : "Select element must have an accessible name",
-    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/select-name?application=PlaywrightJava",
-    "impact" : "",
-    "tags" : [ "cat.forms", "wcag2a", "wcag412", "section508", "section508.22.n", "ACT" ],
-    "nodes" : [ ],
-    "url" : null,
-    "createdDate" : null
-  }, {
     "id" : "server-side-image-map",
     "description" : "Ensures that server-side image maps are not used",
     "help" : "Server-side image maps must not be used",
@@ -6941,26 +9198,6 @@
     "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/svg-img-alt?application=PlaywrightJava",
     "impact" : "",
     "tags" : [ "cat.text-alternatives", "wcag2a", "wcag111", "section508", "section508.22.a", "ACT" ],
-    "nodes" : [ ],
-    "url" : null,
-    "createdDate" : null
-  }, {
-    "id" : "td-headers-attr",
-    "description" : "Ensure that each cell in a table that uses the headers attribute refers only to other cells in that table",
-    "help" : "Table cells that use the headers attribute must only refer to cells in the same table",
-    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/td-headers-attr?application=PlaywrightJava",
-    "impact" : "",
-    "tags" : [ "cat.tables", "wcag2a", "wcag131", "section508", "section508.22.g" ],
-    "nodes" : [ ],
-    "url" : null,
-    "createdDate" : null
-  }, {
-    "id" : "th-has-data-cells",
-    "description" : "Ensure that <th> elements and elements with role=columnheader/rowheader have data cells they describe",
-    "help" : "Table headers in a data table must refer to data cells",
-    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/th-has-data-cells?application=PlaywrightJava",
-    "impact" : "",
-    "tags" : [ "cat.tables", "wcag2a", "wcag131", "section508", "section508.22.g" ],
     "nodes" : [ ],
     "url" : null,
     "createdDate" : null

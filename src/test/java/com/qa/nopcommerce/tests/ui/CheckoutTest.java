@@ -2,8 +2,7 @@ package com.qa.nopcommerce.tests.ui;
 
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.qa.nopcommerce.annotation.TestCase;
-import com.qa.nopcommerce.base.BaseTest;
-import com.qa.nopcommerce.database.DatabaseManager;
+import com.qa.nopcommerce.base.StoreTest;
 import com.qa.nopcommerce.pages.CartPage;
 import com.qa.nopcommerce.pages.CheckoutPage;
 import com.qa.nopcommerce.pages.OrderSuccessPage;
@@ -16,12 +15,11 @@ import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Epic("Storefront Core")
 @Feature("Order Placement & Checkout Flow")
-public class CheckoutTest extends BaseTest {
+public class CheckoutTest extends StoreTest {
 
     private static final String SIMPLE_PRODUCT_SLUG = "/apple-macbook-pro";
 
@@ -78,81 +76,74 @@ public class CheckoutTest extends BaseTest {
     }
 
     @Test(groups = {"ui", "checkout"})
+    @TestCase(value = "TC-CHK-003", requirementId = "REQ-CHK-003")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testBillingAdvancesToShipping() {
+        withGuest(email -> enterBilling(email, true));
+    }
+
+    @Test(groups = {"ui", "checkout"})
+    @TestCase(value = "TC-CHK-006", requirementId = "REQ-CHK-004")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testGroundShipping() {
+        withGuest(email -> {
+            CheckoutPage checkout = enterBilling(email, true);
+            PlaywrightAssertions.assertThat(getPage().locator("label").filter(
+                    new com.microsoft.playwright.Locator.FilterOptions().setHasText("Ground")).first()).containsText("$0.00");
+            checkout.selectShippingMethodAndContinue();
+            Assert.assertTrue(checkout.isPaymentMethodOptionVisible());
+        });
+    }
+
+    @Test(groups = {"ui", "checkout"})
     @TestCase(value = "TC-CHK-008", requirementId = "REQ-CHK-005")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Verify payment method step (Check / Money Order) is reachable after billing and shipping steps")
     public void testCheckoutPaymentMethodOptions() {
-        String email = "qa_checkout_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
-        runWithCleanup("guest checkout payment options " + email, () -> {
-            navigateTo(SIMPLE_PRODUCT_SLUG);
-            ProductDetailsPage productPage = new ProductDetailsPage(getPage());
-            productPage.clickAddToCart();
-            Assert.assertTrue(productPage.isNotificationBannerVisible(), "Expected notification banner");
-
-            navigateTo("/cart");
-            CartPage cartPage = new CartPage(getPage());
-            CheckoutPage checkoutPage = cartPage.proceedToCheckout();
-            checkoutPage.clickCheckoutAsGuest();
-            Assert.assertTrue(checkoutPage.isBillingStepVisible(), "Expected guest billing form to be visible");
-
-            checkoutPage.fillBillingAddress("QA", "Checkout", email, "United States of America", "Texas",
-                    "Austin", "101 QA Automation Way", "78701", "5125550199");
-            checkoutPage.continueToPaymentMethod();
-
-            Assert.assertTrue(checkoutPage.isPaymentMethodOptionVisible(),
-                    "Expected Check / Money Order payment option to be visible after billing and shipping");
-            Assert.assertTrue(checkoutPage.getPaymentMethodOptionCount() >= 1,
-                    "Expected at least one enabled payment method option");
-        }, () -> {
-            navigateTo("/cart");
-            new CartPage(getPage()).clearCart();
-        }, () -> DatabaseManager.deleteIsolatedCustomerByEmail(email));
+        withGuest(email -> {
+            CheckoutPage checkout = enterBilling(email, true);
+            checkout.continueToPaymentMethod();
+            Assert.assertTrue(checkout.isPaymentMethodOptionVisible());
+            Assert.assertTrue(checkout.getPaymentMethodOptionCount() >= 1);
+        });
     }
 
     @Test(groups = {"ui", "checkout"})
     @TestCase(value = "TC-CHK-010", requirementId = "REQ-CHK-006")
-    @Severity(SeverityLevel.BLOCKER)
-    @Description("Verify end-to-end guest order confirmation completes placement, persists in SQL Server, and clears cart")
+    @Severity(SeverityLevel.CRITICAL)
     public void testGuestOrderConfirmationAndCompletion() {
-        String email = "qa_checkout_" + UUID.randomUUID().toString().replace("-", "") + "@example.com";
-        runWithCleanup("guest order placement " + email, () -> {
-            navigateTo(SIMPLE_PRODUCT_SLUG);
-            ProductDetailsPage productPage = new ProductDetailsPage(getPage());
-            productPage.clickAddToCart();
-            Assert.assertTrue(productPage.isNotificationBannerVisible(), "Expected notification banner");
-
+        withGuest(email -> {
+            placeOrder(email, true);
+            new OrderSuccessPage(getPage()).clickContinue();
             navigateTo("/cart");
-            CartPage cartPage = new CartPage(getPage());
-            CheckoutPage checkoutPage = cartPage.proceedToCheckout();
-            checkoutPage.clickCheckoutAsGuest();
-            Assert.assertTrue(checkoutPage.isBillingStepVisible(), "Expected guest billing form to be visible");
+            Assert.assertTrue(new CartPage(getPage()).isCartEmpty());
+            PlaywrightAssertions.assertThat(getPage().locator("#topcartlink .cart-qty")).hasText("(0)");
+        });
+    }
 
-            checkoutPage.fillBillingAddress("QA", "OrderE2E", email, "United States of America", "Texas",
-                    "Austin", "202 E2E Checkout Blvd", "78701", "5125550188");
-            checkoutPage.continueToPaymentMethod();
-            checkoutPage.selectPaymentMethodAndContinue();
-            checkoutPage.continuePaymentInfo();
+    @Test(groups = {"ui", "checkout"})
+    @TestCase(value = "TC-CHK-011", requirementId = "REQ-CHK-007")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testRegisteredCheckoutUsesSavedAddress() {
+        withCustomer(customer -> {
+            navigateTo("/customer/addresses");
+            var info = new com.qa.nopcommerce.pages.CustomerInfoPage(getPage());
+            info.addNewAddress("Alex", "CustomerQA", customer.email(), "United States of America",
+                    "Texas", "Austin", "301 Saved Address", "78701", "5125550199");
+            Assert.assertTrue(info.isAddressCardVisible("301 Saved Address"));
+            beginCheckout(false);
+            PlaywrightAssertions.assertThat(getPage().locator("#billing-address-select option:checked"))
+                    .containsText("301 Saved Address");
+        });
+    }
 
-            OrderSuccessPage successPage = checkoutPage.confirmOrder();
-            Assert.assertTrue(successPage.isOrderSuccessful(),
-                    "Expected 'Your order has been successfully processed!' confirmation message");
-            Assert.assertTrue(successPage.isOrderDetailsLinkVisible(),
-                    "Expected order details link on completed checkout page");
-
-            int orderId = successPage.getOrderId();
-            Assert.assertTrue(orderId > 0, "Expected positive generated Order ID, got: " + orderId);
-            if (DatabaseManager.isDatabaseAccessible()) {
-                Assert.assertTrue(DatabaseManager.orderExistsForCustomerEmail(orderId, email),
-                        "Expected persisted Order row #" + orderId + " in SQL Server for guest " + email);
-            }
-
-            successPage.clickContinue();
-            navigateTo("/cart");
-            Assert.assertTrue(new CartPage(getPage()).isCartEmpty(),
-                    "Expected shopping cart to be empty after successful order placement");
-        }, () -> {
-            navigateTo("/cart");
-            new CartPage(getPage()).clearCart();
-        }, () -> DatabaseManager.deleteIsolatedCustomerByEmail(email));
+    @Test(groups = {"ui", "checkout"})
+    @TestCase(value = "TC-CHK-012", requirementId = "REQ-CHK-006")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testCompletedOrderDetails() {
+        withGuest(email -> {
+            int id = placeOrder(email, true);
+            getPage().locator("a[href*='orderdetails/']").first().click();
+            verifyDetails(id);
+        });
     }
 }

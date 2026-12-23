@@ -111,6 +111,9 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
     @Override
     public void afterInvocation(IInvokedMethod method, ITestResult result) {
         if (!method.isTestMethod()) {
+            if (result.getStatus() == ITestResult.FAILURE) {
+                captureFailureEvidence(result, result.getThrowable());
+            }
             return;
         }
         try {
@@ -307,6 +310,10 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
             envProps.setProperty("Headless", String.valueOf(ConfigReader.isHeadless()));
             envProps.setProperty("Ignore.HTTPS.Errors", String.valueOf(ConfigReader.isIgnoreHttpsErrors()));
             envProps.setProperty("Suite.Name", suiteName);
+            envProps.setProperty("Axe.Threshold", ConfigReader.getA11yFailOnImpact());
+            envProps.setProperty("Threads.Override", System.getProperty("threadCount", "suite default"));
+            envProps.setProperty("Git.Commit", System.getenv().getOrDefault("GITHUB_SHA",
+                    System.getenv().getOrDefault("GIT_COMMIT", "local working tree")));
             envProps.setProperty("OS", System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ")");
             envProps.setProperty("Java.Version", System.getProperty("java.version"));
             envProps.setProperty("Playwright.Version", resolvePlaywrightVersion());

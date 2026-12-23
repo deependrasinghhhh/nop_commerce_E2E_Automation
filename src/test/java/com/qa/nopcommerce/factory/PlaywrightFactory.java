@@ -62,7 +62,7 @@ public class PlaywrightFactory {
         // --- Optional CDP remote connection (always creates an isolated context) ---
         String cdpUrl = ConfigReader.getCdpUrl();
         if (cdpUrl != null && !cdpUrl.trim().isEmpty() && !"none".equalsIgnoreCase(cdpUrl)) {
-            log.info("Connecting to browser via CDP endpoint: {}", cdpUrl);
+            log.info("Connecting to configured Chromium CDP endpoint");
             Browser browser = tlBrowser.get();
             if (browser == null || !browser.isConnected()) {
                 browser = playwright.chromium().connectOverCDP(cdpUrl);
@@ -163,7 +163,7 @@ public class PlaywrightFactory {
                         .setChannel("chrome")
                         .setHeadless(headless)
                         .setSlowMo(slowMo)
-                        .setArgs(chromeArgs));
+                        .setChromiumSandbox(ConfigReader.isChromiumSandbox()).setArgs(chromeArgs));
             }
 
             case "msedge":
@@ -174,7 +174,7 @@ public class PlaywrightFactory {
                         .setChannel("msedge")
                         .setHeadless(headless)
                         .setSlowMo(slowMo)
-                        .setArgs(edgeArgs));
+                        .setChromiumSandbox(ConfigReader.isChromiumSandbox()).setArgs(edgeArgs));
             }
 
             case "chromium": {
@@ -184,7 +184,7 @@ public class PlaywrightFactory {
                 BrowserType.LaunchOptions options = new BrowserType.LaunchOptions()
                         .setHeadless(headless)
                         .setSlowMo(slowMo)
-                        .setArgs(chromiumArgs);
+                        .setChromiumSandbox(ConfigReader.isChromiumSandbox()).setArgs(chromiumArgs);
                 if (useChannel) {
                     options.setChannel(channel);
                 }
@@ -201,7 +201,6 @@ public class PlaywrightFactory {
     private static List<String> buildChromiumArgs(List<String> customArgs, boolean headless) {
         List<String> args = new ArrayList<>();
         args.add("--disable-dev-shm-usage");
-        args.add("--no-sandbox");
         args.add("--disable-gpu");
         args.add("--disable-extensions");
         args.add(headless ? "--window-size=1920,1080" : "--start-maximized");

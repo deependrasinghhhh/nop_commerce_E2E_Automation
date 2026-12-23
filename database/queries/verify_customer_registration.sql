@@ -11,4 +11,4 @@ SELECT
     CreatedOnUtc
 FROM Customer
 WHERE Email = :email
-  AND Deleted = 0;
+  AND Active = 1 AND Deleted = 0;

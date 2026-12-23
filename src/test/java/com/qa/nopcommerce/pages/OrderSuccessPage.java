@@ -26,7 +26,7 @@ public class OrderSuccessPage extends BasePage {
     }
 
     public String getOrderNumber() {
-        waitForVisible(orderNumber);
+        requireReady(waitForVisible(orderNumber), "orderNumber");
         return getText(orderNumber);
     }
 

@@ -6,7 +6,7 @@ import com.deque.html.axecore.results.Rule;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.qa.nopcommerce.annotation.TestCase;
-import com.qa.nopcommerce.base.BaseTest;
+import com.qa.nopcommerce.base.StoreTest;
 import com.qa.nopcommerce.config.ConfigReader;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -28,7 +28,7 @@ import java.util.List;
 
 @Epic("Non-Functional Requirements")
 @Feature("Accessibility Compliance (WCAG 2.1 AA)")
-public class AccessibilityTest extends BaseTest {
+public class AccessibilityTest extends StoreTest {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
             .enable(SerializationFeature.INDENT_OUTPUT);
@@ -125,73 +125,77 @@ public class AccessibilityTest extends BaseTest {
         return "UNKNOWN";
     }
 
+    private void scan(String name, String selector) {
+        getPage().waitForLoadState();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(getPage().locator(selector).first()).isVisible();
+        AxeResults results = new AxeBuilder(getPage())
+                .withTags(Arrays.asList("wcag2a", "wcag2aa", "wcag21a", "wcag21aa")).analyze();
+        saveAxeReport(name, results);
+        assertAccessibilityViolations(results);
+    }
+
     @Test(groups = {"a11y"})
     @TestCase(value = "TC-A11Y-001", requirementId = "REQ-A11Y-001")
-    @Severity(SeverityLevel.CRITICAL)
-    @Description("Execute axe-core WCAG 2.1 AA accessibility scan on Storefront Homepage")
+    @Severity(SeverityLevel.NORMAL)
     public void testHomePageAccessibility() {
         navigateTo("/");
-        AxeResults axeResults = new AxeBuilder(getPage())
-                .withTags(Arrays.asList("wcag2a", "wcag2aa"))
-                .analyze();
-
-        saveAxeReport("homepage", axeResults);
-        assertAccessibilityViolations(axeResults);
+        scan("homepage", ".header-logo");
     }
 
     @Test(groups = {"a11y"})
     @TestCase(value = "TC-A11Y-002", requirementId = "REQ-A11Y-001")
-    @Severity(SeverityLevel.CRITICAL)
-    @Description("Execute axe-core WCAG 2.1 AA accessibility scan on Customer Registration page")
+    @Severity(SeverityLevel.NORMAL)
     public void testRegisterPageAccessibility() {
         navigateTo("/register");
-        AxeResults axeResults = new AxeBuilder(getPage())
-                .withTags(Arrays.asList("wcag2a", "wcag2aa"))
-                .analyze();
-
-        saveAxeReport("register-page", axeResults);
-        assertAccessibilityViolations(axeResults);
+        scan("register-page", "#FirstName");
     }
 
     @Test(groups = {"a11y"})
     @TestCase(value = "TC-A11Y-003", requirementId = "REQ-A11Y-001")
-    @Severity(SeverityLevel.CRITICAL)
-    @Description("Execute axe-core WCAG 2.1 AA accessibility scan on Customer Login page")
+    @Severity(SeverityLevel.NORMAL)
     public void testLoginPageAccessibility() {
         navigateTo("/login");
-        AxeResults axeResults = new AxeBuilder(getPage())
-                .withTags(Arrays.asList("wcag2a", "wcag2aa"))
-                .analyze();
-
-        saveAxeReport("login-page", axeResults);
-        assertAccessibilityViolations(axeResults);
+        scan("login-page", "#Email");
     }
 
     @Test(groups = {"a11y"})
     @TestCase(value = "TC-A11Y-004", requirementId = "REQ-A11Y-001")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Execute axe-core WCAG 2.1 AA accessibility scan on Shopping Cart page")
     public void testCartPageAccessibility() {
-        navigateTo("/cart");
-        AxeResults axeResults = new AxeBuilder(getPage())
-                .withTags(Arrays.asList("wcag2a", "wcag2aa"))
-                .analyze();
-
-        saveAxeReport("cart-page", axeResults);
-        assertAccessibilityViolations(axeResults);
+        runWithCleanup("populated cart scan", () -> {
+            navigateTo("/apple-icam");
+            scan("product-page", ".product-name h1");
+            var product = new com.qa.nopcommerce.pages.ProductDetailsPage(getPage());
+            product.clickAddToCart();
+            Assert.assertTrue(product.getNotificationText().contains("added to your shopping cart"));
+            navigateTo("/cart");
+            scan("cart-page", "table.cart");
+        }, () -> {
+            navigateTo("/cart");
+            new com.qa.nopcommerce.pages.CartPage(getPage()).clearCart();
+        });
     }
 
     @Test(groups = {"a11y"})
     @TestCase(value = "TC-A11Y-005", requirementId = "REQ-A11Y-001")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Execute axe-core WCAG 2.1 AA accessibility scan on Product Detail / Category page")
     public void testCategoryPageAccessibility() {
         navigateTo("/desktops");
-        AxeResults axeResults = new AxeBuilder(getPage())
-                .withTags(Arrays.asList("wcag2a", "wcag2aa"))
-                .analyze();
+        scan("category-desktops-page", ".product-item");
+    }
 
-        saveAxeReport("category-desktops-page", axeResults);
-        assertAccessibilityViolations(axeResults);
+    @Test(groups = {"a11y"})
+    @TestCase(value = "TC-A11Y-006", requirementId = "REQ-A11Y-002")
+    @Severity(SeverityLevel.NORMAL)
+    public void testCheckoutAccessibility() {
+        com.qa.nopcommerce.database.DatabaseManager.requireQaDatabase();
+        withGuest(email -> {
+            var checkout = beginCheckout(true);
+            scan("checkout-billing", "#BillingNewAddress_Email");
+            checkout.fillBillingAddress("QA", "Checkout", email, "United States of America", "Texas",
+                    "Austin", "101 QA Automation Way", "78701", "5125550199");
+            checkout.continueToPaymentMethod();
+            scan("checkout-payment", "input[value='Payments.CheckMoneyOrder']");
+        });
     }
 }

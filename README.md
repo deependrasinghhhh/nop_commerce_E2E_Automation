@@ -7,33 +7,33 @@
 [![Axe-core](https://img.shields.io/badge/Axe--core-WCAG%202.1%20AA-blue.svg)](https://www.deque.com/axe/)
 [![Docker](https://img.shields.io/badge/Docker-nopCommerce%204.90.8-blue.svg)](https://www.docker.com/)
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD%20Pipeline-informational.svg)](https://www.jenkins.io/)
-[![Test Suite](https://img.shields.io/badge/Tests-63%2F63%20Passed-brightgreen.svg)](docs/execution-summary.md)
+[![Test Suite](https://img.shields.io/badge/Tests-75%2F75%20Passed-brightgreen.svg)](docs/execution-summary.md)
 
-Production-grade Quality Engineering and End-to-End Test Automation framework for **nopCommerce 4.90.8** (.NET 9 on containerized Kestrel + MS SQL Server 2022). Built with **Java 21 LTS**, **Playwright Java**, **TestNG**, **Allure Report**, and **Axe-Playwright**, engineered for zero-flakiness multi-threaded parallel execution, automated CI/CD gating, and direct database persistence validation.
+End-to-end QA automation for an isolated nopCommerce 4.90.8 storefront, administration portal and SQL Server 2022 database. The framework uses Java 21 as its compilation target, TestNG, Playwright, Allure, axe-core and a separate k6 workload. The archived reports identify the actual runtime and execution scope.
 
 ---
 
-## Reconciled Execution Summary (`2026-12-12 11:35:48 UTC`)
+## Reconciled Execution Summary (`2026-12-23 19:05:29 UTC`)
 
-**Execution Window:** `2026-12-12T11:34:34Z to 2026-12-12T11:35:48Z (74.00s)`
+**Execution Window:** `2026-12-23T19:02:34Z to 2026-12-23T19:05:29Z (175.45s)`
 **Target AUT:** nopCommerce 4.90.8, isolated Docker stack
-**Run Result:** 63 passed, 0 failed, 0 skipped (100.0% of 63 executed automated methods).
+**Run Result:** 75 passed, 0 failed, 0 skipped (100.0% of 75 executed automated methods).
 
 | Metric Category | Value | Source Artifact |
 |---|---|---|
 | Total Test Cases Specified | 110 | `docs/test-cases.csv` |
-| Automated Test Methods | 63 (57.3% of catalog) | `docs/traceability-matrix.md` |
-| Executed Automated Methods | 63 (100.0%) | `evidence/surefire-reports/testng-results.xml` |
-| Passed / Failed / Skipped | 63 / 0 / 0 | `docs/execution-summary.md` |
-| k6 Storefront Load Benchmark | k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 112.89s, 1013 requests, p95 257.73 ms | `evidence/performance/k6-summary.json` |
+| Automated Test Methods | 75 (68.2% of catalog) | `docs/traceability-matrix.md` |
+| Executed Automated Methods | 75 (100.0%) | `evidence/surefire-reports/testng-results.xml` |
+| Passed / Failed / Skipped | 75 / 0 / 0 | `docs/execution-summary.md` |
+| k6 Storefront Load Benchmark | k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms | `evidence/performance/k6-summary.json` |
 
-This run covers the executed automated methods only. The 63 automated methods map to a 110-case catalog; it is not 100% coverage of all planned cases.
-GitHub Actions runs smoke and API suites only. A green Jenkins dispatch confirms acceptance of the request, not the downstream test result.
+This run covers the executed automated methods only. The 75 automated methods map to a 110-case catalog; it is not 100% coverage of all planned cases.
+GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.
 The axe default threshold is critical impact; critical findings fail the scan. Strict serious-impact audits can be run on demand with -Da11y.failOnImpact=serious.
 
 ## Required Secrets & Environment Variables
 
-No credentials or fallback passwords are stored in the repository. Supply secrets via `.env` (local) or CI secrets:
+The current configuration has no password defaults. Review historical credential rotation in [the security guide](SECURITY.md). Supply test credentials via `.env` (local) or CI secrets:
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD`: nopCommerce administrator credentials
 - `DB_USER` / `DB_PASSWORD`: MSSQL database credentials (required by `docker/docker-compose.yml` and `DatabaseManager`)
 - `BASE_URL` / `ADMIN_URL`: Isolated nopCommerce test instance URLs (defaults to `http://127.0.0.1:5000`; `demo.nopcommerce.com` is rejected)
@@ -84,7 +84,7 @@ flowchart TD
 
 ### Architectural Highlights
 
-1. **ThreadLocal Browser Isolation**: Every parallel test thread receives an isolated `Playwright`, `BrowserContext`, and `Page` instance, eliminating cross-test session leaks, cookie contamination, or state bleed.
+1. **ThreadLocal Browser Isolation**: Every parallel test thread receives an isolated `Playwright`, `BrowserContext`, and `Page` instance, isolating browser sessions. SQL Server and the application remain shared within a run.
 2. **Auto-Waiting Locators**: Page objects strictly wrap Playwright locators (`click()`, `fill()`, `selectOption()`, `waitForVisible()`) relying on native readiness checks (attached, visible, stable, enabled) with zero arbitrary `Thread.sleep()` pauses.
 3. **Dynamic Concurrency Control (`ThreadCountListener`)**: Inspects parallel suite configurations at runtime and dynamically binds `-DthreadCount` overrides across TestNG runners.
 4. **Hierarchical Configuration Cascade**: Resolves settings in strict priority: `CLI System Properties (-D)` > `Environment Variables` > `.env` file > `config.properties` > hardcoded fallbacks.
@@ -93,20 +93,20 @@ flowchart TD
 
 ---
 
-## 3. Automated Test Coverage (63 Tests Across 10 Domains)
+## 3. Automated Test Coverage (75 Tests Across 10 Domains)
 
 | Domain | Test Class | Methods | Automated Coverage & Key Business Flows |
 | --- | --- | :---: | --- |
 | **Smoke Gate** | `SmokeTest.java` | 3 | Storefront root health, search input interactivity, admin portal login page rendering. |
-| **Authentication & Identity** | `AuthTest.java` | 9 | Valid registration, duplicate email rejection, required field validation, invalid email syntax, password confirmation mismatch, valid login, invalid password, empty credentials, session logout. |
-| **Catalog Browsing & Search** | `CatalogTest.java` | 7 | Top menu navigation, category desktop rendering, product details display, image gallery triggers, non-existent search handling, 3-character search warning, price sorting (low-to-high). |
-| **Shopping Cart & Wishlist** | `CartTest.java` | 8 | Add simple product, view cart & verify product, update cart quantity & verify tripled subtotal, remove cart item, add to wishlist, migrate wishlist item to cart, apply valid discount coupon in isolated guest session & verify total reduction, invalid coupon rejection. |
-| **Checkout Flow** | `CheckoutTest.java` | 4 | Negative & positive Terms of Service enforcement, guest checkout billing initiation, billing/shipping through Check / Money Order payment options, and complete E2E guest order confirmation with DB persistence verification (`TC-CHK-010`). |
-| **Customer Account Management** | `CustomerAccountTest.java` | 6 | Customer info view/update with reload persistence verification, address book management (create, edit, delete address), order history page load, registered customer review submission, guest review restrictions. |
-| **Administration Portal** | `AdminTest.java` | 7 | Admin authentication, dashboard metrics cards & header verification, product catalog grid & search, orders table display, categories list verification, customer list verification, admin invalid login validation. |
-| **API Endpoint Probing** | `ApiEndpointTest.java` | 6 | Root endpoint HTTP 200, register endpoint health, login endpoint health, 404 route handling, unauthenticated `/Admin` HTTP 302 redirect to login, anti-forgery CSRF token enforcement (HTTP 400 Bad Request). |
-| **Database Persistence** | `DatabaseVerificationTest.java` | 4 | JDBC connectivity health check (`SELECT 1`), customer record persistence in `Customer` table, shopping cart row + quantity + product verification (`ShoppingCartTypeId=1`), seeded order & order-items verification in `[Order]`. |
-| **Accessibility Compliance** | `AccessibilityTest.java` | 5 | Automated WCAG 2.1 AA scans with axe-core across Homepage, Registration, Login, Shopping Cart, and Category pages with configurable impact thresholds (`RSK-012` documents upstream `DEF-A11Y-001` contrast debt). |
+| **Authentication & Identity** | `AuthTest.java` | 11 | Registration, password boundaries, standard-customer login, unregistered and invalid login, session termination. |
+| **Catalog Browsing & Search** | `CatalogTest.java` | 7 | Top menu navigation, category desktop rendering, product details display, image gallery triggers, non-existent search handling, 3-character search warning, price sorting in both directions. |
+| **Shopping Cart & Wishlist** | `CartTest.java` | 9 | Configured computer, simple product, subtotal, removal, wishlist transfer, exact percentage discount and invalid coupon rejection. |
+| **Checkout Flow** | `CheckoutTest.java` | 8 | Terms, guest billing, Ground shipping, enabled payment methods, order confirmation and SQL validation, saved addresses and order details. |
+| **Customer Account Management** | `CustomerAccountTest.java` | 6 | Profile persistence, address CRUD, order history and details, registered and guest review behavior. |
+| **Administration Portal** | `AdminTest.java` | 7 | Admin sign-in, dashboard orders statistic, product search, live order identity and total, category and customer grids, invalid login. |
+| **API Endpoint Probing** | `ApiEndpointTest.java` | 9 | Public routes, cart, unknown route, customer and admin redirects, form tokens and tokenless POST rejection. |
+| **Database Persistence** | `DatabaseVerificationTest.java` | 5 | New customer, new order and order item, exact cart quantity, saved address and JDBC health. |
+| **Accessibility Compliance** | `AccessibilityTest.java` | 6 | Eight axe scans using WCAG 2.0 and 2.1 A/AA tags. See the [findings](docs/defect-log.md) and incomplete results. |
 | **Non-Functional & SLA** | `NonFunctionalTest.java` | 4 | Full document load + header visibility SLA (`< 15000ms` via `System.nanoTime()`), desktop (`1920x1080`) & mobile (`375x667`) responsive layout + zero overflow check, mobile menu trigger, zero HTTP 5xx server errors on loaded page assets. |
 
 ---
@@ -114,6 +114,8 @@ flowchart TD
 ## 4. Known Upstream Findings & Accessibility Reality
 
 In strict adherence to professional QA transparency, known upstream platform defects are documented rather than masked:
+
+The current eight states contain 72 serious contrast occurrences and one serious link-in-text occurrence. Another 87 node checks were incomplete. The automated threshold is a regression policy, not a conformance assessment.
 
 ### Upstream Theme Color-Contrast Finding (`DEF-A11Y-001`)
 
@@ -143,29 +145,34 @@ mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="inst
 bash docker/bootstrap-aut.sh
 ```
 
+On Windows use `.\mvnw.cmd` (or `bash mvnw` on Linux) for Maven 3.9.6. Use Git Bash from the project root for bootstrap. The resulting ignored `.qa-db-id` binds data-changing tests to this QA database. The administrator supplied to the test runner must exist in the seed. See [Docker setup](docker/README.md).
+
 ### 5.1 Run Test Suites by Profile
 
 ```powershell
 # 1. Quick Smoke Suite (3 tests, ~10s)
 mvn test -Psmoke
 
-# 2. Dedicated Parallel Storefront UI Suite (41 tests, 2 browsers)
+# 2. Dedicated Parallel Storefront UI Suite (48 tests, two class workers)
 mvn test -Pui
 
-# 3. Full End-to-End Regression Suite (63 tests, ~1.5-2 min)
+# 3. Full End-to-End Regression Suite (75 tests)
 mvn test -Pregression
 
-# 4. API Integration Probing (6 tests, ~12s)
+# 4. API Integration Probing (9 tests)
 mvn test -Papi
 
-# 5. Database Verification Suite (4 tests, ~25s)
+# 5. Database Verification Suite (5 tests)
 mvn test -Pdb
 
-# 6. Accessibility WCAG 2.1 AA Scans (5 tests, ~15s)
+# 6. Accessibility WCAG 2.1 AA Scans (6 tests, eight scans)
 mvn test -Pa11y
 
 # 7. Non-Functional & Responsive SLA Suite (4 tests, ~20s)
 mvn test -Pnfr
+
+# 8. Standard-customer and checkout coverage without administrator credentials
+mvn test -Pcommerce
 ```
 
 ### 5.2 Targeted Test Execution
@@ -243,20 +250,13 @@ Required environment variables or `.env` entries:
 
 ### GitHub Actions CI (`.github/workflows/smoke-gate.yml`)
 
-- Triggered automatically on pushes to `main` and `refactor/**`, and pull requests targeting `main`.
-- Spins up an ephemeral, isolated nopCommerce and MS SQL Docker stack on `ubuntu-latest`.
-- Pre-seeds the database snapshot using `docker/seed/nopcommerce_baseline.bak`.
-- Executes both the **Browser Smoke Suite** and **API Probe Suite**.
-- Runs `python3 scripts/reconcile_rtm.py --verify-only` to validate RTM parity without overwriting committed regression baselines, and uploads Allure + Surefire CI artifacts.
+- Pull requests run 3 smoke, 9 API and 19 authentication/checkout tests plus framework checks. SQL credentials are generated per hosted job. PRs require no admin password.
+- Main runs full regression, with a weekly browser matrix. These are workflow definitions. Check the actual run before claiming CI success.
+- Run `python -B -m unittest discover -s scripts` and `python -B scripts/reconcile_rtm.py --suite regression` after a clean regression. Use `--evidence` for the archived report. Only `--update-baseline` publishes validated full regression evidence and generated documents.
 
-### Local Jenkins CI Pipeline (`jenkins/Jenkinsfile`)
+### Local Jenkins
 
-- Enterprise Declarative Pipeline running on `http://localhost:8080/job/nopCommerce-E2E-Automation-Pipeline/`.
-- Full parameterization support (`SUITE`, `BROWSER`, `HEADLESS`, `THREAD_COUNT`, `ENABLE_TREND_HISTORY`).
-- Automatically injects Jenkins credentials (`nop-admin-email`, `nop-admin-password`, `nop-db-user`, `nop-db-password`).
-- Verifies container health on `http://nopcommerce_web`, sets up Playwright drivers, runs the suite with 2 worker threads, syncs the RTM, and archives Allure trend history.
-
----
+[Setup and prerequisites](jenkins/README.md) cover agent environment, credentials, downstream build verification and disabled dispatch. This integration is optional. The latest audited main run skipped Jenkins because it was unconfigured.
 
 ## 8. Test Reports & Evidence Location
 
@@ -265,7 +265,7 @@ Required environment variables or `.env` entries:
 | **TestNG Full HTML Suite Report** | [evidence/surefire-reports/index.html](evidence/surefire-reports/index.html) | Complete test class breakdown and execution logs. |
 | **TestNG Emailable Report** | [evidence/surefire-reports/emailable-report.html](evidence/surefire-reports/emailable-report.html) | Single-page summary table with timings and statuses. |
 | **Allure HTML Report** | `target/site/allure-maven-plugin/index.html` | Interactive dashboard with step trees, charts, and history. |
-| **Axe Accessibility Scans** | [evidence/a11y/](evidence/a11y/) | Raw JSON violation trees for all 5 scanned pages. |
+| **Axe Accessibility Scans** | [evidence/a11y/](evidence/a11y/) | Raw JSON violation trees for all eight scanned states. |
 | **Requirements Traceability Matrix** | [docs/traceability-matrix.md](docs/traceability-matrix.md) | Granular 1:1 mapping of requirements to test code. |
 | **Test Execution Summary** | [docs/execution-summary.md](docs/execution-summary.md) | Reconciled pass/fail metrics and duration benchmarks. |
 | **Formal QA Sign-Off** | [docs/qa-sign-off.md](docs/qa-sign-off.md) | Verified QA sign-off and risk assessment document. |
@@ -287,7 +287,7 @@ Required environment variables or `.env` entries:
 │   └── tests/          # 11 Test classes across UI, API, DB, Smoke, A11y, and NFR
 ├── src/test/resources/
 │   ├── config/         # config.properties repository defaults
-│   └── suites/         # 7 TestNG XML suite definitions
+│   └── suites/         # 8 TestNG XML suite definitions
 ├── docker/             # Docker Compose, bootstrap script, and database baseline backup
 ├── jenkins/            # Jenkinsfile and declarative pipeline job configurations
 ├── .github/workflows/  # GitHub Actions CI gate definitions
@@ -302,4 +302,4 @@ Required environment variables or `.env` entries:
 
 - **Author & QA Automation Engineer:** Deependra Singh
 - **Target Application:** nopCommerce 4.90.8 (.NET 9 + MS SQL Server)
-- **Status:** **Active / Verified — 63/63 Automated Tests Passing (100% Pass Rate)**
+- **Status:** **Active / Verified — 75/75 automated methods passed in the archived regression**

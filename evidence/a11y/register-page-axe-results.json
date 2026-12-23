@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/register",
-  "timestamp" : "2026-12-12T11:35:42.351Z",
+  "timestamp" : "2026-12-23T19:05:04.159Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -3862,6 +3862,30 @@
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "autocomplete-valid",
+    "description" : "Ensure the autocomplete attribute is correct and suitable for the form field",
+    "help" : "autocomplete attribute must be used correctly",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/autocomplete-valid?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.forms", "wcag21aa", "wcag135", "ACT" ],
+    "nodes" : [ {
+      "html" : "<input type=\"text\" class=\"search-box-text ui-autocomplete-input\" id=\"small-searchterms\" autocomplete=\"off\" name=\"q\" placeholder=\"Search store\" aria-label=\"Search store\">",
+      "target" : [ "#small-searchterms" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "autocomplete-valid",
+        "impact" : "serious",
+        "message" : "the autocomplete attribute is correctly formatted",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
       "none" : [ ],
       "failureSummary" : null
     } ],
@@ -7841,6 +7865,16 @@
     "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/audio-caption?application=PlaywrightJava",
     "impact" : "",
     "tags" : [ "cat.time-and-media", "wcag2a", "wcag121", "section508", "section508.22.a" ],
+    "nodes" : [ ],
+    "url" : null,
+    "createdDate" : null
+  }, {
+    "id" : "avoid-inline-spacing",
+    "description" : "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+    "help" : "Inline text spacing must be adjustable with custom stylesheets",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/avoid-inline-spacing?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
     "nodes" : [ ],
     "url" : null,
     "createdDate" : null

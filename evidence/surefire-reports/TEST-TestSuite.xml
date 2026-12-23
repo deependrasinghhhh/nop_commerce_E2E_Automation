@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="74.561" tests="63" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="178.235" tests="75" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="26"/>
     <property name="sun.cpu.isalist" value="amd64"/>
     <property name="sun.jnu.encoding" value="Cp1252"/>
     <property name="java.class.path" value="/workspace/nopcommerce-qa-java/target/test-classes;/workspace/nopcommerce-qa-java/target/classes;/home/qa-runner/.m2/repository/com/microsoft/playwright/playwright/1.49.0/playwright-1.49.0.jar;/home/qa-runner/.m2/repository/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar;/home/qa-runner/.m2/repository/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar;/home/qa-runner/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar;/home/qa-runner/.m2/repository/com/microsoft/playwright/driver/1.49.0/driver-1.49.0.jar;/home/qa-runner/.m2/repository/com/microsoft/playwright/driver-bundle/1.49.0/driver-bundle-1.49.0.jar;/home/qa-runner/.m2/repository/org/testng/testng/7.10.2/testng-7.10.2.jar;/home/qa-runner/.m2/repository/com/beust/jcommander/1.82/jcommander-1.82.jar;/home/qa-runner/.m2/repository/org/webjars/jquery/3.7.1/jquery-3.7.1.jar;/home/qa-runner/.m2/repository/com/deque/html/axe-core/playwright/4.6.0/playwright-4.6.0.jar;/home/qa-runner/.m2/repository/commons-codec/commons-codec/1.15/commons-codec-1.15.jar;/home/qa-runner/.m2/repository/org/apache/commons/commons-compress/1.22/commons-compress-1.22.jar;/home/qa-runner/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.14.1/jackson-annotations-2.14.1.jar;/home/qa-runner/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar;/home/qa-runner/.m2/repository/com/deque/html/axe-core/dequeutilites/4.6.0/dequeutilites-4.6.0.jar;/home/qa-runner/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.14.1/jackson-databind-2.14.1.jar;/home/qa-runner/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.14.1/jackson-core-2.14.1.jar;/home/qa-runner/.m2/repository/com/microsoft/sqlserver/mssql-jdbc/12.8.1.jre11/mssql-jdbc-12.8.1.jre11.jar;/home/qa-runner/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar;/home/qa-runner/.m2/repository/io/github/cdimascio/dotenv-java/3.0.0/dotenv-java-3.0.0.jar;/home/qa-runner/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar;/home/qa-runner/.m2/repository/org/slf4j/slf4j-simple/2.0.16/slf4j-simple-2.0.16.jar;/home/qa-runner/.m2/repository/io/qameta/allure/allure-testng/2.29.0/allure-testng-2.29.0.jar;/home/qa-runner/.m2/repository/io/qameta/allure/allure-java-commons/2.29.0/allure-java-commons-2.29.0.jar;/home/qa-runner/.m2/repository/io/qameta/allure/allure-model/2.29.0/allure-model-2.29.0.jar;/home/qa-runner/.m2/repository/io/qameta/allure/allure-test-filter/2.29.0/allure-test-filter-2.29.0.jar;"/>
-    <property name="db.failIfUnavailable" value="true"/>
     <property name="java.vm.vendor" value="Oracle Corporation"/>
     <property name="sun.arch.data.model" value="64"/>
     <property name="user.variant" value=""/>
@@ -24,6 +23,7 @@
     <property name="user.home" value="/home/qa-runner"/>
     <property name="user.language" value="en"/>
     <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="threadCount" value="2"/>
     <property name="java.version.date" value="2026-07-21"/>
     <property name="java.home" value="/opt/java/openjdk"/>
     <property name="file.separator" value="\"/>
@@ -32,7 +32,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="/tmp/surefire6322717895285459441/surefirebooter-20261212170433722_3.jar"/>
+    <property name="surefire.real.class.path" value="/tmp/surefire15646577375134442142/surefirebooter-20261224003231061_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="26.0.2+10-55"/>
@@ -51,6 +51,7 @@
     <property name="os.arch" value="amd64"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
+    <property name="headless" value="true"/>
     <property name="native.encoding" value="Cp1252"/>
     <property name="java.library.path" value="[REDACTED]"/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
@@ -61,50 +62,66 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="70.0"/>
   </properties>
-  <testcase name="testAdminPortalEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.136">
-    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.config.ConfigReader - Loaded configuration properties from src/test/resources/config/config.properties
+  <testcase name="testAdminPortalEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.546">
+    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.ThreadCountListener - Overriding TestNG thread-count for 'Storefront UI Tests' from 2 to 2 via -DthreadCount
+[main] INFO com.qa.nopcommerce.config.ConfigReader - Loaded configuration properties from src/test/resources/config/config.properties
 [main] INFO com.qa.nopcommerce.config.ConfigReader - Loaded .env file for local environment overrides
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Starting Test Section: API Endpoint Integration Tests
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminPortalEndpoint [TestCaseID: TC-API-007] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerLoginEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.062">
+  <testcase name="testCartRoute" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.507">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminPortalEndpoint [TestCaseID: TC-API-007] ===
+[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCartRoute [TestCaseID: TC-API-004] ===
+]]></system-err>
+  </testcase>
+  <testcase name="testCustomerInfoRedirect" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.207">
+    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCartRoute [TestCaseID: TC-API-004] ===
+[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerInfoRedirect [TestCaseID: TC-API-006] ===
+]]></system-err>
+  </testcase>
+  <testcase name="testCustomerLoginEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.241">
+    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerInfoRedirect [TestCaseID: TC-API-006] ===
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerLoginEndpoint [TestCaseID: TC-API-003] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerRegisterEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.062">
+  <testcase name="testCustomerRegisterEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.263">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerLoginEndpoint [TestCaseID: TC-API-003] ===
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerRegisterEndpoint [TestCaseID: TC-API-002] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testNonExistentRouteHandling" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.044">
+  <testcase name="testFormTokenIssuance" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.123">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerRegisterEndpoint [TestCaseID: TC-API-002] ===
+[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testFormTokenIssuance [TestCaseID: TC-API-008] ===
+]]></system-err>
+  </testcase>
+  <testcase name="testNonExistentRouteHandling" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.123">
+    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testFormTokenIssuance [TestCaseID: TC-API-008] ===
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testNonExistentRouteHandling [TestCaseID: TC-API-005] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testPostWithoutAntiForgeryTokenRejection" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.023">
+  <testcase name="testPostWithoutAntiForgeryTokenRejection" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.073">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testNonExistentRouteHandling [TestCaseID: TC-API-005] ===
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testPostWithoutAntiForgeryTokenRejection [TestCaseID: TC-API-009] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testStorefrontRootEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.087">
+  <testcase name="testStorefrontRootEndpoint" classname="com.qa.nopcommerce.tests.api.ApiEndpointTest" time="0.299">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testPostWithoutAntiForgeryTokenRejection [TestCaseID: TC-API-009] ===
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testStorefrontRootEndpoint [TestCaseID: TC-API-001] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminLoginPageRendering" classname="com.qa.nopcommerce.tests.smoke.SmokeTest" time="0.891">
+  <testcase name="testAdminLoginPageRendering" classname="com.qa.nopcommerce.tests.smoke.SmokeTest" time="0.788">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testStorefrontRootEndpoint [TestCaseID: TC-API-001] ===
-[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: API Endpoint Integration Tests. Passed: 6, Failed: 0, Skipped: 0
+[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: API Endpoint Integration Tests. Passed: 9, Failed: 0, Skipped: 0
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Starting Test Section: Storefront Smoke Gate Tests
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
-[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
 [main] INFO com.qa.nopcommerce.tests.smoke.SmokeTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminLoginPageRendering [TestCaseID: TC-ADM-002] ===
 [main] INFO com.qa.nopcommerce.tests.smoke.SmokeTest - Navigating to: http://127.0.0.1:5000/Admin
 ]]></system-err>
   </testcase>
-  <testcase name="testHomePageTitleAndHeaderRendering" classname="com.qa.nopcommerce.tests.smoke.SmokeTest" time="0.369">
+  <testcase name="testHomePageTitleAndHeaderRendering" classname="com.qa.nopcommerce.tests.smoke.SmokeTest" time="0.748">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminLoginPageRendering [TestCaseID: TC-ADM-002] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.smoke.SmokeTest - Initialized test session – browser=chromium, headless=true, thread=main
@@ -112,7 +129,7 @@
 [main] INFO com.qa.nopcommerce.tests.smoke.SmokeTest - Navigating to: http://127.0.0.1:5000/
 ]]></system-err>
   </testcase>
-  <testcase name="testStorefrontSearchBoxInput" classname="com.qa.nopcommerce.tests.smoke.SmokeTest" time="0.794">
+  <testcase name="testStorefrontSearchBoxInput" classname="com.qa.nopcommerce.tests.smoke.SmokeTest" time="1.617">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testHomePageTitleAndHeaderRendering [TestCaseID: TC-CAT-001] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.smoke.SmokeTest - Initialized test session – browser=chromium, headless=true, thread=main
@@ -120,103 +137,126 @@
 [main] INFO com.qa.nopcommerce.tests.smoke.SmokeTest - Navigating to: http://127.0.0.1:5000/
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerLoginBlankEmail" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.4">
+  <testcase name="testCustomerLoginBlankEmail" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.865">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testStorefrontSearchBoxInput [TestCaseID: TC-CAT-011] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Storefront Smoke Gate Tests. Passed: 3, Failed: 0, Skipped: 0
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Starting Test Section: Storefront UI Tests
+[TestNG-test-Storefront UI Tests-1] INFO com.zaxxer.hikari.HikariDataSource - nopCommerce-HikariPool - Starting...
+[TestNG-test-Storefront UI Tests-1] INFO com.zaxxer.hikari.pool.HikariPool - nopCommerce-HikariPool - Added connection ConnectionID:1 ClientConnectionId: d58cf35a-4ae8-41b7-813b-47306923a74d
+[TestNG-test-Storefront UI Tests-1] INFO com.zaxxer.hikari.HikariDataSource - nopCommerce-HikariPool - Start completed.
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Initialized HikariCP connection pool for jdbc:sqlserver://127.0.0.1:1433;databaseName=nopcommerce_db;encrypt=false;trustServerCertificate=true;loginTimeout=3;
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerLoginBlankEmail [TestCaseID: TC-AUTH-012] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/login
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCategoryNavigation [TestCaseID: TC-CAT-002] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/computers
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/desktops
-]]></system-err>
-  </testcase>
-  <testcase name="testCustomerLoginInvalidPassword" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.758">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductSorting [TestCaseID: TC-CAT-016] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-1] INFO com.zaxxer.hikari.HikariDataSource - nopCommerce-HikariPool - Starting...
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testSearchWithNonExistentKeyword [TestCaseID: TC-CAT-013] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/
-[TestNG-test-Storefront UI Tests-1] INFO com.zaxxer.hikari.pool.HikariPool - nopCommerce-HikariPool - Added connection ConnectionID:1 ClientConnectionId: 6365e61a-2a6f-4e87-828b-58ea9ea352a5
-[TestNG-test-Storefront UI Tests-1] INFO com.zaxxer.hikari.HikariDataSource - nopCommerce-HikariPool - Start completed.
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Initialized HikariCP connection pool for jdbc:sqlserver://127.0.0.1:1433;databaseName=nopcommerce_db;encrypt=false;trustServerCertificate=true;loginTimeout=3;
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_f6c6a88eb9094c219a678e819785f8d4@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerLoginValidCredentials" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.281">
+  <testcase name="testCustomerLoginInvalidPassword" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="1.0">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductImageGalleryDisplay [TestCaseID: TC-CAT-010] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testProductSorting [TestCaseID: TC-CAT-016] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/desktops
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_1963276f562a40c3a7e598f3626e875f@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testCustomerLoginValidCredentials" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.382">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testShortSearchTermNotice [TestCaseID: TC-CAT-014] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testTopMenuCategoriesRendering [TestCaseID: TC-CAT-003] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_ccd94792703b450fa5a83e51f6f28c85@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerLogout" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="1.296">
+  <testcase name="testCustomerLogout" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.236">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testTopMenuCategoriesRendering [TestCaseID: TC-CAT-003] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-]]></system-err>
-  </testcase>
-  <testcase name="testRegistrationDuplicateEmailRejected" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="2.618">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerLogout [TestCaseID: TC-AUTH-013] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegistrationDuplicateEmailRejected [TestCaseID: TC-AUTH-006] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/customer/info
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAddProductToCart [TestCaseID: TC-CART-001] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_451d386629aa4ee8903e68b48490d8fd@example.com'
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_2207d50fdeba475c963cdc4b1ba1236e@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testRegistrationMalformedEmailValidation" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.501">
+  <testcase name="testPasswordBelowMinimum" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="1.267">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerLogout [TestCaseID: TC-AUTH-013] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testPasswordBelowMinimum [TestCaseID: TC-AUTH-007] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testRegistrationDuplicateEmailRejected" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="1.453">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAddProductToCart [TestCaseID: TC-CART-001] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAddProductToWishlistAndVerifyCounter [TestCaseID: TC-CART-009] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/wishlist
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_4115c7fc0b25419ca314e2800d2acfc0@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testRegistrationMandatoryFieldValidation" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.496">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationMalformedEmailValidation [TestCaseID: TC-AUTH-005] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
+  <testcase name="testRegistrationMalformedEmailValidation" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="1.012">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationDuplicateEmailRejected [TestCaseID: TC-AUTH-006] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/wishlist
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegistrationMalformedEmailValidation [TestCaseID: TC-AUTH-005] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/wishlist
+]]></system-err>
+  </testcase>
+  <testcase name="testRegistrationMandatoryFieldValidation" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.47">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAddProductToWishlistAndVerifyCounter [TestCaseID: TC-CART-009] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegistrationMandatoryFieldValidation [TestCaseID: TC-AUTH-002] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testApplyInvalidCouponCode [TestCaseID: TC-CART-015] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
 ]]></system-err>
   </testcase>
-  <testcase name="testRegistrationPasswordMismatch" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="1.029">
+  <testcase name="testRegistrationPasswordMismatch" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.83">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationMandatoryFieldValidation [TestCaseID: TC-AUTH-002] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegistrationPasswordMismatch [TestCaseID: TC-AUTH-008] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/wishlist
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/wishlist
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
 ]]></system-err>
   </testcase>
-  <testcase name="testValidCustomerRegistration" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.824">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAddProductToWishlistAndVerifyCounter [TestCaseID: TC-CART-009] ===
+  <testcase name="testUnregisteredLogin" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.982">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationPasswordMismatch [TestCaseID: TC-AUTH-008] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testUnregisteredLogin [TestCaseID: TC-AUTH-010] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/login
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testValidCustomerRegistration" classname="com.qa.nopcommerce.tests.ui.AuthTest" time="0.397">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testApplyInvalidCouponCode [TestCaseID: TC-CART-015] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testApplyInvalidCouponCode [TestCaseID: TC-CART-015] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_002e7af7f54f4d3d8ba4a78558b138aa@example.com'
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testApplyValidCouponCode [TestCaseID: TC-CART-012] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_b609dd6cac644cc5a482a3785f78e7be@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testCategoryNavigation" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.108">
+  <testcase name="testCategoryNavigation" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="1.426">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerLoginBlankEmail [TestCaseID: TC-AUTH-012] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
@@ -224,15 +264,16 @@
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
 ]]></system-err>
   </testcase>
-  <testcase name="testProductDetailsRendering" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.592">
+  <testcase name="testProductDetailsRendering" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.893">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCategoryNavigation [TestCaseID: TC-CAT-002] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testProductDetailsRendering [TestCaseID: TC-CAT-009] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/login
 ]]></system-err>
   </testcase>
-  <testcase name="testProductImageGalleryDisplay" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.516">
+  <testcase name="testProductImageGalleryDisplay" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.713">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductDetailsRendering [TestCaseID: TC-CAT-009] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
@@ -240,78 +281,79 @@
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
 ]]></system-err>
   </testcase>
-  <testcase name="testProductSorting" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.837">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductImageGalleryDisplay [TestCaseID: TC-CAT-010] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/login
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testProductSorting [TestCaseID: TC-CAT-016] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/desktops
-]]></system-err>
-  </testcase>
-  <testcase name="testSearchWithNonExistentKeyword" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.129">
+  <testcase name="testProductSorting" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.725">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerLoginInvalidPassword [TestCaseID: TC-AUTH-011] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerLoginValidCredentials [TestCaseID: TC-AUTH-009] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+]]></system-err>
+  </testcase>
+  <testcase name="testSearchWithNonExistentKeyword" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="1.461">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductSorting [TestCaseID: TC-CAT-016] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testSearchWithNonExistentKeyword [TestCaseID: TC-CAT-013] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/login
 ]]></system-err>
   </testcase>
-  <testcase name="testShortSearchTermNotice" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.364">
+  <testcase name="testShortSearchTermNotice" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.667">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testSearchWithNonExistentKeyword [TestCaseID: TC-CAT-013] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testShortSearchTermNotice [TestCaseID: TC-CAT-014] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CatalogTest - Navigating to: http://127.0.0.1:5000/search?q=a
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/customer/info
 ]]></system-err>
   </testcase>
-  <testcase name="testTopMenuCategoriesRendering" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.227">
+  <testcase name="testTopMenuCategoriesRendering" classname="com.qa.nopcommerce.tests.ui.CatalogTest" time="0.264">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerLoginValidCredentials [TestCaseID: TC-AUTH-009] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerLogout [TestCaseID: TC-AUTH-013] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/login
-]]></system-err>
-  </testcase>
-  <testcase name="testAddProductToCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.124">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationDuplicateEmailRejected [TestCaseID: TC-AUTH-006] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegistrationMalformedEmailValidation [TestCaseID: TC-AUTH-005] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
 ]]></system-err>
   </testcase>
-  <testcase name="testAddProductToWishlistAndVerifyCounter" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.178">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationPasswordMismatch [TestCaseID: TC-AUTH-008] ===
+  <testcase name="testAddProductToCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.897">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testPasswordBelowMinimum [TestCaseID: TC-AUTH-007] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegistrationDuplicateEmailRejected [TestCaseID: TC-AUTH-006] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
+]]></system-err>
+  </testcase>
+  <testcase name="testAddProductToWishlistAndVerifyCounter" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.067">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegistrationMalformedEmailValidation [TestCaseID: TC-AUTH-005] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+]]></system-err>
+  </testcase>
+  <testcase name="testApplyInvalidCouponCode" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.063">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testUnregisteredLogin [TestCaseID: TC-AUTH-010] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testValidCustomerRegistration [TestCaseID: TC-AUTH-001] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AuthTest - Navigating to: http://127.0.0.1:5000/register
 ]]></system-err>
   </testcase>
-  <testcase name="testApplyInvalidCouponCode" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.745">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testValidCustomerRegistration [TestCaseID: TC-AUTH-001] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-1
+  <testcase name="testApplyValidCouponCode" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.981">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutBillingAddressForm [TestCaseID: TC-CHK-002] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutBillingAddressForm [TestCaseID: TC-CHK-002] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutInitiation [TestCaseID: TC-CHK-001] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
 ]]></system-err>
   </testcase>
-  <testcase name="testApplyValidCouponCode" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.05">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutPaymentMethodOptions [TestCaseID: TC-CHK-008] ===
+  <testcase name="testConfiguredComputer" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.231">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutInitiation [TestCaseID: TC-CHK-001] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testGuestOrderConfirmationAndCompletion [TestCaseID: TC-CHK-010] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutPaymentMethodOptions [TestCaseID: TC-CHK-008] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.database.DatabaseManager - Cleaned up 1 isolated Discount row(s) with couponCode 'QAE2E_56CF56'
 ]]></system-err>
   </testcase>
-  <testcase name="testMoveItemFromWishlistToShoppingCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="3.132">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testApplyValidCouponCode [TestCaseID: TC-CART-012] ===
+  <testcase name="testMoveItemFromWishlistToShoppingCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="4.329">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testConfiguredComputer [TestCaseID: TC-CART-002] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testMoveItemFromWishlistToShoppingCart [TestCaseID: TC-CART-011] ===
@@ -323,217 +365,269 @@
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
 ]]></system-err>
   </testcase>
-  <testcase name="testRemoveItemFromCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.457">
+  <testcase name="testRemoveItemFromCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.265">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutPaymentMethodOptions [TestCaseID: TC-CHK-008] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCompletedOrderDetails [TestCaseID: TC-CHK-012] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testUpdateCartItemQuantity" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.97">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCompletedOrderDetails [TestCaseID: TC-CHK-012] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testGroundShipping [TestCaseID: TC-CHK-006] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testViewShoppingCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="3.242">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testUpdateCartItemQuantity [TestCaseID: TC-CART-006] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testViewShoppingCart [TestCaseID: TC-CART-004] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testBillingAdvancesToShipping" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="4.032">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testValidCustomerRegistration [TestCaseID: TC-AUTH-001] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/Admin/Discount/Create
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testBillingAdvancesToShipping [TestCaseID: TC-CHK-003] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'qa_checkout_8baf79fe8508453b847b72b6beba3c45@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testCheckoutBillingAddressForm" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="5.777">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testBillingAdvancesToShipping [TestCaseID: TC-CHK-003] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutBillingAddressForm [TestCaseID: TC-CHK-002] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testCheckoutInitiation" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="3.793">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testApplyValidCouponCode [TestCaseID: TC-CART-012] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testConfiguredComputer [TestCaseID: TC-CART-002] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+]]></system-err>
+  </testcase>
+  <testcase name="testCheckoutPaymentMethodOptions" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="0.893">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testMoveItemFromWishlistToShoppingCart [TestCaseID: TC-CART-011] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRemoveItemFromCart [TestCaseID: TC-CART-007] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'qa_checkout_467545a9184145c6afd8eca64db3cbd8@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testUpdateCartItemQuantity" classname="com.qa.nopcommerce.tests.ui.CartTest" time="1.143">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerAddressCreateEditAndDelete [TestCaseID: TC-CUST-002] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerInfoPageRendering [TestCaseID: TC-CUST-001] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/customer/info
-]]></system-err>
-  </testcase>
-  <testcase name="testViewShoppingCart" classname="com.qa.nopcommerce.tests.ui.CartTest" time="0.089">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerOrdersPage [TestCaseID: TC-CUST-004] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testDeleteCustomerAddressFromAddressBook [TestCaseID: TC-CUST-003] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
-]]></system-err>
-  </testcase>
-  <testcase name="testCheckoutBillingAddressForm" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="2.805">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testApplyInvalidCouponCode [TestCaseID: TC-CART-015] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testApplyValidCouponCode [TestCaseID: TC-CART-012] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/Admin
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/Admin/Discount/Create
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-]]></system-err>
-  </testcase>
-  <testcase name="testCheckoutInitiation" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="2.007">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutBillingAddressForm [TestCaseID: TC-CHK-002] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutInitiation [TestCaseID: TC-CHK-001] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-]]></system-err>
-  </testcase>
-  <testcase name="testCheckoutPaymentMethodOptions" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="4.411">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutInitiation [TestCaseID: TC-CHK-001] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutPaymentMethodOptions [TestCaseID: TC-CHK-008] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'qa_checkout_4b33c8e4ddd14a3ea400fbe3bc829ba7@example.com'
-]]></system-err>
-  </testcase>
-  <testcase name="testGuestOrderConfirmationAndCompletion" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="0.616">
+  <testcase name="testCompletedOrderDetails" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="5.385">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRemoveItemFromCart [TestCaseID: TC-CART-007] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testUpdateCartItemQuantity [TestCaseID: TC-CART-006] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=3) for 'qa_checkout_db595cdf30ca46b1b85bea691f573d26@example.com'
-]]></system-err>
-  </testcase>
-  <testcase name="testCustomerAddressCreateEditAndDelete" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="2.488">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testGuestOrderConfirmationAndCompletion [TestCaseID: TC-CHK-010] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerAddressCreateEditAndDelete [TestCaseID: TC-CUST-002] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/customer/addresses
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_addr_5f8a0ecc85c346a38d7f57efbef7bf00@example.com'
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=3) for 'qa_checkout_c645ca9cb8a4447495b2b4b84d3fe8be@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerInfoPageRendering" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="0.571">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testUpdateCartItemQuantity [TestCaseID: TC-CART-006] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testViewShoppingCart [TestCaseID: TC-CART-004] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/apple-icam
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_profile_2d94dbfb42d341f48df7c2448f67b327@example.com'
-]]></system-err>
-  </testcase>
-  <testcase name="testCustomerOrdersPage" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="1.332">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerInfoPageRendering [TestCaseID: TC-CUST-001] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerOrdersPage [TestCaseID: TC-CUST-004] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CartTest - Navigating to: http://127.0.0.1:5000/cart
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/order/history
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_orders_f950f9dc143c4763ab94dba3c35e1423@example.com'
-]]></system-err>
-  </testcase>
-  <testcase name="testDeleteCustomerAddressFromAddressBook" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="1.026">
+  <testcase name="testGroundShipping" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="4.06">
     <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testViewShoppingCart [TestCaseID: TC-CART-004] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-2
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/customer/addresses
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminCatalogCategoriesPage [TestCaseID: TC-ADM-006] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_deladdr_002961928dab48158c17eb777976ea2d@example.com'
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'qa_checkout_a45b437de75d4365a0515b595dfc5a51@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testProductReviewBlockedForUnauthenticatedGuest" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="0.733">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testDeleteCustomerAddressFromAddressBook [TestCaseID: TC-CUST-003] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Category/List
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testProductReviewBlockedForUnauthenticatedGuest [TestCaseID: TC-CUST-006] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
-]]></system-err>
-  </testcase>
-  <testcase name="testSubmitProductReviewAsRegisteredUser" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="2.989">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminCatalogCategoriesPage [TestCaseID: TC-ADM-006] ===
+  <testcase name="testGuestOrderConfirmationAndCompletion" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="0.5">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerAddressCreateEditAndDelete [TestCaseID: TC-CUST-002] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testSubmitProductReviewAsRegisteredUser [TestCaseID: TC-CUST-005] ===
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminCatalogProductsPage [TestCaseID: TC-ADM-004] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Product/List
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Cleaned up 1 isolated ProductReview row(s) with title 'QA Verified Review 086406'
-[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_reviewer_1a355747b6154e41a8ccb6d63290062a@example.com'
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerInfoPageRendering [TestCaseID: TC-CUST-001] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=3) for 'qa_checkout_86c0a40fd7bc4271ab92326ab6eb37e3@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminCatalogCategoriesPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="0.763">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductReviewBlockedForUnauthenticatedGuest [TestCaseID: TC-CUST-006] ===
+  <testcase name="testRegisteredCheckoutUsesSavedAddress" classname="com.qa.nopcommerce.tests.ui.CheckoutTest" time="4.45">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerInfoPageRendering [TestCaseID: TC-CUST-001] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerOrdersPage [TestCaseID: TC-CUST-004] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'nop_qa_c13eedefc6424eef81f9258160b524c0@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testCustomerAddressCreateEditAndDelete" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="5.236">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testGroundShipping [TestCaseID: TC-CHK-006] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testGuestOrderConfirmationAndCompletion [TestCaseID: TC-CHK-010] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerAddressCreateEditAndDelete [TestCaseID: TC-CUST-002] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/customer/addresses
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_64dce5fe67a54bed9e0865de6917662a@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminCatalogProductsPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="3.303">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testSubmitProductReviewAsRegisteredUser [TestCaseID: TC-CUST-005] ===
+  <testcase name="testCustomerInfoPageRendering" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="1.705">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testGuestOrderConfirmationAndCompletion [TestCaseID: TC-CHK-010] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testRegisteredCheckoutUsesSavedAddress [TestCaseID: TC-CHK-011] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/customer/info
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.CheckoutTest - Navigating to: http://127.0.0.1:5000/customer/addresses
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_2b5438002b684ce5b0b3ca86e20276bd@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testCustomerOrdersPage" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="3.499">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegisteredCheckoutUsesSavedAddress [TestCaseID: TC-CHK-011] ===
 [TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminCatalogCategoriesPage [TestCaseID: TC-ADM-006] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/order/history
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Category/List
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=3) for 'nop_qa_677223d09db84f5c91efe9356fc6fcd3@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminCustomersPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.344">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminCatalogProductsPage [TestCaseID: TC-ADM-004] ===
+  <testcase name="testDeleteCustomerAddressFromAddressBook" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="0.925">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminCatalogProductsPage [TestCaseID: TC-ADM-004] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminCustomersPage [TestCaseID: TC-ADM-007] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_90fa7b2865cf4cdf92736f40438f133c@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testProductReviewBlockedForUnauthenticatedGuest" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="1.472">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testDeleteCustomerAddressFromAddressBook [TestCaseID: TC-CUST-003] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminCustomersPage [TestCaseID: TC-ADM-007] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Customer/List
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testProductReviewBlockedForUnauthenticatedGuest [TestCaseID: TC-CUST-006] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Customer/List
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminDashboardElements" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.096">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminCustomersPage [TestCaseID: TC-ADM-007] ===
+  <testcase name="testSubmitProductReviewAsRegisteredUser" classname="com.qa.nopcommerce.tests.ui.CustomerAccountTest" time="0.221">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminDashboardElements [TestCaseID: TC-ADM-003] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminLoginInvalidPassword [TestCaseID: TC-ADM-008] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_8c162c56cbf54f8881af5bec10d84bd5@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testAdminCatalogCategoriesPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="3.785">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerOrdersPage [TestCaseID: TC-CUST-004] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminDashboardElements [TestCaseID: TC-ADM-003] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminLoginInvalidPassword" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="0.658">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminDashboardElements [TestCaseID: TC-ADM-003] ===
+  <testcase name="testAdminCatalogProductsPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="6.303">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminCatalogCategoriesPage [TestCaseID: TC-ADM-006] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testDeleteCustomerAddressFromAddressBook [TestCaseID: TC-CUST-003] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminCatalogProductsPage [TestCaseID: TC-ADM-004] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Product/List
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/customer/addresses
+]]></system-err>
+  </testcase>
+  <testcase name="testAdminCustomersPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.701">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testProductReviewBlockedForUnauthenticatedGuest [TestCaseID: TC-CUST-006] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminLoginInvalidPassword [TestCaseID: TC-ADM-008] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testSubmitProductReviewAsRegisteredUser [TestCaseID: TC-CUST-005] ===
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/register
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminLoginValidCredentials" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.039">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminLoginInvalidPassword [TestCaseID: TC-ADM-008] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminLoginValidCredentials [TestCaseID: TC-ADM-001] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+  <testcase name="testAdminDashboardElements" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="3.078">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminCustomersPage [TestCaseID: TC-ADM-007] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminDashboardElements [TestCaseID: TC-ADM-003] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.CustomerAccountTest - Navigating to: http://127.0.0.1:5000/build-your-own-computer
 ]]></system-err>
   </testcase>
-  <testcase name="testAdminSalesOrdersPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.575">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminLoginValidCredentials [TestCaseID: TC-ADM-001] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-2
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminSalesOrdersPage [TestCaseID: TC-ADM-005] ===
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
-[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Order/List
-]]></system-err>
-  </testcase>
-  <testcase name="testCartPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.067">
-    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminSalesOrdersPage [TestCaseID: TC-ADM-005] ===
+  <testcase name="testAdminLoginInvalidPassword" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.023">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testSubmitProductReviewAsRegisteredUser [TestCaseID: TC-CUST-005] ===
 [TestNG-test-Storefront UI Tests-2] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-2
-[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Storefront UI Tests. Passed: 41, Failed: 0, Skipped: 0
+]]></system-err>
+  </testcase>
+  <testcase name="testAdminLoginValidCredentials" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="1.896">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminLoginInvalidPassword [TestCaseID: TC-ADM-008] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminLoginValidCredentials [TestCaseID: TC-ADM-001] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+]]></system-err>
+  </testcase>
+  <testcase name="testAdminSalesOrdersPage" classname="com.qa.nopcommerce.tests.ui.AdminTest" time="11.655">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminLoginValidCredentials [TestCaseID: TC-ADM-001] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Initialized test session – browser=chromium, headless=true, thread=TestNG-test-Storefront UI Tests-1
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAdminSalesOrdersPage [TestCaseID: TC-ADM-005] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/cart
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.tests.ui.AdminTest - Navigating to: http://127.0.0.1:5000/Admin/Order/List
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=3) for 'qa_checkout_c2149b998b4348a0bfcfe4e7d13ca83d@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testCartPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="5.915">
+    <system-err><![CDATA[[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAdminSalesOrdersPage [TestCaseID: TC-ADM-005] ===
+[TestNG-test-Storefront UI Tests-1] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread TestNG-test-Storefront UI Tests-1
+[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Storefront UI Tests. Passed: 48, Failed: 0, Skipped: 0
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Starting Test Section: Accessibility Compliance Tests
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
-[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCartPageAccessibility [TestCaseID: TC-A11Y-004] ===
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Navigating to: http://127.0.0.1:5000/apple-icam
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Saved accessibility scan results to target\a11y-reports\product-page-axe-results.json
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 2
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Navigating to: http://127.0.0.1:5000/cart
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Saved accessibility scan results to target\a11y-reports\cart-page-axe-results.json
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Navigating to: http://127.0.0.1:5000/cart
 ]]></system-err>
   </testcase>
-  <testcase name="testCategoryPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.184">
+  <testcase name="testCategoryPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.656">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCartPageAccessibility [TestCaseID: TC-A11Y-004] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Initialized test session – browser=chromium, headless=true, thread=main
@@ -543,8 +637,22 @@
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
 ]]></system-err>
   </testcase>
-  <testcase name="testHomePageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.135">
+  <testcase name="testCheckoutAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="5.991">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCategoryPageAccessibility [TestCaseID: TC-A11Y-005] ===
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Initialized test session – browser=chromium, headless=true, thread=main
+[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCheckoutAccessibility [TestCaseID: TC-A11Y-006] ===
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Navigating to: http://127.0.0.1:5000/cart
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Saved accessibility scan results to target\a11y-reports\checkout-billing-axe-results.json
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Saved accessibility scan results to target\a11y-reports\checkout-payment-axe-results.json
+[main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
+[main] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'qa_checkout_a671c1e5b80d437c9a4a4389e4ce1d1b@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testHomePageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.561">
+    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCheckoutAccessibility [TestCaseID: TC-A11Y-006] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testHomePageAccessibility [TestCaseID: TC-A11Y-001] ===
@@ -553,7 +661,7 @@
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
 ]]></system-err>
   </testcase>
-  <testcase name="testLoginPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="0.804">
+  <testcase name="testLoginPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.072">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testHomePageAccessibility [TestCaseID: TC-A11Y-001] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Initialized test session – browser=chromium, headless=true, thread=main
@@ -563,7 +671,7 @@
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
 ]]></system-err>
   </testcase>
-  <testcase name="testRegisterPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="0.731">
+  <testcase name="testRegisterPageAccessibility" classname="com.qa.nopcommerce.tests.a11y.AccessibilityTest" time="1.451">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testLoginPageAccessibility [TestCaseID: TC-A11Y-003] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Initialized test session – browser=chromium, headless=true, thread=main
@@ -573,45 +681,69 @@
 [main] INFO com.qa.nopcommerce.tests.a11y.AccessibilityTest - Total WCAG violations detected: 1
 ]]></system-err>
   </testcase>
-  <testcase name="testCartItemPersistenceInDatabase" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="1.808">
+  <testcase name="testAddressPersistence" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="2.106">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testRegisterPageAccessibility [TestCaseID: TC-A11Y-002] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread main
-[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Accessibility Compliance Tests. Passed: 5, Failed: 0, Skipped: 0
+[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Accessibility Compliance Tests. Passed: 6, Failed: 0, Skipped: 0
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Starting Test Section: Database Persistence Verification Tests
-[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCartItemPersistenceInDatabase [TestCaseID: TC-DB-003] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
-[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
-[main] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'qa_db_cart_1aee79daabea4e049dc00cd759c9ab0f@example.com'
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Initialized test session – browser=chromium, headless=true, thread=main
+[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testAddressPersistence [TestCaseID: TC-DB-005] ===
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/register
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/customer/addresses
+[main] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=1) for 'nop_qa_05a23cf93d344912b4469ba019725c74@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testCustomerRecordPersistenceInDatabase" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="0.007">
+  <testcase name="testCartItemPersistenceInDatabase" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="2.162">
+    <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testAddressPersistence [TestCaseID: TC-DB-005] ===
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Initialized test session – browser=chromium, headless=true, thread=main
+[main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCartItemPersistenceInDatabase [TestCaseID: TC-DB-003] ===
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/register
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/apple-icam
+[main] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_68eabe21dc144aeb8e6d37029489c2b0@example.com'
+]]></system-err>
+  </testcase>
+  <testcase name="testCustomerRecordPersistenceInDatabase" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="1.563">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCartItemPersistenceInDatabase [TestCaseID: TC-DB-003] ===
-[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread main
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testCustomerRecordPersistenceInDatabase [TestCaseID: TC-DB-001] ===
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/register
+[main] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=0) for 'nop_qa_3461c208da6d43afa06425f25de4f4ed@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testDatabaseConnectionHealth" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="0.003">
+  <testcase name="testDatabaseConnectionHealth" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="0.012">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testCustomerRecordPersistenceInDatabase [TestCaseID: TC-DB-001] ===
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testDatabaseConnectionHealth [TestCaseID: TC-DB-004] ===
 ]]></system-err>
   </testcase>
-  <testcase name="testOrderRecordPersistenceInDatabase" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="0.004">
+  <testcase name="testOrderRecordPersistenceInDatabase" classname="com.qa.nopcommerce.tests.db.DatabaseVerificationTest" time="6.292">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testDatabaseConnectionHealth [TestCaseID: TC-DB-004] ===
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testOrderRecordPersistenceInDatabase [TestCaseID: TC-DB-002] ===
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/apple-macbook-pro
+[main] INFO com.qa.nopcommerce.tests.db.DatabaseVerificationTest - Navigating to: http://127.0.0.1:5000/cart
+[main] INFO com.qa.nopcommerce.database.DatabaseManager - Deleted 1 isolated customer record(s) (orphanAddressesChecked=3) for 'qa_checkout_81444ee5fbb84e9dbefd1f69bb5d4d99@example.com'
 ]]></system-err>
   </testcase>
-  <testcase name="testMobileNavigationMenuTrigger" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="0.591">
+  <testcase name="testMobileNavigationMenuTrigger" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="1.767">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testOrderRecordPersistenceInDatabase [TestCaseID: TC-DB-002] ===
-[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Database Persistence Verification Tests. Passed: 4, Failed: 0, Skipped: 0
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Playwright session shut down for thread main
+[main] INFO com.qa.nopcommerce.listeners.TestListener - Finished Test Suite: Database Persistence Verification Tests. Passed: 5, Failed: 0, Skipped: 0
 [main] INFO com.qa.nopcommerce.listeners.TestListener - Starting Test Section: Non-Functional Responsive and SLA Tests
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
-[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --no-sandbox, --disable-gpu, --disable-extensions, --window-size=1920,1080])
+[main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Launching Chromium (channel=default, headless=true, args=[--disable-dev-shm-usage, --disable-gpu, --disable-extensions, --window-size=1920,1080])
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testMobileNavigationMenuTrigger [TestCaseID: TC-NFR-002] ===
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Navigating to: http://127.0.0.1:5000/
 ]]></system-err>
   </testcase>
-  <testcase name="testNo500InternalServerErrorsOnAssets" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="0.532">
+  <testcase name="testNo500InternalServerErrorsOnAssets" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="1.202">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testMobileNavigationMenuTrigger [TestCaseID: TC-NFR-002] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Initialized test session – browser=chromium, headless=true, thread=main
@@ -619,16 +751,16 @@
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Navigating to: http://127.0.0.1:5000/
 ]]></system-err>
   </testcase>
-  <testcase name="testPageLoadPerformanceSla" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="0.552">
+  <testcase name="testPageLoadPerformanceSla" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="0.929">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testNo500InternalServerErrorsOnAssets [TestCaseID: TC-NFR-004] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Initialized test session – browser=chromium, headless=true, thread=main
 [main] INFO com.qa.nopcommerce.listeners.TestListener - === STARTING TEST: testPageLoadPerformanceSla [TestCaseID: TC-NFR-003] ===
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Navigating to: http://127.0.0.1:5000/
-[main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Homepage full load took 548 ms
+[main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Homepage full load took 917 ms
 ]]></system-err>
   </testcase>
-  <testcase name="testResponsiveViewportLayout" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="1.028">
+  <testcase name="testResponsiveViewportLayout" classname="com.qa.nopcommerce.tests.nfr.NonFunctionalTest" time="1.7">
     <system-err><![CDATA[[main] INFO com.qa.nopcommerce.listeners.TestListener - === TEST PASSED: testPageLoadPerformanceSla [TestCaseID: TC-NFR-003] ===
 [main] INFO com.qa.nopcommerce.factory.PlaywrightFactory - Initializing Playwright session: browser=chromium, headless=true, ignoreHttpsErrors=false, thread=main
 [main] INFO com.qa.nopcommerce.tests.nfr.NonFunctionalTest - Initialized test session – browser=chromium, headless=true, thread=main

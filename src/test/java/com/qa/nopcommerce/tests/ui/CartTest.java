@@ -19,7 +19,6 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
-import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Epic("Storefront Core")
@@ -41,6 +40,28 @@ public class CartTest extends BaseTest {
 
             Assert.assertTrue(productPage.getNotificationText().contains("The product has been added to your shopping cart"),
                     "Expected add to cart notification banner");
+        }, () -> {
+            navigateTo("/cart");
+            new CartPage(getPage()).clearCart();
+        });
+    }
+
+    @Test(groups = {"ui", "cart"})
+    @TestCase(value = "TC-CART-002", requirementId = "REQ-CART-001")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testConfiguredComputer() {
+        runWithCleanup("configured computer", () -> {
+            navigateTo("/build-your-own-computer");
+            getPage().locator("#product_attribute_2").selectOption("3");
+            getPage().locator("#product_attribute_3_6").check();
+            ProductDetailsPage product = new ProductDetailsPage(getPage());
+            product.clickAddToCart();
+            Assert.assertTrue(product.getNotificationText().contains("added to your shopping cart"));
+            navigateTo("/cart");
+            var row = getPage().locator("table.cart tbody tr");
+            PlaywrightAssertions.assertThat(row).containsText("Build your own computer");
+            PlaywrightAssertions.assertThat(row).containsText("RAM: 2 GB");
+            PlaywrightAssertions.assertThat(row).containsText("HDD: 320 GB");
         }, () -> {
             navigateTo("/cart");
             new CartPage(getPage()).clearCart();
@@ -193,7 +214,7 @@ public class CartTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Verify provisioning an isolated discount coupon and applying it to the cart reduces the order total")
     public void testApplyValidCouponCode() {
-        String isolatedCouponCode = "QAE2E_" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+        String isolatedCouponCode = DatabaseManager.newCoupon();
         String discountName = "QA_Automated_Discount_" + isolatedCouponCode;
 
         runWithCleanup("isolated coupon test " + isolatedCouponCode, () -> {
@@ -229,7 +250,7 @@ public class CartTest extends BaseTest {
                     "Expected coupon applied message");
             Assert.assertTrue(cartPage.isDiscountApplied(), "Expected discount row summary to be visible");
             BigDecimal totalAfterCoupon = cartPage.getOrderTotalAmount();
-            Assert.assertTrue(totalAfterCoupon.compareTo(totalBeforeCoupon) < 0,
+            Assert.assertEquals(totalAfterCoupon.compareTo(totalBeforeCoupon.multiply(new BigDecimal("0.90"))), 0,
                     "Expected coupon to reduce total from " + totalBeforeCoupon + " to " + totalAfterCoupon);
         }, () -> {
             navigateTo("/cart");
@@ -254,8 +275,10 @@ public class CartTest extends BaseTest {
             CartPage cartPage = new CartPage(getPage());
             Assert.assertTrue(cartPage.hasCartItemCount(1), "Expected 1 item in cart");
 
+            BigDecimal originalTotal = cartPage.getOrderTotalAmount();
             cartPage.applyCouponCode("INVALID_DISCOUNT_CODE_999");
-            Assert.assertTrue(cartPage.isCouponMessageDisplayed(), "Expected coupon error message to be displayed");
+            cartPage.assertCouponRejected();
+            Assert.assertEquals(cartPage.getOrderTotalAmount().compareTo(originalTotal), 0);
         }, () -> {
             navigateTo("/cart");
             new CartPage(getPage()).clearCart();

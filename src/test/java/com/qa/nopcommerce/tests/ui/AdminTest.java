@@ -2,7 +2,7 @@ package com.qa.nopcommerce.tests.ui;
 
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.qa.nopcommerce.annotation.TestCase;
-import com.qa.nopcommerce.base.BaseTest;
+import com.qa.nopcommerce.base.StoreTest;
 import com.qa.nopcommerce.config.ConfigReader;
 import com.qa.nopcommerce.pages.AdminCategoryListPage;
 import com.qa.nopcommerce.pages.AdminCustomerListPage;
@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 
 @Epic("Administration Portal")
 @Feature("Administration Operations & Management")
-public class AdminTest extends BaseTest {
+public class AdminTest extends StoreTest {
 
     private void loginAsAdmin() {
         navigateTo(ConfigReader.getAdminUrl());
@@ -83,13 +83,14 @@ public class AdminTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Verify admin can access sales orders list page")
     public void testAdminSalesOrdersPage() {
-        loginAsAdmin();
-        navigateTo(ConfigReader.getAdminUrl() + "/Order/List");
-
-        PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*Order/List.*"));
-        AdminOrderListPage orderListPage = new AdminOrderListPage(getPage());
-        orderListPage.waitForGrid();
-        Assert.assertTrue(orderListPage.isGridVisible(), "Expected orders grid to be visible");
+        withGuest(email -> {
+            int id = placeOrder(email, true);
+            getPage().context().clearCookies();
+            loginAsAdmin();
+            navigateTo(ConfigReader.getAdminUrl() + "/Order/List");
+            PlaywrightAssertions.assertThat(getPage()).hasURL(Pattern.compile(".*Order/List.*"));
+            new AdminOrderListPage(getPage()).verifyOrder(id, email);
+        });
     }
 
     @Test(groups = {"ui", "admin"})
