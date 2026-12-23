@@ -59,7 +59,7 @@ jobs:
           python-version: '3.12'
 
       - name: Cache Playwright Browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
@@ -83,7 +83,7 @@ jobs:
 
       - name: Restore Allure Report History (Trend Tracking)
         if: env.ENABLE_TREND_HISTORY == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: target/allure-results/history
           key: allure-history-smoke-${{ github.ref_name }}-${{ github.run_id }}
@@ -116,7 +116,7 @@ jobs:
 
       - name: Save Allure Report History Cache
         if: always() && env.ENABLE_TREND_HISTORY == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: target/allure-results/history
           key: allure-history-smoke-${{ github.ref_name }}-${{ github.run_id }}
