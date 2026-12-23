@@ -82,9 +82,19 @@ public class CategoryPage extends BasePage {
     }
 
     public void selectSortOption(String sortOption) {
-        sortDropdown.selectOption(sortOption);
+        // nopCommerce binds change on DOM ready, then replaces the product grid via an AJAX POST.
+        page.waitForFunction("() => window.CatalogProducts?.settings?.ajax === true");
+        var response = page.waitForResponse(r -> {
+            var request = r.request();
+            return request.method().equals("POST")
+                    && java.net.URI.create(r.url()).getPath().equals("/category/products")
+                    && request.postData() != null
+                    && java.util.Arrays.asList(request.postData().split("&")).contains("orderby=" + sortOption);
+        }, () -> sortDropdown.selectOption(sortOption));
+        if (!response.ok()) throw new IllegalStateException("Product sort returned HTTP " + response.status());
+        page.waitForFunction("() => window.CatalogProducts.params.jqXHR?.readyState === 4"
+                + " && !document.querySelector('.ajax-products-busy')?.offsetWidth");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(sortDropdown).hasValue(sortOption);
-        waitForLoad();
     }
 
     public void selectPageSize(String pageSizeOption) {

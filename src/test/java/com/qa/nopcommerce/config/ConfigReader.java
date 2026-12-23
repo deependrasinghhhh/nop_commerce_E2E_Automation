@@ -181,7 +181,7 @@ public class ConfigReader {
             );
         }
         String normalized = url.replaceAll("/+$", "");
-        if (!normalized.matches("http://(?:(?:127[.]0[.]0[.]1|localhost):5000|nopcommerce_web)(?:/Admin)?")) {
+        if (!normalized.matches("http://(?:(?:127[.]0[.]0[.]1|localhost):5000|nopcommerce_web)")) {
             throw new IllegalStateException("Only the local QA stack or its Docker service may be targeted");
         }
         return normalized;
@@ -200,8 +200,8 @@ public class ConfigReader {
             );
         }
         String normalized = url.replaceAll("/+$", "");
-        if (!normalized.matches("http://(?:(?:127[.]0[.]0[.]1|localhost):5000|nopcommerce_web)(?:/Admin)?")) {
-            throw new IllegalStateException("Only the local QA stack or its Docker service may be targeted");
+        if (!normalized.equals(getBaseUrl() + "/Admin")) {
+            throw new IllegalStateException("Admin URL must match the QA storefront origin and /Admin path");
         }
         return normalized;
     }

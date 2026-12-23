@@ -105,7 +105,7 @@ public class CatalogTest extends BaseTest {
     @Test(groups = {"ui", "catalog"})
     @TestCase(value = "TC-CAT-016", requirementId = "REQ-CAT-005")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Verify products sorting dropdown sorts products by Price: Low to High")
+    @Description("Verify descending and ascending prices after each catalog refresh")
     public void testProductSorting() {
         navigateTo("/desktops");
         CategoryPage categoryPage = new CategoryPage(getPage());

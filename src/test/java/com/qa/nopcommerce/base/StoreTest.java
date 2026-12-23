@@ -81,13 +81,13 @@ public abstract class StoreTest extends BaseTest {
         int orderId;
         // Serialize only the inventory-changing part across parallel test classes.
         synchronized (StoreTest.class) {
-            int stock = DatabaseManager.macBookStock();
-            OrderSuccessPage success = Allure.step("Confirm order", checkout::confirmOrder);
-            Assert.assertTrue(success.isOrderSuccessful());
-            orderId = success.getOrderId();
-            Assert.assertTrue(orderId > 0);
-            DatabaseManager.restoreStock(stock, orderId, email);
-            Assert.assertTrue(success.isOrderDetailsLinkVisible());
+            try (var stock = DatabaseManager.trackMacBookStock(email)) {
+                OrderSuccessPage success = Allure.step("Confirm order", checkout::confirmOrder);
+                Assert.assertTrue(success.isOrderSuccessful());
+                orderId = success.getOrderId();
+                Assert.assertTrue(orderId > 0);
+                Assert.assertTrue(success.isOrderDetailsLinkVisible());
+            }
         }
         Allure.step("Verify order, payment, product, quantity and amounts in SQL Server", () -> {
             DatabaseManager.verifyOrder(orderId, email, total);

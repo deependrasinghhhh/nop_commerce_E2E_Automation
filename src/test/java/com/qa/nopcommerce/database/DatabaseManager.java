@@ -172,38 +172,80 @@ public class DatabaseManager {
                 new IllegalStateException("No active customer found for email " + email));
     }
 
-    public static int macBookStock() {
-        try (Connection conn = getConnection(); PreparedStatement s = conn.prepareStatement(
-                "SELECT StockQuantity FROM Product WHERE Id=4 AND Name='Apple MacBook Pro' AND ManageInventoryMethodId=1");
-             ResultSet rs = s.executeQuery()) {
-            if (!rs.next()) throw new IllegalStateException("Expected tracked MacBook fixture");
-            return rs.getInt(1);
-        } catch (SQLException e) {
-            throw new IllegalStateException("Cannot read stock", e);
-        }
-    }
+    // Do not remove the only evidence of an order if compensation cannot be proven.
+    private static final java.util.Map<String, Integer> restoredOrders = new ConcurrentHashMap<>();
 
-    // The storefront caches product quantities. Incrementing the database value alone loses stock on repeated orders.
-    public static void restoreStock(int before, int orderId, String email) {
-        if (!issued.contains(email)) throw new IllegalArgumentException("Unowned checkout");
+    /** Snapshot before clicking Confirm. Closing also runs when Playwright cannot read the confirmation. */
+    public static StockGuard trackMacBookStock(String email) {
+        if (!issued.contains(email) || !email.endsWith("@example.com")) {
+            throw new IllegalArgumentException("Unowned checkout");
+        }
         String sql = """
-                UPDATE p SET StockQuantity=? FROM Product p
-                JOIN OrderItem oi ON oi.ProductId=p.Id JOIN [Order] o ON o.Id=oi.OrderId
-                JOIN Address a ON a.Id=o.BillingAddressId
-                JOIN StockQuantityHistory h ON h.ProductId=p.Id
-                WHERE p.Id=4 AND o.Id=? AND a.Email=? AND oi.Quantity=2
-                  AND h.Id=(SELECT MAX(Id) FROM StockQuantityHistory WHERE ProductId=4)
-                  AND h.Message LIKE ? AND h.QuantityAdjustment=-2 AND p.StockQuantity=h.StockQuantity
+                SELECT StockQuantity, COALESCE((SELECT MAX(Id) FROM StockQuantityHistory WHERE ProductId=4), 0)
+                FROM Product WHERE Id=4 AND Name='Apple MacBook Pro' AND ManageInventoryMethodId=1
                 """;
         try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
             verifyDatabase(conn);
-            stmt.setInt(1, before);
-            stmt.setInt(2, orderId);
-            stmt.setString(3, email);
-            stmt.setString(4, "%#" + orderId);
-            if (stmt.executeUpdate() != 1) throw new IllegalStateException("Unexpected concurrent stock change");
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) throw new IllegalStateException("Expected tracked MacBook fixture");
+                return new StockGuard(email, rs.getInt(1), rs.getInt(2));
+            }
         } catch (SQLException ex) {
-            throw new IllegalStateException("Stock compensation failed", ex);
+            throw new IllegalStateException("Cannot read stock", ex);
+        }
+    }
+
+    public static final class StockGuard implements AutoCloseable {
+        private final String email;
+        private final int before;
+        private final int historyId;
+
+        private StockGuard(String email, int before, int historyId) {
+            this.email = email;
+            this.before = before;
+            this.historyId = historyId;
+        }
+
+        @Override
+        public void close() {
+            if (!issued.contains(email)) throw new IllegalStateException("Expired checkout");
+            // Match the persisted order independently of the completion page or displayed order number.
+            String lookup = """
+                    SELECT TOP (2) o.Id FROM [Order] o JOIN Address a ON a.Id=o.BillingAddressId
+                    WHERE a.Email=?
+                    """;
+            // The store caches quantities. Restore the snapshot only for one new, matching stock movement.
+            String restore = """
+                    UPDATE p SET StockQuantity=? FROM Product p
+                    JOIN OrderItem oi ON oi.ProductId=p.Id JOIN [Order] o ON o.Id=oi.OrderId
+                    JOIN Address a ON a.Id=o.BillingAddressId
+                    JOIN StockQuantityHistory h ON h.ProductId=p.Id
+                    WHERE p.Id=4 AND o.Id=? AND a.Email=? AND oi.Quantity=2
+                      AND (SELECT COUNT(*) FROM OrderItem WHERE OrderId=o.Id)=1
+                      AND h.Id>? AND h.Message LIKE ? AND h.QuantityAdjustment=-2 AND p.StockQuantity=h.StockQuantity
+                      AND (SELECT COUNT(*) FROM StockQuantityHistory WHERE ProductId=4 AND Id>?)=1
+                    """;
+            try (Connection conn = getConnection(); PreparedStatement find = conn.prepareStatement(lookup);
+                 PreparedStatement stmt = conn.prepareStatement(restore)) {
+                verifyDatabase(conn);
+                find.setString(1, email);
+                int orderId;
+                try (ResultSet rs = find.executeQuery()) {
+                    if (!rs.next()) return; // No order committed. Cleanup refuses any late order.
+                    orderId = rs.getInt(1);
+                    if (rs.next()) throw new IllegalStateException("Ambiguous checkout");
+                }
+                stmt.setInt(1, before);
+                stmt.setInt(2, orderId);
+                stmt.setString(3, email);
+                stmt.setInt(4, historyId);
+                stmt.setString(5, "%#" + orderId);
+                stmt.setInt(6, historyId);
+                if (stmt.executeUpdate() != 1) throw new IllegalStateException("Unexpected concurrent stock change");
+                restoredOrders.put(email, orderId);
+            } catch (SQLException ex) {
+                throw new IllegalStateException("Stock compensation failed", ex);
+            }
         }
     }
 
@@ -381,7 +423,11 @@ public class DatabaseManager {
                                 if (!orderIds.isEmpty() || !email.equalsIgnoreCase(result.getString("Email"))) {
                                     throw new IllegalStateException("Unexpected order ownership");
                                 }
-                                orderIds.add(result.getInt("Id"));
+                                int id = result.getInt("Id");
+                                if (!Integer.valueOf(id).equals(restoredOrders.get(email))) {
+                                    throw new IllegalStateException("Inventory unresolved. Retaining order " + id);
+                                }
+                                orderIds.add(id);
                             }
                         }
                     }
@@ -438,6 +484,7 @@ public class DatabaseManager {
                     throw new IllegalStateException("Expected to delete exactly one test customer");
                 }
                 connection.commit();
+                restoredOrders.remove(email);
                 issued.remove(email);
                 log.info("Deleted {} isolated customer record(s) (orphanAddressesChecked={}) for '{}'",
                         deletedCustomers, addressIds.size(), email);
