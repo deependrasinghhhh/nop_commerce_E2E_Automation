@@ -142,7 +142,7 @@ jobs:
           docker compose -f docker/docker-compose.yml down -v --remove-orphans || true
 
       - name: Publish Smoke Test & Allure Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           retention-days: 5
@@ -206,7 +206,7 @@ jobs:
         run: docker compose -f docker/docker-compose.yml down -v --remove-orphans
 
       - name: Publish API Suite Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           retention-days: 5
@@ -265,7 +265,7 @@ jobs:
         run: |
           mvn -B clean test -P"$PROFILE" -Dbrowser=${{ matrix.browser }} -DrecordTrace=false -DcaptureScreenshotOnFailure=false
           python3 scripts/reconcile_rtm.py --suite "$PROFILE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: commerce-${{ matrix.browser }}
