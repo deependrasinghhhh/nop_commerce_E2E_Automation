@@ -4,6 +4,8 @@
 
 ---
 
+The [5.00.1 recheck](release-evidence.md) confirms both accessibility findings on 24 December 2026. Counts refer to scanned states and may include repeated components.
+
 ## 1. Defect Summary Table
 
 | Defect ID | Type | Title | Severity | Priority | Status | Traceable Requirement |
@@ -37,18 +39,18 @@
 - **Historical Discovery Context (Oct 2026):**
   - Observed during initial Milestone 0/1 probing against the shared public demo site before migrating execution to the local Docker stack (no failure artifacts from public demo are kept active in the repository).
 - **Mitigation / Workaround:**
-  - Deploy and execute tests against local containerized nopCommerce 4.90.8 instance via `docker/docker-compose.yml` (free of public WAF layers).
+  - Deploy and execute tests against local containerized nopCommerce 5.00.1 instance via `docker/docker-compose.yml` (free of public WAF layers).
 
 ---
 
 ### DEF-A11Y-001: Upstream Stock Storefront CSS WCAG 2.1 AA Color-Contrast Violations
 - **Type:** REAL / UPSTREAM THEME DEFECT (`RSK-012`)
-- **Component:** Storefront Stock Theme CSS (`nopcommerceteam/nopcommerce:4.90.8`)
+- **Component:** Storefront Stock Theme CSS (`nopcommerceteam/nopcommerce:5.00.1`)
 - **Severity:** Major (S2) | **Priority:** Medium (P2)
 - **Reported By:** QA Automation Lead
 - **Traceability:** `REQ-A11Y-001`, `REQ-A11Y-002`
 - **Affected Pages & Retained Axe Evidence:**
-  - `/` (`evidence/a11y/homepage-axe-results.json`): 15 `color-contrast` nodes (`serious`)
+  - `/` (`evidence/a11y/homepage-axe-results.json`): 11 `color-contrast` nodes (`serious`)
   - `/register` (`evidence/a11y/register-page-axe-results.json`): 4 `color-contrast` nodes (`serious`)
   - `/login` (`evidence/a11y/login-page-axe-results.json`): 5 `color-contrast` nodes (`serious`)
   - `/cart` (`evidence/a11y/cart-page-axe-results.json`): 12 `color-contrast` nodes (`serious`, populated cart)
@@ -56,9 +58,9 @@
 - **Expected Result:**
   - Normal text elements meet WCAG 2.1 Level AA minimum contrast ratio of 4.5:1 (`serious` impact rule `color-contrast` passes).
 - **Actual Result:**
-  - Stock nopCommerce theme renders white text (`#ffffff`) on `#4ab2f1` primary buttons/links at **2.35:1** contrast ratio (`serious` violation). The eight stored scans include 72 serious contrast occurrences and zero critical findings. Product details add 11 contrast nodes, billing adds 5 and payment adds 7. Across all rules 87 incomplete node checks require review.
+  - Stock nopCommerce theme renders white text (`#ffffff`) on `#4ab2f1` primary buttons/links at **2.35:1** contrast ratio (`serious` violation). The eight stored scans include 68 serious contrast occurrences and zero critical findings. Product details add 11 contrast nodes, billing adds 5 and payment adds 7. Across all rules 78 incomplete node checks require review.
 - **Mitigation / Quality Gate Strategy:**
-  - Because storefront CSS resides inside the external upstream `nopcommerceteam/nopcommerce:4.90.8` image, default automated CI runs gate on `a11y.failOnImpact=critical` while retaining full violation JSONs. Run strict mode on demand with `mvn test -Pa11y -Da11y.failOnImpact=serious`.
+  - Because storefront CSS resides inside the external upstream `nopcommerceteam/nopcommerce:5.00.1` image, default automated CI runs gate on `a11y.failOnImpact=critical` while retaining full violation JSONs. Run strict mode on demand with `mvn test -Pa11y -Da11y.failOnImpact=serious`.
 
 ---
 

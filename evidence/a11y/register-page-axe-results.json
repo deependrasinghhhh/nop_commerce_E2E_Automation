@@ -8,7 +8,7 @@
     "version" : "4.6.2"
   },
   "testEnvironment" : {
-    "userAgent" : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+    "userAgent" : "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
     "windowWidth" : 1920,
     "windowHeight" : 1080,
     "orientationAngle" : 0.0,
@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/register",
-  "timestamp" : "2026-12-23T19:05:04.159Z",
+  "timestamp" : "2026-12-24T07:31:07.240Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -649,7 +649,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1229,7 +1229,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1697,7 +1697,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -2757,7 +2757,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ ],
@@ -4482,7 +4482,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+(\\.[^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+)*)|(&quot;.+&quot;))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$\" data-val-required=\"Email is required.\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ {
@@ -4902,8 +4902,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
+      "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
         "id" : "color-contrast",
@@ -5443,7 +5443,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+(\\.[^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+)*)|(&quot;.+&quot;))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$\" data-val-required=\"Email is required.\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ {
@@ -5839,7 +5839,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+(\\.[^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+)*)|(&quot;.+&quot;))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$\" data-val-required=\"Email is required.\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ ],
@@ -6152,7 +6152,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+(\\.[^&lt;&gt;()\\[\\]\\\\.,;:\\s@&quot;]+)*)|(&quot;.+&quot;))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$\" data-val-required=\"Email is required.\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ {
@@ -6713,26 +6713,6 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
       "html" : "<a href=\"/blog\" class=\"footer-menu__link\">Blog</a>",
       "target" : [ "a[href$=\"blog\"]" ],
       "impact" : null,
@@ -6953,28 +6933,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -7199,22 +7159,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<li class=\"twitter\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a></li>",
-      "target" : [ ".twitter" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "listitem",
-        "impact" : "serious",
-        "message" : "List item has a <ul>, <ol> or role=\"list\" parent element",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : null
-    }, {
-      "html" : "<li class=\"rss\"><a href=\"/news/rss/1\">RSS</a></li>",
-      "target" : [ ".rss" ],
+      "html" : "<li class=\"x\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a></li>",
+      "target" : [ ".x" ],
       "impact" : null,
       "any" : [ {
         "id" : "listitem",
@@ -7679,53 +7625,29 @@
       "none" : [ ],
       "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : "serious",
       "any" : [ {
         "id" : "color-contrast",
         "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
+        "message" : "Element content is too short to determine if it is actual text content",
         "data" : {
           "fgColor" : "#6b6b6b",
           "contrastRatio" : 0,
           "fontSize" : "0.0pt (0px)",
           "fontWeight" : "normal",
-          "messageKey" : "bgImage",
+          "messageKey" : "shortTextContent",
           "expectedContrastRatio" : "4.5:1"
         },
         "relatedNodes" : [ {
-          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-          "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
+          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+          "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
         } ]
       } ],
       "all" : [ ],
       "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
-      "impact" : "serious",
-      "any" : [ {
-        "id" : "color-contrast",
-        "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
-        "data" : {
-          "fgColor" : "#6b6b6b",
-          "contrastRatio" : 0,
-          "fontSize" : "0.0pt (0px)",
-          "fontWeight" : "normal",
-          "messageKey" : "bgImage",
-          "expectedContrastRatio" : "4.5:1"
-        },
-        "relatedNodes" : [ {
-          "html" : "<a href=\"/news/rss/1\">RSS</a>",
-          "target" : [ "a[href$=\"rss/1\"]" ]
-        } ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+      "failureSummary" : "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
     }, {
       "html" : "<a href=\"https://www.youtube.com/user/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube</a>",
       "target" : [ ".youtube > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],

@@ -8,7 +8,7 @@
     "version" : "4.6.2"
   },
   "testEnvironment" : {
-    "userAgent" : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+    "userAgent" : "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
     "windowWidth" : 1920,
     "windowHeight" : 1080,
     "orientationAngle" : 0.0,
@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/login",
-  "timestamp" : "2026-12-23T19:05:02.949Z",
+  "timestamp" : "2026-12-24T07:31:06.687Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -649,7 +649,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1229,7 +1229,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1697,7 +1697,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -2757,7 +2757,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ ],
@@ -3892,6 +3892,94 @@
     "url" : null,
     "createdDate" : null
   }, {
+    "id" : "avoid-inline-spacing",
+    "description" : "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+    "help" : "Inline text spacing must be adjustable with custom stylesheets",
+    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/avoid-inline-spacing?application=PlaywrightJava",
+    "impact" : "",
+    "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
+    "nodes" : [ {
+      "html" : "<div class=\"inputs\" data-mode=\"email\" style=\"\">",
+      "target" : [ ".inputs[data-mode=\"email\"]:nth-child(1)" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"inputs\" data-mode=\"email\" style=\"\">",
+      "target" : [ ".inputs[data-mode=\"email\"]:nth-child(2)" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<div class=\"inputs reversed\" data-mode=\"email\" style=\"\">",
+      "target" : [ ".reversed" ],
+      "impact" : null,
+      "any" : [ ],
+      "all" : [ {
+        "id" : "important-letter-spacing",
+        "impact" : "serious",
+        "message" : "Letter-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-word-spacing",
+        "impact" : "serious",
+        "message" : "word-spacing in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      }, {
+        "id" : "important-line-height",
+        "impact" : "serious",
+        "message" : "line-height in the style attribute is not set to !important, or meets the minimum",
+        "data" : null,
+        "relatedNodes" : [ ]
+      } ],
+      "none" : [ ],
+      "failureSummary" : null
+    } ],
+    "url" : null,
+    "createdDate" : null
+  }, {
     "id" : "button-name",
     "description" : "Ensures buttons have discernible text",
     "help" : "Buttons must have discernible text",
@@ -4388,7 +4476,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ {
@@ -4724,8 +4812,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
+      "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
         "id" : "color-contrast",
@@ -5181,7 +5269,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ {
@@ -5209,7 +5297,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The Remember me? field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
+      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The RememberMe field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
       "target" : [ "#RememberMe" ],
       "impact" : null,
       "any" : [ {
@@ -5401,6 +5489,34 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
+      "html" : "<button type=\"button\" data-set-mode=\"email\" style=\"display: none;\" class=\"mode-button\" id=\"emailModeBtn\">Login with email</button>",
+      "target" : [ "#emailModeBtn" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "emailModeBtn",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
+      "html" : "<input id=\"LoginByPhone\" class=\"mode-checkbox\" style=\"display: none;\" type=\"checkbox\" data-val=\"true\" data-val-required=\"The LoginByPhone field is required.\" name=\"LoginByPhone\" value=\"true\">",
+      "target" : [ "#LoginByPhone" ],
+      "impact" : null,
+      "any" : [ {
+        "id" : "duplicate-id",
+        "impact" : "minor",
+        "message" : "Document has no static elements that share the same id attribute",
+        "data" : "LoginByPhone",
+        "relatedNodes" : [ ]
+      } ],
+      "all" : [ ],
+      "none" : [ ],
+      "failureSummary" : null
+    }, {
       "html" : "<div class=\"newsletter-subscribe\" id=\"newsletter-subscribe-block\">",
       "target" : [ "#newsletter-subscribe-block" ],
       "impact" : null,
@@ -5467,7 +5583,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ ],
@@ -5501,7 +5617,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The Remember me? field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
+      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The RememberMe field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
       "target" : [ "#RememberMe" ],
       "impact" : null,
       "any" : [ ],
@@ -5646,7 +5762,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" data-val=\"true\" data-val-regex=\"Wrong email\" data-val-regex-pattern=\"^(([^<>",
+      "html" : "<input class=\"email\" autofocus=\"autofocus\" type=\"email\" id=\"Email\" name=\"Email\" value=\"\">",
       "target" : [ "#Email" ],
       "impact" : null,
       "any" : [ {
@@ -5696,7 +5812,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The Remember me? field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
+      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The RememberMe field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
       "target" : [ "#RememberMe" ],
       "impact" : null,
       "any" : [ {
@@ -6177,26 +6293,6 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
       "html" : "<a href=\"/blog\" class=\"footer-menu__link\">Blog</a>",
       "target" : [ "a[href$=\"blog\"]" ],
       "impact" : null,
@@ -6417,28 +6513,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -6635,22 +6711,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<li class=\"twitter\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a></li>",
-      "target" : [ ".twitter" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "listitem",
-        "impact" : "serious",
-        "message" : "List item has a <ul>, <ol> or role=\"list\" parent element",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : null
-    }, {
-      "html" : "<li class=\"rss\"><a href=\"/news/rss/1\">RSS</a></li>",
-      "target" : [ ".rss" ],
+      "html" : "<li class=\"x\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a></li>",
+      "target" : [ ".x" ],
       "impact" : null,
       "any" : [ {
         "id" : "listitem",
@@ -6865,7 +6927,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The Remember me? field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
+      "html" : "<input type=\"checkbox\" data-val=\"true\" data-val-required=\"The RememberMe field is required.\" id=\"RememberMe\" name=\"RememberMe\" value=\"true\">",
       "target" : [ "#RememberMe" ],
       "impact" : null,
       "any" : [ {
@@ -7126,53 +7188,29 @@
       "none" : [ ],
       "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : "serious",
       "any" : [ {
         "id" : "color-contrast",
         "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
+        "message" : "Element content is too short to determine if it is actual text content",
         "data" : {
           "fgColor" : "#6b6b6b",
           "contrastRatio" : 0,
           "fontSize" : "0.0pt (0px)",
           "fontWeight" : "normal",
-          "messageKey" : "bgImage",
+          "messageKey" : "shortTextContent",
           "expectedContrastRatio" : "4.5:1"
         },
         "relatedNodes" : [ {
-          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-          "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
+          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+          "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
         } ]
       } ],
       "all" : [ ],
       "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
-      "impact" : "serious",
-      "any" : [ {
-        "id" : "color-contrast",
-        "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
-        "data" : {
-          "fgColor" : "#6b6b6b",
-          "contrastRatio" : 0,
-          "fontSize" : "0.0pt (0px)",
-          "fontWeight" : "normal",
-          "messageKey" : "bgImage",
-          "expectedContrastRatio" : "4.5:1"
-        },
-        "relatedNodes" : [ {
-          "html" : "<a href=\"/news/rss/1\">RSS</a>",
-          "target" : [ "a[href$=\"rss/1\"]" ]
-        } ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+      "failureSummary" : "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
     }, {
       "html" : "<a href=\"https://www.youtube.com/user/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube</a>",
       "target" : [ ".youtube > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
@@ -7312,16 +7350,6 @@
     "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/audio-caption?application=PlaywrightJava",
     "impact" : "",
     "tags" : [ "cat.time-and-media", "wcag2a", "wcag121", "section508", "section508.22.a" ],
-    "nodes" : [ ],
-    "url" : null,
-    "createdDate" : null
-  }, {
-    "id" : "avoid-inline-spacing",
-    "description" : "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
-    "help" : "Inline text spacing must be adjustable with custom stylesheets",
-    "helpUrl" : "https://dequeuniversity.com/rules/axe/4.6/avoid-inline-spacing?application=PlaywrightJava",
-    "impact" : "",
-    "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
     "nodes" : [ ],
     "url" : null,
     "createdDate" : null

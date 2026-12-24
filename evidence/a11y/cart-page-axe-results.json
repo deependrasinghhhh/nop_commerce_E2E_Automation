@@ -8,7 +8,7 @@
     "version" : "4.6.2"
   },
   "testEnvironment" : {
-    "userAgent" : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+    "userAgent" : "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
     "windowWidth" : 1920,
     "windowHeight" : 1080,
     "orientationAngle" : 0.0,
@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/cart",
-  "timestamp" : "2026-12-23T19:04:51.469Z",
+  "timestamp" : "2026-12-24T07:31:01.927Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -261,8 +261,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "aria-allowed-attr",
@@ -287,7 +287,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart7209\" onclick=\"$('#removefromcart7209').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
       "target" : [ ".remove-btn" ],
       "impact" : null,
       "any" : [ {
@@ -793,7 +793,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1387,7 +1387,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1855,7 +1855,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -2947,7 +2947,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ ],
@@ -3639,8 +3639,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ ],
       "all" : [ {
@@ -3665,7 +3665,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart7209\" onclick=\"$('#removefromcart7209').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
       "target" : [ ".remove-btn" ],
       "impact" : null,
       "any" : [ ],
@@ -4087,8 +4087,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "aria-valid-attr",
@@ -4101,7 +4101,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart7209\" onclick=\"$('#removefromcart7209').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
       "target" : [ ".remove-btn" ],
       "impact" : null,
       "any" : [ {
@@ -4289,7 +4289,7 @@
     "impact" : "",
     "tags" : [ "cat.structure", "wcag21aa", "wcag1412", "ACT" ],
     "nodes" : [ {
-      "html" : "<div class=\"ajax-loading-block-window\" style=\"overflow: hidden; height: 20.9443px; padding: 0px; margin: -10.4721px 0px 0px -10.4721px; width: 20.9443px; opacity: 0.654508;\">\n</div>",
+      "html" : "<div class=\"ajax-loading-block-window\" style=\"overflow: hidden; height: 30.5825px; padding: 0px; margin: -15.2912px 0px 0px -15.2912px; width: 30.5825px; opacity: 0.955702;\">\n</div>",
       "target" : [ ".ajax-loading-block-window" ],
       "impact" : null,
       "any" : [ ],
@@ -4365,7 +4365,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart7209\" onclick=\"$('#removefromcart7209').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
       "target" : [ ".remove-btn" ],
       "impact" : null,
       "any" : [ {
@@ -4795,7 +4795,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"sku\">\n                                    SKU\n                                </th>",
+      "html" : "<th class=\"sku\">\n                        SKU\n                    </th>",
       "target" : [ "thead > tr > .sku" ],
       "impact" : null,
       "any" : [ {
@@ -4816,7 +4816,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"product-picture\">\n                                    Image\n                                </th>",
+      "html" : "<th class=\"product-picture\">\n                        Image\n                    </th>",
       "target" : [ "thead > tr > .product-picture" ],
       "impact" : null,
       "any" : [ {
@@ -4837,7 +4837,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"product\">\n                                Product(s)\n                            </th>",
+      "html" : "<th class=\"product\">\n                    Product(s)\n                </th>",
       "target" : [ "thead > tr > .product" ],
       "impact" : null,
       "any" : [ {
@@ -4858,7 +4858,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"unit-price\">\n                                Price\n                            </th>",
+      "html" : "<th class=\"unit-price\">\n                    Price\n                </th>",
       "target" : [ "thead > tr > .unit-price" ],
       "impact" : null,
       "any" : [ {
@@ -4879,7 +4879,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"quantity\">\n                                Qty.\n                            </th>",
+      "html" : "<th class=\"quantity\">\n                    Qty.\n                </th>",
       "target" : [ "thead > tr > .quantity" ],
       "impact" : null,
       "any" : [ {
@@ -4900,7 +4900,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"subtotal\">\n                                Total\n                            </th>",
+      "html" : "<th class=\"subtotal\">\n                    Total\n                </th>",
       "target" : [ "thead > tr > .subtotal" ],
       "impact" : null,
       "any" : [ {
@@ -4921,7 +4921,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<th class=\"remove-from-cart\">\n                                    Remove\n                                </th>",
+      "html" : "<th class=\"remove-from-cart\">\n                        Remove\n                    </th>",
       "target" : [ "thead > tr > .remove-from-cart" ],
       "impact" : null,
       "any" : [ {
@@ -5005,8 +5005,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "color-contrast",
@@ -5122,11 +5122,11 @@
       "any" : [ {
         "id" : "color-contrast",
         "impact" : "serious",
-        "message" : "Element has sufficient color contrast of 5.32",
+        "message" : "Element has sufficient color contrast of 4.63",
         "data" : {
           "fgColor" : "#6b6b6b",
-          "bgColor" : "#ffffff",
-          "contrastRatio" : 5.32,
+          "bgColor" : "#efefef",
+          "contrastRatio" : 4.63,
           "fontSize" : "10.5pt (14px)",
           "fontWeight" : "normal",
           "expectedContrastRatio" : "4.5:1"
@@ -5620,8 +5620,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
+      "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
         "id" : "color-contrast",
@@ -6257,28 +6257,28 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "duplicate-id-aria",
         "impact" : "critical",
         "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
-        "data" : "itemquantity22280",
+        "data" : "itemquantity7209",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input type=\"checkbox\" name=\"removefromcart\" id=\"removefromcart22280\" value=\"22280\" aria-label=\"Remove\">",
-      "target" : [ "#removefromcart22280" ],
+      "html" : "<input type=\"checkbox\" name=\"removefromcart\" id=\"removefromcart7209\" value=\"7209\" aria-label=\"Remove\">",
+      "target" : [ "#removefromcart7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "duplicate-id-aria",
         "impact" : "critical",
         "message" : "Document has no elements referenced with ARIA or labels that share the same id attribute",
-        "data" : "removefromcart22280",
+        "data" : "removefromcart7209",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
@@ -6505,28 +6505,28 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"quantity up\" id=\"quantity-up-22280\"></div>",
-      "target" : [ "#quantity-up-22280" ],
+      "html" : "<div class=\"quantity up\" id=\"quantity-up-7209\"></div>",
+      "target" : [ "#quantity-up-7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "duplicate-id",
         "impact" : "minor",
         "message" : "Document has no static elements that share the same id attribute",
-        "data" : "quantity-up-22280",
+        "data" : "quantity-up-7209",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"quantity down\" id=\"quantity-down-22280\"></div>",
-      "target" : [ "#quantity-down-22280" ],
+      "html" : "<div class=\"quantity down\" id=\"quantity-down-7209\"></div>",
+      "target" : [ "#quantity-down-7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "duplicate-id",
         "impact" : "minor",
         "message" : "Document has no static elements that share the same id attribute",
-        "data" : "quantity-down-22280",
+        "data" : "quantity-down-7209",
         "relatedNodes" : [ ]
       } ],
       "all" : [ ],
@@ -6711,8 +6711,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ ],
       "all" : [ ],
@@ -6938,8 +6938,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input name=\"itemquantity22280\" id=\"itemquantity22280\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
-      "target" : [ "#itemquantity22280" ],
+      "html" : "<input name=\"itemquantity7209\" id=\"itemquantity7209\" type=\"text\" value=\"1\" class=\"qty-input\" aria-label=\"Qty.\" onchange=\"$('#updatecart').trigger('click');\">",
+      "target" : [ "#itemquantity7209" ],
       "impact" : null,
       "any" : [ {
         "id" : "explicit-label",
@@ -6947,8 +6947,8 @@
         "message" : "Form element has an explicit <label>",
         "data" : null,
         "relatedNodes" : [ {
-          "html" : "<label class=\"td-title\" for=\"itemquantity22280\">Qty.:</label>",
-          "target" : [ "label[for=\"itemquantity22280\"]" ]
+          "html" : "<label class=\"td-title\" for=\"itemquantity7209\">Qty.:</label>",
+          "target" : [ "label[for=\"itemquantity7209\"]" ]
         } ]
       }, {
         "id" : "aria-label",
@@ -7328,7 +7328,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/apple-icam\">\n                                            <img alt=\"Picture of Apple iCam\" src=\"http://127.0.0.1:5000/images/thumbs/0000040_apple-icam_80.jpeg\" title=\"Show details for Apple iCam\" width=\"80\">\n                                        </a>",
+      "html" : "<a href=\"/apple-icam\">\n                                <img alt=\"Picture of Apple iCam\" src=\"http://127.0.0.1:5000/images/thumbs/0000040_apple-icam_80.jpeg\" title=\"Show details for Apple iCam\" width=\"80\">\n                            </a>",
       "target" : [ ".product-picture > a[href$=\"apple-icam\"]" ],
       "impact" : null,
       "any" : [ {
@@ -7530,26 +7530,6 @@
     }, {
       "html" : "<a href=\"/search\" class=\"footer-menu__link\">Search</a>",
       "target" : [ "a[href$=\"search\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -7788,28 +7768,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -8006,22 +7966,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<li class=\"twitter\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a></li>",
-      "target" : [ ".twitter" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "listitem",
-        "impact" : "serious",
-        "message" : "List item has a <ul>, <ol> or role=\"list\" parent element",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : null
-    }, {
-      "html" : "<li class=\"rss\"><a href=\"/news/rss/1\">RSS</a></li>",
-      "target" : [ ".rss" ],
+      "html" : "<li class=\"x\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a></li>",
+      "target" : [ ".x" ],
       "impact" : null,
       "any" : [ {
         "id" : "listitem",
@@ -8236,7 +8182,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart22280\" onclick=\"$('#removefromcart22280').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
+      "html" : "<button type=\"button\" name=\"updatecart\" class=\"remove-btn\" aria-labelledby=\"removefromcart7209\" onclick=\"$('#removefromcart7209').attr('checked', true); $('#updatecart').trigger('click');\"></button>",
       "target" : [ ".remove-btn" ],
       "impact" : null,
       "any" : [ {
@@ -8862,53 +8808,29 @@
       "none" : [ ],
       "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : "serious",
       "any" : [ {
         "id" : "color-contrast",
         "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
+        "message" : "Element content is too short to determine if it is actual text content",
         "data" : {
           "fgColor" : "#6b6b6b",
           "contrastRatio" : 0,
           "fontSize" : "0.0pt (0px)",
           "fontWeight" : "normal",
-          "messageKey" : "bgImage",
+          "messageKey" : "shortTextContent",
           "expectedContrastRatio" : "4.5:1"
         },
         "relatedNodes" : [ {
-          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-          "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
+          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+          "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
         } ]
       } ],
       "all" : [ ],
       "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
-      "impact" : "serious",
-      "any" : [ {
-        "id" : "color-contrast",
-        "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
-        "data" : {
-          "fgColor" : "#6b6b6b",
-          "contrastRatio" : 0,
-          "fontSize" : "0.0pt (0px)",
-          "fontWeight" : "normal",
-          "messageKey" : "bgImage",
-          "expectedContrastRatio" : "4.5:1"
-        },
-        "relatedNodes" : [ {
-          "html" : "<a href=\"/news/rss/1\">RSS</a>",
-          "target" : [ "a[href$=\"rss/1\"]" ]
-        } ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+      "failureSummary" : "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
     }, {
       "html" : "<a href=\"https://www.youtube.com/user/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube</a>",
       "target" : [ ".youtube > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],

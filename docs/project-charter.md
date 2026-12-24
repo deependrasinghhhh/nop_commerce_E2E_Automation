@@ -1,10 +1,10 @@
 # Project Charter — nopCommerce QA Engineering Project
 
-> **Project:** nopCommerce QA Portfolio Rebuild  
-> **Technology Stack:** Java 21 LTS · Playwright Java · TestNG · Maven  
-> **AUT:** nopCommerce v4.90.8 (.NET 9, Dockerized)  
-> **Sign-off / Reviewer Status:** Self-assessed by the project author acting as QA Lead. No other reviewer or stakeholder was involved.  
-> **Execution Base Date:** October 2026  
+> **Project:** nopCommerce QA Portfolio Rebuild<br>
+> **Technology Stack:** Java 21 LTS · Playwright Java · TestNG · Maven<br>
+> **AUT:** nopCommerce v5.00.1 (.NET 10, Dockerized)<br>
+> **Sign-off / Reviewer Status:** Self-assessed by the project author acting as QA Lead. No other reviewer or stakeholder was involved.<br>
+> **Execution Base Date:** October 2026<br>
 
 ---
 
@@ -22,17 +22,17 @@ To maintain absolute credibility and professional integrity:
 1. **Full-Stack QA Architecture:** Build a robust, scalable Page Object Model (POM) automation framework with thread-safe parallel execution (`ThreadLocal<Playwright>`).
 2. **Deterministic Test Execution:** Provide 80–120 high-value automated test scenarios spanning functional UI, HTTP protocol/form validation, accessibility, and database verification.
 3. **Rigorous Traceability:** Link requirements to tests to results via a custom `@TestCase` annotation and an automated RTM generator script.
-4. **Isolated & Reproducible Infrastructure:** Containerize the AUT and database using Docker Compose (`nopcommerceteam/nopcommerce:4.90.8` + Microsoft SQL Server 2022).
-5. **Modern CI/CD Pipeline:** Demonstrate primary Jenkins pipeline execution (from environment bring-up through regression, a11y, and reporting) and a secondary GitHub Actions smoke gate.
+4. **Isolated & Reproducible Infrastructure:** Containerize the AUT and database using Docker Compose (`nopcommerceteam/nopcommerce:5.00.1` + Microsoft SQL Server 2022).
+5. **Continuous integration** runs required checks on each pull request and verifies main independently in Jenkins.
 
 ---
 
 ## 2. Application Under Test (AUT) Profile
 
 * **Application:** nopCommerce
-* **Verified Version:** 4.90.8 (Official release: September 2026)
-* **Architecture:** ASP.NET Core (.NET 9), Linq2DB ORM, MVC Server-Side Rendering
-* **Container Distribution:** `nopcommerceteam/nopcommerce:4.90.8` (Docker Hub)
+* **Verified Version:** 5.00.1
+* **Architecture:** ASP.NET Core (.NET 10), Linq2DB ORM, MVC Server-Side Rendering
+* **Container Distribution:** `nopcommerceteam/nopcommerce:5.00.1` (Docker Hub)
 * **Target Database:** Microsoft SQL Server 2022 Developer Edition (`mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04`)
 * **Primary Test Target:** Locally containerized nopCommerce instance (`http://127.0.0.1:5000`)
 * **Reference Public Demo:** `https://demo.nopcommerce.com/` (used solely for exploratory discovery in Milestone 0)
@@ -70,14 +70,14 @@ To maintain absolute credibility and professional integrity:
 * **REST API Regression Testing:** nopCommerce core does not expose a public REST API out of the box (requires commercial paid Web API plugin). Testing will strictly cover HTTP protocol and form layers.
 * **Third-Party Payment Gateways:** External live payment processing (e.g., real Stripe, PayPal, Authorize.Net gateways) is excluded; built-in sandbox/offline methods ("Check / Money Order") will be used.
 * **Third-Party Email Server Delivery:** SMTP outbound delivery to external mailboxes is excluded; form actions will be validated via UI confirmation banners and database queues.
-* **B2B Complex Modules:** Advanced v4.90 B2B enterprise workflows (Request for Quote, Year-Make-Model search) requiring complex custom catalog setup.
+* **B2B Complex Modules:** Advanced v5 B2B enterprise workflows (Request for Quote, Year-Make-Model search) requiring complex custom catalog setup.
 
 ---
 
 ## 4. Quality Governance & Non-Negotiable Rules
 
 1. **Evidence Contract:** Every statistic reported in closure documentation must reference a persisted physical artifact in `evidence/`. If a test was not executed, its status is recorded as `NOT RUN`.
-2. **Defect Authenticity:** Genuine defects discovered in nopCommerce 4.90.8 will be documented with complete reproduction steps and Playwright traces. Simulated defects used to demonstrate defect lifecycle tooling must be explicitly prefixed with `[SIMULATED]`.
+2. **Defect Authenticity:** Genuine defects discovered in nopCommerce 5.00.1 will be documented with complete reproduction steps and Playwright traces. Simulated defects used to demonstrate defect lifecycle tooling must be explicitly prefixed with `[SIMULATED]`.
 3. **Traceability by Code:** All automated test methods must declare `@TestCase("TC-...")`. An automated generator reconciles this against `docs/requirements.md` and Surefire XML results.
 4. **Strict Technology Discipline:** Core automation is restricted to Java 21 LTS, Playwright Java, TestNG, and Maven. No mixing with Selenium or JUnit.
 
@@ -91,9 +91,9 @@ To maintain absolute credibility and professional integrity:
 | **M1: Charter & Requirements** | Project Charter, Functional/Non-Functional Requirements, Risk Register | Verified requirements hierarchy and risk matrix |
 | **M2: Strategy & Plan** | Test Strategy, Master Test Plan, Environment & Data Strategy | Entry/Exit criteria defined |
 | **M3: Scenarios & RTM** | 80–120 test cases in CSV, Traceability Matrix generator design | Generated RTM baseline |
-| **M4: Environment** | Docker Compose with pinned nopCommerce 4.90.8 + MSSQL 2022 | Verified container startup logs |
+| **M4: Environment** | Docker Compose with pinned nopCommerce 5.00.1 + MSSQL 2022 | Verified container startup logs |
 | **M5: Automation Skeleton** | Maven POM, Playwright `ThreadLocal` factory, passing smoke test | Working `mvn test` execution log |
 | **M6: Automation Coverage** | UI, HTTP/Form, A11y, DB verification test suites | Fully passing automated test suites |
 | **M7: Reporting** | Native TestNG HTML/XML + Allure reporting with failure listeners | Persisted report artifacts |
-| **M8: CI/CD Pipeline** | Primary Jenkinsfile pipeline + GitHub Actions secondary gate | Executed CI pipeline logs |
+| **M8. Continuous integration** | GitHub Actions plus a revision-checked Jenkins regression |
 | **M9: Closure & Sign-off** | Self-assessed QA Sign-Off report generated directly from evidence | Persisted evidence artifacts in `evidence/` |

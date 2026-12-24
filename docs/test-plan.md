@@ -1,7 +1,7 @@
-# Master Test Plan — nopCommerce 4.90.8 Release
+# Master Test Plan — nopCommerce 5.00.1 Release
 
-> **Document ID:** PLAN-NOP-4.90.8<br>
-> **Release Target:** nopCommerce 4.90.8 (.NET 9, Docker Image: `nopcommerceteam/nopcommerce:4.90.8`)<br>
+> **Document ID:** PLAN-NOP-5.00.1<br>
+> **Release Target:** nopCommerce 5.00.1 (.NET 10, Docker Image: `nopcommerceteam/nopcommerce:5.00.1`)<br>
 > **Target Database:** Microsoft SQL Server 2022 (`mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04`)<br>
 > **Author & Approver:** Project Author acting as QA Lead (Self-assessed; no other reviewer was involved).<br>
 > **Last Reviewed:** 2026-12-24<br>
@@ -12,7 +12,7 @@
 
 ## 1. Plan Overview & Objectives
 
-This Master Test Plan operationalizes the quality assurance mandate for the nopCommerce 4.90.8 containerized deployment. It governs test execution schedules, suite structuring, resource allocation, and enforceable quality criteria.
+This Master Test Plan operationalizes the quality assurance mandate for the nopCommerce 5.00.1 containerized deployment. It governs test execution schedules, suite structuring, resource allocation, and enforceable quality criteria.
 
 ### 1.1 Quality Goals
 * **P1 Commercial Flow Integrity:** 100% automated pass rate across critical registration, login, search, cart, and checkout paths.
@@ -26,17 +26,17 @@ This Master Test Plan operationalizes the quality assurance mandate for the nopC
 
 ### 2.1 4-Member Module Ownership (Jira `NOPQA` & Qase `NOPQA`)
 
-| Member / Role | Assigned Modules | Jira Epics | Qase Plan (Planned) | Automated | Planned (Manual) | Total Cases |
+| Member / Role | Assigned Modules | Jira Epics | Qase plans | Automated | Planned (Manual) | Total Cases |
 |---|---|---|---|---:|---:|---:|
-| **Deependra Singh Rajput (Lead)** | `AUTH` (15), `API` (10), Framework & CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | [Plan 1](https://app.qase.io/plan/NOPQA/1) (`10`) · [Run 2](https://app.qase.io/run/NOPQA/dashboard/2) | 20 | 5 | **25** |
-| **Prajakt Kharat** | `CAT` (20), `ADM` (8) | `NOPQA-23`, `NOPQA-28` | [Plan 2](https://app.qase.io/plan/NOPQA/2) (`11`) · [Run 3](https://app.qase.io/run/NOPQA/dashboard/3) | 17 | 11 | **28** |
-| **Shivam Chauhan** | `CART` (16), `DB` (6), `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | [Plan 3](https://app.qase.io/plan/NOPQA/3) (`11`) | 20 | 8 | **28** |
-| **Shankar Joshi** | `CHK` (15), `CUST` (10), `NFR` (4) | `NOPQA-41`, `NOPQA-46` | [Plan 4](https://app.qase.io/plan/NOPQA/4) (`15`) | 18 | 11 | **29** |
-| **Total** | **10 Modules (110 Cases)** | **10 Epics** | **4 original plans** | **75** | **35** | **110** |
+| **Deependra Singh Rajput (Lead)** | `AUTH` (15), `API` (10), Framework & CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 20 | 5 | **25** |
+| **Prajakt Kharat** | `CAT` (20), `ADM` (8) | `NOPQA-23`, `NOPQA-28` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 17 | 11 | **28** |
+| **Shivam Chauhan** | `CART` (16), `DB` (6), `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 20 | 8 | **28** |
+| **Shankar Joshi** | `CHK` (15), `CUST` (10), `NFR` (4) | `NOPQA-41`, `NOPQA-46` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 18 | 11 | **29** |
+| **Total** | **10 Modules (110 Cases)** | **10 Epics** | **Plans 5 and 6** | **75** | **35** | **110** |
 
-The linked Jira assignments and Qase plans record the earlier 47-case manual scope. The local import files now contain 75 automated and 35 planned cases. Reconcile the 12 newly automated cases before the next manual run.
+[Qase Plan 5](https://app.qase.io/plan/NOPQA/5) groups 35 cases for manual execution. [Plan 6](https://app.qase.io/plan/NOPQA/6) groups 75 automated cases. Plans 1-4 and their earlier runs retain the original scope. Use the existing cases and record manual outcomes only after execution.
 
-*All module tickets are assigned in Jira (`NOPQA-58` Done; labels `owner-lead`, `owner-prajakt`, `owner-shivam`, `owner-shankar`), and all 110 test cases are imported into **Qase (`https://app.qase.io/project/NOPQA`)** across 10 module suites (original import of 63 automated and 47 planned). Individual planned cases may be reassigned back to the QA Lead in Jira/Qase during execution if any teammate requires support. Qase Free allows 2 concurrent active Test Runs (`Run 2` & `Run 3` active; `Plans 3 & 4` ready to launch next) with 30-day run retention; canonical CSV backups remain in `docs/test-cases.csv` and `qa-management/imports/`.*
+[GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips. Team ownership remains recorded in Jira. Confirm run capacity before scheduling another manual run.
 
 ### 2.2 In-Scope Features (Grounded in Verified AUT)
 
@@ -119,7 +119,7 @@ To avoid known Maven/Surefire group filtering friction (`-Dgroups` vs `suiteXmlF
 | Automated Test Code | `src/test/java/...` | Java 21 POM implementation |
 | Surefire XML Execution Reports | `evidence/surefire-reports/testng-results.xml` | Retained execution artifact |
 | Failure Evidence (Screenshots/Traces)| `evidence/failures/`, `evidence/traces/` | Persisted on test failure (git-ignored) |
-| k6 Performance Summary | `evidence/performance/k6-summary.json` | Machine-generated benchmark |
+| k6 Performance Summary | `evidence/performance/k6-summary.json` | Historical 4.90.8 benchmark |
 | Defect Log & Jira Tracking | `docs/defect-log.md`, Jira `NOPQA` (`NOPQA-59`, `NOPQA-60`) | Real defects tracked transparently |
 | Final Test Closure & Sign-off | `docs/test-closure-report.md` | Self-assessed summary |
 
@@ -127,5 +127,4 @@ To avoid known Maven/Surefire group filtering friction (`-Dgroups` vs `suiteXmlF
 
 ## 6. Execution Approvals & Sign-Off
 
-> **Sign-off Governance:**<br>
-> This Master Test Plan is self-assessed by the project author acting as QA Lead. No external stakeholders, Product Owners, or Development Leads are fabricated. The local results support a separate release decision after risk review.
+The QA lead records the [assessment](qa-sign-off.md) for the tested revision. Before a release decision, review open defects, manual results and any accepted risk. A successful pipeline covers only the automated scope.

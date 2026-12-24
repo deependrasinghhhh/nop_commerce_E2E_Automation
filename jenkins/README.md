@@ -23,6 +23,14 @@ Create these four **Secret text** credentials in the Jenkins Credentials Store. 
 
 Do not use a setup script that creates credentials or generates tokens. If the previously checked-in setup script was used, revoke the tokens it created and replace any affected credentials.
 
+## Current NOPQA setup
+
+The local controller has a separate job named nopCommerce-Actions-Bridge. It checks GitHub every ten minutes for the latest successful main push to jenkins-trigger.yml. It requires the configuration job to have passed and direct dispatch to have been skipped. It compares main with the push SHA, starts nopCommerce-E2E-Automation-Pipeline with EXPECTED_SHA and waits for the downstream result.
+
+The bridge remembers the last dispatched SHA in its workspace. It can coalesce several pushes. An HTTP 403 from the public GitHub API can indicate rate limiting. Check the reset time and the next poll before retrying. A bridge success with no new SHA means no regression was requested. Check the downstream test totals and checkout SHA separately.
+
+This bridge is local Jenkins configuration. The job template below does not install it. Keep SCM polling disabled while it is in use. If switching to HTTPS, disable the bridge before enabling direct dispatch. After a v5 restore, confirm the local QA_DB_ID parameter matches the new database.
+
 ## Choose one trigger
 
 For a local controller, the job template polls the tracked main branch every 15 minutes. Existing jobs retain their current configuration. Enable Poll SCM with `H/15 * * * *` in the job if required. A GitHub-hosted runner cannot reach a local loopback controller. Keep inbound access private.

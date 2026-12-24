@@ -1,19 +1,19 @@
-# Project Synopsis — End-to-End QA Automation & Testing for nopCommerce 4.90.8
+# Project Synopsis — End-to-End QA Automation & Testing for nopCommerce 5.00.1
 
-> **Document ID:** SYN-NOP-4.90.8<br>
-> **Project Title:** Enterprise End-to-End QA Automation Framework for nopCommerce 4.90.8<br>
+> **Document ID:** SYN-NOP-5.00.1<br>
+> **Project Title:** Enterprise End-to-End QA Automation Framework for nopCommerce 5.00.1<br>
 > **Repository:** `https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation`<br>
 > **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)<br>
 > **Qase TCM Project:** `NOPQA` (`https://app.qase.io/project/NOPQA` · Plans: `https://app.qase.io/plan/NOPQA` · Runs: `https://app.qase.io/run/NOPQA`)<br>
 > **Project Lead:** Deependra Singh Rajput (QA Automation Lead) | **Team Size:** 4 Members (all assigned in Jira & invited to Qase)<br>
 > **Updated Date:** 2026-12-24<br>
-> **Local verification:** `fix/qa-audit-hardening` based on `21e4df0`
+> **Verified build** [GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips.
 
 ---
 
 ## 1. Abstract
 
-This project delivers a containerized **End-to-End Quality Assurance (QA) Automation and Test Management solution** for **nopCommerce 4.90.8** (an open-source ASP.NET Core `.NET 9` e-commerce platform backed by Microsoft SQL Server 2022). Built with **Java 21 LTS, Playwright Java 1.49.0, TestNG 7.10.2, Maven, Axe-Playwright, Allure 2.29.0, k6, Docker Compose, GitHub Actions, and Jenkins**, the framework validates storefront UI workflows, administration operations, HTTP/CSRF protocol integrity, direct SQL Server persistence, WCAG 2.1 Level AA accessibility, and responsive/load performance SLAs—while maintaining automated machine-verified traceability between requirements, test cases, Java code, and execution reports.
+This project delivers a containerized **End-to-End Quality Assurance (QA) Automation and Test Management solution** for **nopCommerce 5.00.1** (an open-source ASP.NET Core `.NET 10` e-commerce platform backed by Microsoft SQL Server 2022). Built with **Java 21 LTS, Playwright Java 1.66.1, TestNG 7.10.2, Maven, Axe-Playwright, Allure 2.29.0, k6, Docker Compose, GitHub Actions, and Jenkins**, the framework validates storefront UI workflows, administration operations, HTTP/CSRF protocol integrity, direct SQL Server persistence, WCAG 2.1 Level AA accessibility, and responsive/load performance SLAs—while maintaining automated machine-verified traceability between requirements, test cases, Java code, and execution reports.
 
 ---
 
@@ -29,7 +29,7 @@ Modern e-commerce platforms undergo frequent changes across storefront flows, pr
 
 ## 3. Project Objectives
 
-1. **Isolated & Reproducible AUT:** Run nopCommerce 4.90.8 and SQL Server 2022 locally and in CI using Docker Compose and an idempotent bootstrap script (`docker/bootstrap-aut.sh`).
+1. **Isolated & Reproducible AUT:** Run nopCommerce 5.00.1 and SQL Server 2022 locally and in CI using Docker Compose and an idempotent bootstrap script (`docker/bootstrap-aut.sh`).
 2. **Maintainable, Thread-Safe Automation:** Implement a Page Object Model (POM) framework with `ThreadLocal` browser/context isolation, zero hardcoded sleeps (`Thread.sleep`), and automatic failure screenshot/trace capture.
 3. **Multi-Layer Quality Coverage:** Cover UI (Storefront + Admin), HTTP/CSRF probing, SQL Server persistence, WCAG 2.1 AA accessibility, and non-functional responsive/SLA/load checks.
 4. **Automated Traceability & Reporting:** Maintain 1:1 parity across `docs/requirements.md`, `docs/test-cases.csv`, `@TestCase` Java annotations, and TestNG XML results via `scripts/reconcile_rtm.py`.
@@ -56,13 +56,13 @@ Modern e-commerce platforms undergo frequent changes across storefront flows, pr
 | Layer | Technology / Version |
 |---|---|
 | Language & Build | Java 21 LTS (`maven.compiler.release=21`), Apache Maven (`3.9.6`) |
-| Browser & HTTP Automation | Playwright Java `1.49.0` (`APIRequestContext` + Chromium/Firefox/WebKit) |
+| Browser & HTTP Automation | Playwright Java `1.66.1` (`APIRequestContext` + Chromium/Firefox/WebKit) |
 | Test Runner & Parallelism | TestNG `7.10.2` (`parallel="classes"`, dynamic `-DthreadCount`) |
 | Database & Pooling | Microsoft SQL Server 2022 (`2022-CU27-ubuntu-22.04`), `mssql-jdbc:12.8.1.jre11`, HikariCP `5.1.0` |
 | Accessibility & Load | Deque `axe-core/playwright:4.6.0` (WCAG 2.1 A/AA), Grafana k6 `v0.54.0` |
 | Reporting & Traceability | Allure `2.29.0`, TestNG Surefire HTML/XML, Python `scripts/reconcile_rtm.py` |
-| Containerization & CI/CD | Docker Compose (`nopcommerceteam/nopcommerce:4.90.8`), GitHub Actions, Jenkins |
-| Project & Test Management | Jira Cloud (`NOPQA`), Qase Free (`https://app.qase.io/project/NOPQA` — 4 users, 110 cases, 4 plans) |
+| Containerization & CI/CD | Docker Compose (`nopcommerceteam/nopcommerce:5.00.1`), GitHub Actions, Jenkins |
+| Project & Test Management | Jira Cloud (`NOPQA`), Qase Free (`https://app.qase.io/project/NOPQA` — 4 users, 110 cases, 6 plans) |
 
 ---
 
@@ -85,17 +85,16 @@ Key architectural safeguards include per-method isolated `BrowserContext` creati
 
 While the automation baseline and CI/CD pipelines were architected by the QA Lead, execution, manual test management, and module ownership are balanced across **4 team members** in both **Jira** (`NOPQA`, onboarding `NOPQA-58` complete) and **Qase** (`https://app.qase.io/project/NOPQA`). Individual planned manual cases can be reassigned back to the QA Lead in Jira/Qase during execution if any member requires assistance:
 
-| Role / Member | Assigned Modules | Jira Epics | Qase Test Plan (Planned) | Automated | Planned (Manual) | Total Cases |
+| Role / Member | Assigned Modules | Jira Epics | Qase plans | Automated | Planned (Manual) | Total Cases |
 |---|---|---|---|---:|---:|---:|
-| **Deependra Singh Rajput (Lead)** | `AUTH` (15) + `API` (10) + Framework/CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | [Plan 1](https://app.qase.io/plan/NOPQA/1) (`10`) · [Run 2](https://app.qase.io/run/NOPQA/dashboard/2) | 20 | 5 | **25** |
-| **Prajakt Kharat** | `CAT` (20) + `ADM` (8) | `NOPQA-23`, `NOPQA-28` | [Plan 2](https://app.qase.io/plan/NOPQA/2) (`11`) · [Run 3](https://app.qase.io/run/NOPQA/dashboard/3) | 17 | 11 | **28** |
-| **Shivam Chauhan** | `CART` (16) + `DB` (6) + `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | [Plan 3](https://app.qase.io/plan/NOPQA/3) (`11`) | 20 | 8 | **28** |
-| **Shankar Joshi** | `CHK` (15) + `CUST` (10) + `NFR` (4) | `NOPQA-41`, `NOPQA-46` | [Plan 4](https://app.qase.io/plan/NOPQA/4) (`15`) | 18 | 11 | **29** |
-| **Total** | **10 Modules** | **10 Epics** | **4 original plans** | **75** | **35** | **110** |
+| **Deependra Singh Rajput (Lead)** | `AUTH` (15) + `API` (10) + Framework/CI/CD | `NOPQA-1`, `NOPQA-13`, `NOPQA-18`, `NOPQA-51` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 20 | 5 | **25** |
+| **Prajakt Kharat** | `CAT` (20) + `ADM` (8) | `NOPQA-23`, `NOPQA-28` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 17 | 11 | **28** |
+| **Shivam Chauhan** | `CART` (16) + `DB` (6) + `A11Y` (6) | `NOPQA-31`, `NOPQA-36` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 20 | 8 | **28** |
+| **Shankar Joshi** | `CHK` (15) + `CUST` (10) + `NFR` (4) | `NOPQA-41`, `NOPQA-46` | [Manual](https://app.qase.io/plan/NOPQA/5) and [automated](https://app.qase.io/plan/NOPQA/6) | 18 | 11 | **29** |
+| **Total** | **10 Modules** | **10 Epics** | **Plans 5 and 6** | **75** | **35** | **110** |
 
-The linked Jira assignments and Qase plans record the earlier 47-case manual scope. The local import files now contain 75 automated and 35 planned cases. Reconcile the 12 newly automated cases before the next manual run.
+[Qase Plan 5](https://app.qase.io/plan/NOPQA/5) groups 35 cases for manual execution. [Plan 6](https://app.qase.io/plan/NOPQA/6) groups 75 automated cases. Plans 1-4 and their earlier runs retain the original scope. Use the existing cases and record manual outcomes only after execution.
 
-*Qase Free caps active Test Runs at `2` concurrently and retains Test Run history for `30 days`; all 110 test cases and 4 Test Plans persist in Qase, backed up in GitHub under `docs/test-cases.csv` and `qa-management/imports/`.*
 
 ---
 
@@ -109,25 +108,11 @@ The linked Jira assignments and Qase plans record the earlier 47-case manual sco
 
 ---
 
-## 8. Verified Results & Key Findings
+## 8. Verified results and findings
 
-The local Chromium regression on Windows 11 passed **75/75** with no skips in 178.2 seconds of Surefire time (JDK 26.0.2, Java 21 target). It covered 3 smoke, 48 UI, 9 API, 5 database, 6 accessibility and 4 non-functional tests. Firefox and WebKit each passed the three smoke tests.
+[GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips. Coverage is 75 of 110 cases. All 38 P1 cases are automated. The remaining 26 P2 and nine P3 cases still need separate execution evidence.
 
-### Historical comparison on main at `4a5f772`
-
-* **Full Regression Suite (Local & Jenkins Build `#30`):** **63 / 63 passed** (`0` failed, `0` skipped) — Smoke (`3/3`), UI (`41/41`), API (`6/6`), DB (`4/4`), A11y (`5/5`), NFR (`4/4`). Local runtime: `74.56s` Surefire; Jenkins Build `#30`: `3m 6s` total (`109.8s` Surefire).
-* **GitHub Actions (`Smoke Test Gate #42`, Run `48970349943`):** `browser-smoke-gate` and `api-contract-gate` both passed (`2m 16s`).
-
-### Current evidence
-
-* **RTM Integrity (`scripts/reconcile_rtm.py --verify-only`):** `0` duplicate IDs, `0` orphan IDs, `56/56` non-deferred requirements covered in `docs/test-cases.csv` (`4` architectural NFRs explicitly deferred).
-* **k6 Load Benchmark (`evidence/performance/k6-summary.json`):** `25` peak VUs over `174.51s`, `1,961` HTTP requests, `0%` error rate, median `82.82ms`, `p95 = 249.58ms` (`< 2500ms` threshold).
-* **Findings recorded in `docs/defect-log.md`:**
-  * **`DEF-A11Y-001` (`NOPQA-59` — Open / Accepted Upstream Debt):** Stock nopCommerce 4.90.8 CSS renders white text on `#4ab2f1` primary buttons at **2.35:1** contrast (`serious` WCAG 2.1 AA violation across eight states; `0` `critical` violations).
-  * **`DEF-A11Y-002` (local finding)** Product links need an additional visual cue. Review the 87 incomplete axe node checks manually.
-  * **`DEF-001` (`NOPQA-60` — Mitigated):** Public `demo.nopcommerce.com` blocked by Cloudflare Turnstile; mitigated via isolated Docker stack and `ConfigReader` URL guard.
-
----
+The GitHub suite ran for 57.49 seconds. This excludes environment preparation and artifact publication. Eight axe scans recorded 68 serious contrast occurrences and one serious link finding. The team must review 78 incomplete node checks. See the [release record](release-evidence.md).
 
 ## 9. Limitations & Future Enhancements
 
@@ -140,13 +125,4 @@ The local Chromium regression on Windows 11 passed **75/75** with no skips in 17
 
 All 38 P1 cases passed. Automation covers 75 of 110 cases and maps to 49 of the 56 active requirements. The four-person team can use the linked Jira and Qase plans to coordinate manual follow-up.
 
----
-
-## 11. Submission Document Index
-
-1. **Project Synopsis:** `docs/project-synopsis.md` *(this document)*
-2. **Test Plan Document:** `docs/test-plan.md`
-3. **Test Strategy Document:** `docs/test-strategy.md`
-4. **Software Requirement Specification (SRS):** `docs/requirements.md`
-5. **Test Cases Catalog:** `docs/test-cases.md` (human-readable) & `docs/test-cases.csv` (machine-readable source)
-6. **Supporting Evidence & Reports:** `docs/traceability-matrix.md`, `docs/execution-summary.md`, `docs/defect-log.md`, `docs/risk-register.md`, `docs/qa-sign-off.md`, `evidence/`
+See the [document index](README.md) for the handbook, test plan, strategy, requirements, cases and release evidence.

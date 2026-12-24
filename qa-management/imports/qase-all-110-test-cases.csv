@@ -9,7 +9,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ,,,,,,,,,,,,,,,,,,,,8,,CHK - Checkout Flow & Order Placement,1,,
 ,,,,,,,,,,,,,,,,,,,,9,,"CUST - Customer Profile, Address CRUD & Reviews",1,,
 ,,,,,,,,,,,,,,,,,,,,10,,"NFR - Non-Functional, Responsive & SLA",1,,
-1,[TC-AUTH-001] Successful User Registration with Valid Data,Requirement: REQ-AUTH-001 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-001,REQ-AUTH-001,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+1,[TC-AUTH-001] Successful User Registration with Valid Data,Requirement: REQ-AUTH-001 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-001,REQ-AUTH-001,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""select gender""
 3. ""enter unique email plus valid name\/company\/password""
 4. ""click Register""
@@ -22,14 +22,14 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 3. """"
 4. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-2,[TC-AUTH-002] Registration with Missing First Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-002,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+2,[TC-AUTH-002] Registration with Missing First Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-002,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""click Register without filling mandatory fields""
 ","1. """"
 2. ""FirstName; LastName; Email; and Password\/ConfirmPassword required validation errors are visible""
 ","1. """"
 2. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-3,[TC-AUTH-003] Registration with Missing Last Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-003,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+3,[TC-AUTH-003] Registration with Missing Last Name,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-003,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""fill all mandatory fields except Last Name""
 3. ""click Register""
 ","1. """"
@@ -39,7 +39,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-4,[TC-AUTH-004] Registration with Missing Email,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-004,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+4,[TC-AUTH-004] Registration with Missing Email,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-004,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""fill all mandatory fields except Email""
 3. ""click Register""
 ","1. """"
@@ -49,7 +49,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-5,[TC-AUTH-005] Registration with Invalid Email Format,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-005,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+5,[TC-AUTH-005] Registration with Invalid Email Format,Requirement: REQ-AUTH-002 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-005,REQ-AUTH-002,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""enter 'invalid-email-format' with valid name and matching passwords""
 3. ""click Register""
 ","1. """"
@@ -59,7 +59,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-6,[TC-AUTH-006] Registration with Existing Registered Email,Requirement: REQ-AUTH-003 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-006,REQ-AUTH-003,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Register unique email via \/register""
+6,[TC-AUTH-006] Registration with Existing Registered Email,Requirement: REQ-AUTH-003 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-006,REQ-AUTH-003,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Register unique email via \/register""
 2. ""log out""
 3. ""navigate to \/register and resubmit exact same email""
 ","1. """"
@@ -69,7 +69,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-7,[TC-AUTH-007] Registration with Password Shorter than Policy,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-007,REQ-AUTH-004,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+7,[TC-AUTH-007] Registration with Password Shorter than Policy,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-007,REQ-AUTH-004,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""enter a password shorter than 6 characters""
 3. ""submit form""
 ","1. """"
@@ -79,7 +79,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-8,[TC-AUTH-008] Registration with Mismatched Password Confirmation,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-008,REQ-AUTH-004,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
+8,[TC-AUTH-008] Registration with Mismatched Password Confirmation,Requirement: REQ-AUTH-004 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-008,REQ-AUTH-004,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/register""
 2. ""fill unique email and different Password vs ConfirmPassword values""
 3. ""click Register""
 ","1. """"
@@ -99,7 +99,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-10,[TC-AUTH-010] Login with Unregistered Email Address,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-010,REQ-AUTH-006,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
+10,[TC-AUTH-010] Login with Unregistered Email Address,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-010,REQ-AUTH-006,owner-lead,NOPQA-13",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
 2. ""submit an unregistered email address and arbitrary password""
 ","1. """"
 2. ""Login error 'Login was unsuccessful' \/ 'No customer account found' is displayed""
@@ -116,7 +116,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-12,[TC-AUTH-012] Login with Blank Credentials,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-012,REQ-AUTH-006,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
+12,[TC-AUTH-012] Login with Blank Credentials,Requirement: REQ-AUTH-006 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-012,REQ-AUTH-006,owner-lead,NOPQA-13",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/login""
 2. ""leave email blank with a password and submit login form""
 ","1. """"
 2. ""Email validation error contains 'Please enter your email'""
@@ -143,7 +143,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-15,[TC-AUTH-015] Password Recovery with Non-Existent Email,Requirement: REQ-AUTH-008 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-AUTH-015,REQ-AUTH-008,owner-lead,NOPQA-13",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/passwordrecovery""
+15,[TC-AUTH-015] Password Recovery with Non-Existent Email,Requirement: REQ-AUTH-008 | Test Type: UI | Jira Epic: NOPQA-13 | Catalog Status: Planned,Isolated nopCommerce 5.00.1 container active,,"TC-AUTH-015,REQ-AUTH-008,owner-lead,NOPQA-13",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/passwordrecovery""
 2. ""enter unregistered email""
 3. ""click Recover""
 ","1. """"
@@ -153,7 +153,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,1,,AUTH - Authentication & Account Lifecycle,,,no
-16,[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+16,[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
 2. ""inspect page title and header controls""
 ","1. """"
 2. ""Title matches nopCommerce\/Your store; logo; top menu; search input; and cart link are visible""
@@ -167,7 +167,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 ",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
-18,"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+18,"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
 2. ""check top navigation category items""
 ","1. """"
 2. ""Computers; Electronics; and Apparel links are visible in top menu""
@@ -222,14 +222,14 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 ",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
-28,[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+28,[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
 2. ""search for 'xyznonexistentproduct999'""
 ","1. """"
 2. ""URL reflects query and no-result message container is visible""
 ","1. """"
 2. """"
 ",,,3,,"CAT - Catalog Browsing, Search & Sorting",,,no
-29,[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/search?q=a""
+29,[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/search?q=a""
 2. ""inspect search warning element""
 ","1. """"
 2. ""Warning banner is visible containing 'minimum length is 3 characters'""
@@ -615,7 +615,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 ",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
-73,[TC-CUST-007] Submit Contact Us Form with Valid Data,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-CUST-007,REQ-CUST-005,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/contactus""
+73,[TC-CUST-007] Submit Contact Us Form with Valid Data,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 5.00.1 container active,,"TC-CUST-007,REQ-CUST-005,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/contactus""
 2. ""fill Full Name""
 3. ""Email""
 4. ""and Enquiry""
@@ -631,7 +631,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 4. """"
 5. """"
 ",,,9,,"CUST - Customer Profile, Address CRUD & Reviews",,,no
-74,[TC-CUST-008] Submit Contact Us Form with Missing Email,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 container active,,"TC-CUST-008,REQ-CUST-005,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/contactus""
+74,[TC-CUST-008] Submit Contact Us Form with Missing Email,Requirement: REQ-CUST-005 | Test Type: UI | Jira Epic: NOPQA-46 | Catalog Status: Planned,Isolated nopCommerce 5.00.1 container active,,"TC-CUST-008,REQ-CUST-005,owner-member-4,NOPQA-46",low,minor,functional,positive,to-be-automated,actual,no,unknown,classic,"1. ""Navigate to \/contactus""
 2. ""omit Email field""
 3. ""submit enquiry form""
 ","1. """"
@@ -717,23 +717,23 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 ",,,4,,ADM - Administration Portal,,,no
-85,[TC-API-001] HTTP GET Public Route - Home Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-001,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/ request""
+85,[TC-API-001] HTTP GET Public Route - Home Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-001,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/ request""
 ","1. ""HTTP 200 OK received and HTML payload contains 'nopCommerce'""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-86,[TC-API-002] HTTP GET Public Route - Register Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-002,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/register request""
+86,[TC-API-002] HTTP GET Public Route - Register Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-002,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/register request""
 ","1. ""HTTP 200 OK received and response text contains 'Register'""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-87,[TC-API-003] HTTP GET Public Route - Login Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-003,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/login request""
+87,[TC-API-003] HTTP GET Public Route - Login Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-003,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/login request""
 ","1. ""HTTP 200 OK received with non-null content-type header containing 'text\/html'""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-88,[TC-API-004] HTTP GET Public Route - Cart Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-004,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/cart request""
+88,[TC-API-004] HTTP GET Public Route - Cart Page Status,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-004,REQ-API-001,owner-lead,NOPQA-18",high,critical,integration,positive,automated,actual,no,api,classic,"1. ""Send Playwright APIRequestContext GET \/cart request""
 ","1. ""HTTP 200 OK received with shopping cart page HTML""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-89,[TC-API-005] HTTP GET Non-Existent Route 404 Handling,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-005,REQ-API-001,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/non-existent-page-qa-probe-404 via APIRequestContext""
+89,[TC-API-005] HTTP GET Non-Existent Route 404 Handling,Requirement: REQ-API-001 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-005,REQ-API-001,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/non-existent-page-qa-probe-404 via APIRequestContext""
 ","1. ""Response status is HTTP 404 Not Found or 302 redirect""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
@@ -741,22 +741,22 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. ""HTTP 302 Found redirects unauthenticated caller to \/login""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-91,[TC-API-007] HTTP GET Protected Route - Admin Dashboard Redirect,Requirement: REQ-API-002 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-007,REQ-API-002,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/Admin via APIRequestContext with maxRedirects=0""
+91,[TC-API-007] HTTP GET Protected Route - Admin Dashboard Redirect,Requirement: REQ-API-002 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-007,REQ-API-002,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/Admin via APIRequestContext with maxRedirects=0""
 ","1. ""Response returns HTTP 302 Found with Location header redirecting to login""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-92,[TC-API-008] Anti-Forgery Token Issuance in Registration Form,Requirement: REQ-API-003 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-008,REQ-API-003,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/register""
+92,[TC-API-008] Anti-Forgery Token Issuance in Registration Form,Requirement: REQ-API-003 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-008,REQ-API-003,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send GET \/register""
 2. ""parse DOM for __RequestVerificationToken and cookies""
 ","1. """"
 2. ""Hidden input token and anti-forgery cookie are both present""
 ","1. """"
 2. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-93,[TC-API-009] HTTP POST Login without Anti-Forgery Token Rejection,Requirement: REQ-API-004 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-009,REQ-API-004,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send POST \/login with form fields Email\/Password and no anti-forgery token""
+93,[TC-API-009] HTTP POST Login without Anti-Forgery Token Rejection,Requirement: REQ-API-004 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-009,REQ-API-004,owner-lead,NOPQA-18",medium,normal,integration,positive,automated,actual,no,api,classic,"1. ""Send POST \/login with form fields Email\/Password and no anti-forgery token""
 ","1. ""Server rejects forged\/tokenless POST with HTTP 400 Bad Request""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
-94,[TC-API-010] Security Headers Presence on HTTP Responses,Requirement: REQ-API-005 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Isolated nopCommerce 4.90.8 HTTP endpoint reachable,,"TC-API-010,REQ-API-005,owner-lead,NOPQA-18",low,minor,integration,positive,to-be-automated,actual,no,api,classic,"1. ""Send GET \/ and inspect response headers""
+94,[TC-API-010] Security Headers Presence on HTTP Responses,Requirement: REQ-API-005 | Test Type: API | Jira Epic: NOPQA-18 | Catalog Status: Planned,Isolated nopCommerce 5.00.1 HTTP endpoint reachable,,"TC-API-010,REQ-API-005,owner-lead,NOPQA-18",low,minor,integration,positive,to-be-automated,actual,no,api,classic,"1. ""Send GET \/ and inspect response headers""
 ","1. ""Expected hardening headers (e.g. X-Content-Type-Options) are verified""
 ","1. """"
 ",,,2,,API - HTTP Protocol & CSRF Security Probes,,,no
@@ -871,7 +871,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,7,,A11Y - Accessibility Compliance (WCAG 2.1 AA),,,no
-107,[TC-NFR-001] Responsive Viewport Layout Adaptation (Desktop & Mobile),Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-001,REQ-NFR-006,owner-member-4,NOPQA-46",high,critical,performance,positive,automated,actual,no,unknown,classic,"1. ""Load \/ with WaitUntilState.LOAD and verify .header-menu .menu visible at 1920x1080""
+107,[TC-NFR-001] Responsive Viewport Layout Adaptation (Desktop & Mobile),Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-NFR-001,REQ-NFR-006,owner-member-4,NOPQA-46",high,critical,performance,positive,automated,actual,no,unknown,classic,"1. ""Load \/ with WaitUntilState.LOAD and verify .header-menu .menu visible at 1920x1080""
 2. ""resize to 375x667""
 3. ""check #small-searchterms & horizontal scrollWidth""
 ","1. """"
@@ -881,7 +881,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no
-108,[TC-NFR-002] Mobile Viewport Navigation Hamburger Menu Trigger,Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-002,REQ-NFR-006,owner-member-4,NOPQA-46",medium,normal,performance,positive,automated,actual,no,unknown,classic,"1. ""Resize viewport to 375x667""
+108,[TC-NFR-002] Mobile Viewport Navigation Hamburger Menu Trigger,Requirement: REQ-NFR-006 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-NFR-002,REQ-NFR-006,owner-member-4,NOPQA-46",medium,normal,performance,positive,automated,actual,no,unknown,classic,"1. ""Resize viewport to 375x667""
 2. ""load \/ with WaitUntilState.LOAD""
 3. ""inspect mobile menu toggle""
 ","1. """"
@@ -891,11 +891,11 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 ",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no
-109,[TC-NFR-003] Storefront Page Load Performance SLA (<15000ms),Requirement: REQ-NFR-003 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-003,REQ-NFR-003,owner-member-4,NOPQA-46",high,critical,performance,positive,automated,actual,no,unknown,classic,"1. ""Measure elapsed monotonic System.nanoTime() for full load navigate('\/' WaitUntilState.LOAD) plus .header-logo visibility""
+109,[TC-NFR-003] Storefront Page Load Performance SLA (<15000ms),Requirement: REQ-NFR-003 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-NFR-003,REQ-NFR-003,owner-member-4,NOPQA-46",high,critical,performance,positive,automated,actual,no,unknown,classic,"1. ""Measure elapsed monotonic System.nanoTime() for full load navigate('\/' WaitUntilState.LOAD) plus .header-logo visibility""
 ","1. ""Elapsed full page load plus header visibility completes under 15000 ms""
 ","1. """"
 ",,,10,,"NFR - Non-Functional, Responsive & SLA",,,no
-110,[TC-NFR-004] Verify Zero HTTP 500 Internal Server Errors on Core Assets,Requirement: REQ-NFR-007 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-NFR-004,REQ-NFR-007,owner-member-4,NOPQA-46",medium,normal,performance,positive,automated,actual,no,unknown,classic,"1. ""Attach Playwright onResponse listener recording status >= 500""
+110,[TC-NFR-004] Verify Zero HTTP 500 Internal Server Errors on Core Assets,Requirement: REQ-NFR-007 | Test Type: NFR | Jira Epic: NOPQA-46 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-NFR-004,REQ-NFR-007,owner-member-4,NOPQA-46",medium,normal,performance,positive,automated,actual,no,unknown,classic,"1. ""Attach Playwright onResponse listener recording status >= 500""
 2. ""load \/ with WaitUntilState.LOAD""
 3. ""check header logo""
 ","1. """"
