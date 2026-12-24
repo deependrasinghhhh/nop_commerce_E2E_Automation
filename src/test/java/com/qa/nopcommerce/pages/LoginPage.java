@@ -23,7 +23,7 @@ public class LoginPage extends BasePage {
         this.rememberMeCheckbox = page.locator("#RememberMe");
         this.forgotPasswordLink = page.locator("a[href*='passwordrecovery']");
         this.loginButton = page.locator("button.login-button");
-        this.emailError = page.locator("#Email-error");
+        this.emailError = page.locator("[data-valmsg-for='Email']:visible");
         this.validationSummaryError = page.locator(".message-error.validation-summary-errors");
     }
 

@@ -18,6 +18,7 @@ pipeline {
     agent any
 
     parameters {
+        string(name: 'EXPECTED_SHA', defaultValue: '', description: 'Full Git commit from GitHub dispatch. Leave empty for local SCM builds.')
         choice(name: 'SUITE', choices: ['suites/regression.xml', 'suites/commerce.xml', 'suites/smoke.xml', 'suites/api.xml', 'suites/ui.xml', 'suites/db.xml', 'suites/nfr.xml', 'suites/a11y.xml'], description: 'TestNG Suite XML file to execute')
         choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Browser family for UI test execution')
         booleanParam(name: 'HEADLESS', defaultValue: true, description: 'Run browser in headless mode')
@@ -53,8 +54,17 @@ pipeline {
                            evidence/failures/* evidence/traces/* evidence/reports/* \
                            evidence/surefire-reports/*.dumpstream reports .ci || true
                 '''
+                sh '''
+                    set -eu
+                    actual=$(git rev-parse --verify HEAD)
+                    echo "Checked out $actual"
+                    if [ -n "${EXPECTED_SHA:-}" ] && [ "$actual" != "$EXPECTED_SHA" ]; then
+                        echo "Revision mismatch. Refusing to run against a different commit." >&2
+                        exit 1
+                    fi
+                '''
                 script {
-                    runWithToolchain('java -version && mvn -version')
+                    runWithToolchain('java -version && mvn -version && bash scripts/prepare-maven.sh')
                 }
             }
         }
@@ -188,11 +198,12 @@ pipeline {
                 }
 
                 if (fileExists('target/surefire-reports/TEST-TestSuite.xml')) {
-                    try {
-                        junit allowEmptyResults: true, testResults: 'target/surefire-reports/TEST-TestSuite.xml'
-                    } catch (Throwable t) {
-                        echo "Notice: JUnit report step skipped or failed: ${t.message}"
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        junit allowEmptyResults: false, testResults: 'target/surefire-reports/TEST-TestSuite.xml'
                     }
+                } else {
+                    currentBuild.result = 'FAILURE'
+                    echo "Missing Surefire evidence"
                 }
 
                 if (params.ENABLE_TREND_HISTORY && fileExists('target/allure-results') && fileExists('.ci/allure-history/history')) {
@@ -208,41 +219,23 @@ pipeline {
 
             script {
                 if (fileExists('target/allure-results')) {
-                    try {
-                        runWithToolchain('mvn allure:report || true')
-                        archiveArtifacts artifacts: 'target/site/allure-maven-plugin/**/*', allowEmptyArchive: true
-                    } catch (Throwable t) {
-                        echo "Notice: Maven allure:report generation skipped or failed: ${t.message}"
-                    }
-
-                    boolean pluginHistorySaved = false
-                    try {
-                        allure includeProperties: false, jdk: '', results: [[path: 'target/allure-results']]
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        runWithToolchain('mvn -B -ntp allure:report')
+                        sh 'test -s target/site/allure-maven-plugin/index.html'
+                        archiveArtifacts artifacts: 'target/site/allure-maven-plugin/**/*', allowEmptyArchive: false
                         if (params.ENABLE_TREND_HISTORY && currentBuild.result != 'ABORTED') {
                             sh '''
-                                if [ -d "allure-report/history" ]; then
-                                    rm -rf "${JENKINS_HOME}/allure-history/${JOB_NAME}/history"
-                                    mkdir -p "${JENKINS_HOME}/allure-history/${JOB_NAME}"
-                                    cp -r allure-report/history "${JENKINS_HOME}/allure-history/${JOB_NAME}/"
-                                fi
+                                set -eu
+                                history="${JENKINS_HOME}/allure-history/${JOB_NAME}"
+                                test -d target/site/allure-maven-plugin/history
+                                mkdir -p "$history/history"
+                                cp -r target/site/allure-maven-plugin/history/. "$history/history/"
                             '''
-                            pluginHistorySaved = true
                         }
-                    } catch (Throwable t) {
-                        echo "Notice: Allure Plugin step skipped or not installed: ${t.message}"
-                    }
-
-                    if (!pluginHistorySaved && params.ENABLE_TREND_HISTORY && currentBuild.result != 'ABORTED') {
-                        sh '''
-                            if [ -d "target/site/allure-maven-plugin/history" ]; then
-                                rm -rf "${JENKINS_HOME}/allure-history/${JOB_NAME}/history"
-                                mkdir -p "${JENKINS_HOME}/allure-history/${JOB_NAME}"
-                                cp -r target/site/allure-maven-plugin/history "${JENKINS_HOME}/allure-history/${JOB_NAME}/"
-                            fi
-                        '''
                     }
                 } else {
-                    echo "Notice: Skipping Allure report generation because target/allure-results was not generated in this build."
+                    currentBuild.result = 'FAILURE'
+                    echo 'Missing Allure results'
                 }
             }
         }

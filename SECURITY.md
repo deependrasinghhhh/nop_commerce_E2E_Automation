@@ -13,3 +13,9 @@ The legacy SQL backup contains an installed store. A checksum validates the arti
 ## Diagnostics
 
 Failure screenshots, traces, videos and Allure attachments can contain form values and session state. Keep them private. Authenticated hosted jobs disable visual attachments and use five-day retention. Inspect any archived artifact before sharing. Do not publish a raw environment dump or rendered Compose configuration. The project ignores local credentials, the database identity and test scratch files.
+
+## Offline seed checks
+
+Run `bash scripts/review-seed.sh` from the repository root with Docker and OpenSSL installed. It verifies the digest, starts a temporary SQL Server without networking, restores the backup, prints aggregate review counts and tests mail isolation. The container is removed on exit. Inspect the provenance of flagged data privately before distribution. Counts cannot certify that values are fictional.
+
+Bootstrap disables queued mail and clears SMTP credentials on fresh restores only. Existing installations and the backup remain unchanged. Review existing deployments separately. If a stored credential was ever valid, its owner must revoke it and any reused copies outside this repository. Never upload the restored database, raw messages, addresses or secret values to CI artifacts.
