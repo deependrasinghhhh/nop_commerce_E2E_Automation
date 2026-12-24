@@ -16,7 +16,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <playwright.version>1.49.0</playwright.version>
+        <playwright.version>1.66.1</playwright.version>
         <testng.version>7.10.2</testng.version>
         <axe.playwright.version>4.6.0</axe.playwright.version>
         <mssql.jdbc.version>12.8.1.jre11</mssql.jdbc.version>
@@ -128,13 +128,13 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>3.6.4</version>
+                <version>3.8.0</version>
             </plugin>
             <!-- Compiler Plugin targeting Java 21 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
+                <version>3.16.0</version>
                 <configuration>
                     <release>${maven.compiler.release}</release>
                 </configuration>
