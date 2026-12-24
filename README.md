@@ -3,7 +3,7 @@
 [![Java](https://img.shields.io/badge/Java-21%20LTS-orange.svg)](https://www.oracle.com/java/)
 [![Playwright](https://img.shields.io/badge/Playwright%20Java-1.49.0-green.svg)](https://playwright.dev/java/)
 [![TestNG](https://img.shields.io/badge/TestNG-7.10.2-red.svg)](https://testng.org/)
-[![Allure](https://img.shields.io/badge/Allure-2.29.0-yellow.svg)](https://allurereport.org/)
+[![Allure](https://img.shields.io/badge/Allure%20Java-3.2.0-yellow.svg)](https://allurereport.org/)
 [![Axe-core](https://img.shields.io/badge/Axe--core-WCAG%202.1%20AA-blue.svg)](https://www.deque.com/axe/)
 [![Docker](https://img.shields.io/badge/Docker-nopCommerce%204.90.8-blue.svg)](https://www.docker.com/)
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD%20Pipeline-informational.svg)](https://www.jenkins.io/)
@@ -30,6 +30,14 @@ End-to-end QA automation for an isolated nopCommerce 4.90.8 storefront, administ
 This run covers the executed automated methods only. The 75 automated methods map to a 110-case catalog; it is not 100% coverage of all planned cases.
 GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.
 The axe default threshold is critical impact; critical findings fail the scan. Strict serious-impact audits can be run on demand with -Da11y.failOnImpact=serious.
+
+## Reliability checks
+
+The dated execution summary and submission documents describe the retained baseline. The current build uses Allure Java 3.2.0 with the separate 2.29.0 HTML report generator. Run `mvn -B clean test -Pregression -Dheadless=true allure:report` and `python -B scripts/reconcile_rtm.py --verify-only` to verify the current checkout.
+
+An additional PR check simulates losing the confirmation page after a real order is accepted. Run `mvn -B clean test -Dtest=InventoryRecoveryCheck` on the isolated QA stack before regression. It runs outside the 75 catalog tests. Use a single build per store. Failed stock compensation deliberately retains the matching order for investigation.
+
+The supported application is nopCommerce 4.90.8. A 5.x upgrade needs a matching seed, shipping and offline payment configuration, and separate acceptance testing. Keep the checkout assertions enabled during migration.
 
 ## Required Secrets & Environment Variables
 
@@ -78,7 +86,7 @@ flowchart TD
         TST_LIST --> TRACE["Playwright Traces (.zip on failure)"]
         TST_LIST --> SHOT["Failure Screenshots (.png)"]
         RUNNER --> SUREFIRE["Surefire & TestNG HTML Reports"]
-        RUNNER --> ALLURE["Allure 2.29.0 Results & Trend History"]
+        RUNNER --> ALLURE["Allure Java 3.2.0 / Report 2.29.0"]
     end
 ```
 
@@ -256,7 +264,7 @@ Required environment variables or `.env` entries:
 
 ### Local Jenkins
 
-[Setup and prerequisites](jenkins/README.md) cover agent environment, credentials, downstream build verification and disabled dispatch. This integration is optional. The latest audited main run skipped Jenkins because it was unconfigured.
+[Setup and prerequisites](jenkins/README.md) cover agent environment, credentials, downstream build verification and disabled dispatch. This integration is optional. The local job can poll main without a public endpoint. GitHub dispatch checks the completed build revision and parameters when enabled.
 
 ## 8. Test Reports & Evidence Location
 

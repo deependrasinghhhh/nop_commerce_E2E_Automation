@@ -5,7 +5,7 @@ The optional workflow defaults to regression on main. Missing configuration mark
 ## Jenkins prerequisites
 
 - Python 3.11+, Java 21, Maven 3.9+, Docker Compose, and the configured Playwright browser dependencies on the agent.
-- Jenkins Pipeline, Credentials Binding, JUnit, AnsiColor, and Allure plugins.
+- Jenkins Pipeline, Git, Credentials Binding, JUnit and AnsiColor plugins. Maven generates the HTML report and history. A missing or failed report fails the build.
 - The Jenkins agent container must join the shared Docker bridge `docker_qa-network`. The AUT and SQL Server are then reachable as `http://nopcommerce_web` and `nopcommerce_database:1433`; host-run tests use `http://127.0.0.1:5000` and `127.0.0.1:1433`.
 
 - Set the trusted agent environment variable `QA_DB_ID` to the GUID in the bootstrap-generated `.qa-db-id` from the same deployment. Refresh it after resetting the database. Do not run other builds against that database concurrently.
@@ -22,6 +22,12 @@ Create these four **Secret text** credentials in the Jenkins Credentials Store. 
 | `nop-db-password` | The same SQL password supplied to the Docker stack |
 
 Do not use a setup script that creates credentials or generates tokens. If the previously checked-in setup script was used, revoke the tokens it created and replace any affected credentials.
+
+## Choose one trigger
+
+For a local controller, the job template polls the tracked main branch every 15 minutes. Existing jobs retain their current configuration. Enable Poll SCM with `H/15 * * * *` in the job if required. A GitHub-hosted runner cannot reach a local loopback controller. Keep inbound access private.
+
+For HTTPS dispatch, disable polling to avoid duplicate runs. Load the updated Jenkinsfile once via a trusted manual main build so Jenkins registers `EXPECTED_SHA`. Manual and polling builds leave that value empty. The dispatcher passes the full GitHub SHA. Jenkins checks git HEAD before binding secrets. After completion the dispatcher independently requires exactly that SCM revision, the expected parameters, and SUCCESS. A newer main checkout fails verification instead of receiving credit for an older commit.
 
 ## Configure GitHub-to-Jenkins dispatch
 

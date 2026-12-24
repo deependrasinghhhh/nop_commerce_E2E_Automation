@@ -7,6 +7,7 @@ import com.qa.nopcommerce.config.ConfigReader;
 import com.qa.nopcommerce.database.DatabaseManager;
 import com.qa.nopcommerce.factory.PlaywrightFactory;
 import io.qameta.allure.Allure;
+import io.qameta.allure.AttachmentOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.IInvokedMethod;
@@ -95,7 +96,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
             return;
         }
         CURRENT_TEST_RESULT.set(result);
-        if (Allure.getLifecycle().getCurrentTestCase().isPresent()) {
+        if (Allure.getLifecycle().getCurrentRootKey().isPresent()) {
             String testCaseId = getTestCaseId(result);
             String reqId = getRequirementId(result);
             Allure.label("testCaseId", testCaseId);
@@ -159,7 +160,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
     public void onTestSkipped(ITestResult result) {
         String testCaseId = getTestCaseId(result);
         String category = classifyFailureCategory(result.getThrowable());
-        if (Allure.getLifecycle().getCurrentTestCase().isPresent()) {
+        if (Allure.getLifecycle().getCurrentRootKey().isPresent()) {
             Allure.label("failureCategory", category);
         }
         log.warn("=== TEST SKIPPED: {} [TestCaseID: {}, Category: {}] ===",
@@ -176,7 +177,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         String sanitizedName = methodName + "_" + System.currentTimeMillis();
         Throwable throwable = explicitThrowable != null ? explicitThrowable : result.getThrowable();
         String category = classifyFailureCategory(throwable);
-        boolean allureActive = Allure.getLifecycle().getCurrentTestCase().isPresent();
+        boolean allureActive = Allure.getLifecycle().getCurrentRootKey().isPresent();
         if (allureActive) {
             Allure.label("failureCategory", category);
         }
@@ -192,10 +193,10 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
                     log.info("Saved failure screenshot to {}", screenshotPath);
 
                     if (allureActive) {
-                        Allure.addAttachment(methodName + " Failure Screenshot",
+                        Allure.attachment(methodName + " Failure Screenshot",
                                 "image/png",
                                 new ByteArrayInputStream(screenshotBytes),
-                                ".png");
+                                AttachmentOptions.withFileExtension(".png"));
                     }
                 }
             } catch (Exception e) {
@@ -209,10 +210,10 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
             try {
                 File traceFile = new File(tracePath);
                 if (traceFile.exists() && allureActive) {
-                    Allure.addAttachment(methodName + " Execution Trace",
+                    Allure.attachment(methodName + " Execution Trace",
                             "application/zip",
                             new ByteArrayInputStream(Files.readAllBytes(traceFile.toPath())),
-                            ".zip");
+                            AttachmentOptions.withFileExtension(".zip"));
                 }
             } catch (Exception e) {
                 log.warn("Failed to attach trace to Allure: {}", e.getMessage());
