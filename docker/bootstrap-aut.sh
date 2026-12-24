@@ -46,6 +46,12 @@ wait_until() {
 }
 
 echo "=== [1/5] Starting MSSQL database container ==="
+# Never leave a previous storefront connected while replacing its database.
+running_image=$(docker inspect -f '{{if .State.Running}}{{.Config.Image}}{{end}}' nopcommerce_web 2>/dev/null || true)
+if [[ -n "$running_image" ]] && ! docker compose -f docker/docker-compose.yml config --images | grep -Fxq "$running_image"; then
+    echo "Stop the old nopcommerce_web container before switching storefront versions." >&2
+    exit 1
+fi
 if ! docker network inspect docker_qa-network >/dev/null 2>&1; then
     docker network create docker_qa-network >/dev/null
 fi
@@ -69,6 +75,7 @@ case "$exists" in
         (cd docker/seed && sha256sum -c nopcommerce_baseline.sha256)
         sql "RESTORE DATABASE [nopcommerce_db] FROM DISK = '/docker-seed/nopcommerce_baseline.bak' WITH MOVE 'nopcommerce_db' TO '/var/opt/mssql/data/nopcommerce_db.mdf', MOVE 'nopcommerce_db_log' TO '/var/opt/mssql/data/nopcommerce_db_log.ldf'"
         sql "USE nopcommerce_db; $(cat docker/seed/disable-mail.sql)"
+        sql "USE nopcommerce_db; $(cat docker/seed/checkout.sql)"
         ;;
     1) echo "Checking existing database without replacing it." ;;
     *) echo "Cannot establish database state." >&2; exit 1 ;;

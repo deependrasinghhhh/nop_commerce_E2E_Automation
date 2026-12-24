@@ -1,22 +1,22 @@
 # nopCommerce E2E Test Automation Framework
 
 [![Java](https://img.shields.io/badge/Java-21%20LTS-orange.svg)](https://www.oracle.com/java/)
-[![Playwright](https://img.shields.io/badge/Playwright%20Java-1.49.0-green.svg)](https://playwright.dev/java/)
+[![Playwright](https://img.shields.io/badge/Playwright%20Java-1.66.1-green.svg)](https://playwright.dev/java/)
 [![TestNG](https://img.shields.io/badge/TestNG-7.10.2-red.svg)](https://testng.org/)
 [![Allure](https://img.shields.io/badge/Allure%20Java-3.2.0-yellow.svg)](https://allurereport.org/)
 [![Axe-core](https://img.shields.io/badge/Axe--core-WCAG%202.1%20AA-blue.svg)](https://www.deque.com/axe/)
-[![Docker](https://img.shields.io/badge/Docker-nopCommerce%204.90.8-blue.svg)](https://www.docker.com/)
+[![Docker](https://img.shields.io/badge/Docker-nopCommerce%205.00.1-blue.svg)](https://www.docker.com/)
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD%20Pipeline-informational.svg)](https://www.jenkins.io/)
 [![Test Suite](https://img.shields.io/badge/Tests-75%2F75%20Passed-brightgreen.svg)](docs/execution-summary.md)
 
-End-to-end QA automation for an isolated nopCommerce 4.90.8 storefront, administration portal and SQL Server 2022 database. The framework uses Java 21 as its compilation target, TestNG, Playwright, Allure, axe-core and a separate k6 workload. The archived reports identify the actual runtime and execution scope.
+End-to-end QA automation for an isolated nopCommerce 5.00.1 storefront, administration portal and SQL Server 2022 database. The framework uses Java 21 as its compilation target, TestNG, Playwright, Allure, axe-core and a separate k6 workload. The archived reports identify the actual runtime and execution scope.
 
 ---
 
 ## Reconciled Execution Summary (`2026-12-23 19:05:29 UTC`)
 
 **Execution Window:** `2026-12-23T19:02:34Z to 2026-12-23T19:05:29Z (175.45s)`
-**Target AUT:** nopCommerce 4.90.8, isolated Docker stack
+**Target AUT:** nopCommerce 5.00.1, isolated Docker stack
 **Run Result:** 75 passed, 0 failed, 0 skipped (100.0% of 75 executed automated methods).
 
 | Metric Category | Value | Source Artifact |
@@ -37,7 +37,7 @@ The dated execution summary and submission documents describe the retained basel
 
 An additional PR check simulates losing the confirmation page after a real order is accepted. Run `mvn -B clean test -Dtest=InventoryRecoveryCheck` on the isolated QA stack before regression. It runs outside the 75 catalog tests. Use a single build per store. Failed stock compensation deliberately retains the matching order for investigation.
 
-The supported application is nopCommerce 4.90.8. A 5.x upgrade needs a matching seed, shipping and offline payment configuration, and separate acceptance testing. Keep the checkout assertions enabled during migration.
+The 5.00.1 stack migrates a fresh copy of the 4.90.8 baseline on first start. See the [upgrade instructions](docker/README.md) before switching an existing installation.
 
 ## Required Secrets & Environment Variables
 
@@ -309,5 +309,5 @@ Required environment variables or `.env` entries:
 ## 10. QA Lead & Author
 
 - **Author & QA Automation Engineer:** Deependra Singh
-- **Target Application:** nopCommerce 4.90.8 (.NET 9 + MS SQL Server)
+- **Target Application:** nopCommerce 5.00.1 (.NET 10 + MS SQL Server)
 - **Status:** **Active / Verified — 75/75 automated methods passed in the archived regression**

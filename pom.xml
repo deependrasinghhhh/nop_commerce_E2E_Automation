@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>nopcommerce-qa-java</name>
-    <description>E2E QA Automation Portfolio Project for nopCommerce 4.90.8 using Playwright Java, TestNG, and Maven</description>
+    <description>E2E QA Automation Portfolio Project for nopCommerce 5.00.1 using Playwright Java, TestNG, and Maven</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

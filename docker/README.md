@@ -1,13 +1,17 @@
 # Local nopCommerce Test Environment
 
-This Compose stack runs the seeded nopCommerce 4.90.8 test store with SQL Server 2022. It is intended for local and CI test use. SQL is published only on host loopback; the web app remains available at `http://127.0.0.1:5000`. Both services join the shared `docker_qa-network` bridge so a containerized Jenkins agent can reach them by service name.
+This Compose stack runs the seeded nopCommerce 5.00.1 test store with SQL Server 2022. It is intended for local and CI test use. SQL is published only on host loopback; the web app remains available at `http://127.0.0.1:5000`. Both services join the shared `docker_qa-network` bridge so a containerized Jenkins agent can reach them by service name.
+
+## Upgrade from 4.90.8
+
+Wait for active tests to finish. Stop the old storefront with `docker stop nopcommerce_web`, then run the bootstrap below. The v5 stack uses new SQL and App_Data volumes. The old volumes stay intact for rollback. Bootstrap restores the original 4.90.8 backup into the new volume and enables only Check / Money Order with explicit payment selection. The v5 application migrates the schema and plugins at startup. Refresh the Jenkins QA_DB_ID from the newly generated `.qa-db-id` before running tests.
 
 ## Start the stack
 
 Run these commands from the repository root in Bash (Git Bash or WSL on Windows):
 
 ```bash
-cp .env.example .env
+test -f .env || cp .env.example .env
 # Set DB_USER=sa for the disposable development stack and a unique DB_PASSWORD. Set ADMIN_EMAIL and ADMIN_PASSWORD
 # to credentials belonging to the seeded nopCommerce database.
 bash docker/bootstrap-aut.sh
