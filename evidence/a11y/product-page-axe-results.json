@@ -8,7 +8,7 @@
     "version" : "4.6.2"
   },
   "testEnvironment" : {
-    "userAgent" : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+    "userAgent" : "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
     "windowWidth" : 1920,
     "windowHeight" : 1080,
     "orientationAngle" : 0.0,
@@ -18,7 +18,7 @@
     "name" : "axe"
   },
   "url" : "http://127.0.0.1:5000/apple-icam",
-  "timestamp" : "2026-12-23T19:04:48.890Z",
+  "timestamp" : "2026-12-24T07:31:00.919Z",
   "passes" : [ {
     "id" : "aria-allowed-attr",
     "description" : "Ensures ARIA attributes are allowed for an element's role",
@@ -261,7 +261,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ {
@@ -675,7 +675,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1255,7 +1255,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -1723,7 +1723,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
@@ -2783,7 +2783,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\n        <a href=\"/news\" class=\"footer-menu__link\">News</a>\n</div>",
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
       "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ ],
@@ -3475,7 +3475,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ ],
@@ -3819,7 +3819,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ {
@@ -3991,7 +3991,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"st-btn st-first st-remove-label\" data-network=\"whatsapp\" style=\"display: inline-block;\">\n  <img alt=\"whatsapp sharing button\" src=\"https://platform-cdn.sharethis.com/img/whatsapp.svg\">\n  \n</div>",
+      "html" : "<div class=\"st-btn st-first st-remove-label\" data-network=\"pinterest\" style=\"display: inline-block;\">\n  <img alt=\"pinterest sharing button\" src=\"https://platform-cdn.sharethis.com/img/pinterest.svg\">\n  \n</div>",
       "target" : [ ".st-first" ],
       "impact" : null,
       "any" : [ ],
@@ -4069,8 +4069,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<div class=\"st-btn st-last st-remove-label\" data-network=\"sharethis\" style=\"display: inline-block;\">\n  <img alt=\"sharethis sharing button\" src=\"https://platform-cdn.sharethis.com/img/sharethis.svg\">\n  \n</div>",
-      "target" : [ ".st-last" ],
+      "html" : "<div class=\"st-btn st-remove-label\" data-network=\"odnoklassniki\" style=\"display: inline-block;\">\n  <img alt=\"odnoklassniki sharing button\" src=\"https://platform-cdn.sharethis.com/img/odnoklassniki.svg\">\n  \n</div>",
+      "target" : [ "div[data-network=\"odnoklassniki\"]" ],
       "impact" : null,
       "any" : [ ],
       "all" : [ {
@@ -4979,7 +4979,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ {
@@ -5621,8 +5621,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
+      "html" : "<div class=\"footer-menu__item\" role=\"menuitem\">\nNews</div>",
+      "target" : [ "div[aria-labelledby=\"footer-menu-4\"] > .footer-menu__item[role=\"menuitem\"]:nth-child(2)" ],
       "impact" : null,
       "any" : [ {
         "id" : "color-contrast",
@@ -6026,7 +6026,7 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ {
@@ -6186,20 +6186,6 @@
     "impact" : "",
     "tags" : [ "cat.parsing", "wcag2a", "wcag411" ],
     "nodes" : [ {
-      "html" : "<iframe id=\"pxcelframe\" title=\"pxcelframe\" src=\"//t.sharethis.com/a/t_.htm?ver=1.2168.23443&amp;cid=c010&amp;cls=B#cid=c010&amp;cls=B&amp;dmn=127.0.0.1&amp;rnd=1798052687854&amp;tt=t.dhj&amp;dhjLcy=108&amp;lbl=pxcel&amp;flbl=pxcel&amp;ll=d&amp;ver=1.2168.23443&amp;ell=d&amp;cck=__stid&amp;pn=%2Fapple-icam&amp;qs=na&amp;rdn=127.0.0.1&amp;rpn=%2Fapple-icam&amp;rqs=na&amp;ipaddr=MTAzLjEzMy42Ny42Nw%3D%3D&amp;cc=IN&amp;cont=AS&amp;rc=MH\" style=\"display: none;\">",
-      "target" : [ "#pxcelframe" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "duplicate-id",
-        "impact" : "minor",
-        "message" : "Document has no static elements that share the same id attribute",
-        "data" : "pxcelframe",
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : null
-    }, {
       "html" : "<div id=\"dialog-notifications-success\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" title=\"Notification\" style=\"display:none;\">\n</div>",
       "target" : [ "#dialog-notifications-success" ],
       "impact" : null,
@@ -6742,7 +6728,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ ],
@@ -6874,8 +6860,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<img alt=\"whatsapp sharing button\" src=\"https://platform-cdn.sharethis.com/img/whatsapp.svg\">",
-      "target" : [ "img[alt=\"whatsapp sharing button\"]" ],
+      "html" : "<img alt=\"pinterest sharing button\" src=\"https://platform-cdn.sharethis.com/img/pinterest.svg\">",
+      "target" : [ "img[alt=\"pinterest sharing button\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-alt",
@@ -6934,8 +6920,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<img alt=\"sharethis sharing button\" src=\"https://platform-cdn.sharethis.com/img/sharethis.svg\">",
-      "target" : [ "img[alt=\"sharethis sharing button\"]" ],
+      "html" : "<img alt=\"odnoklassniki sharing button\" src=\"https://platform-cdn.sharethis.com/img/odnoklassniki.svg\">",
+      "target" : [ "img[alt=\"odnoklassniki sharing button\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-alt",
@@ -7042,7 +7028,7 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The Qty field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
+      "html" : "<input id=\"product_enteredQuantity_17\" class=\"qty-input\" type=\"text\" aria-label=\"Enter a quantity\" data-val=\"true\" data-val-required=\"The EnteredQuantity field is required.\" name=\"addtocart_17.EnteredQuantity\" value=\"1\">",
       "target" : [ "#product_enteredQuantity_17" ],
       "impact" : null,
       "any" : [ {
@@ -7710,26 +7696,6 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"/news\" class=\"footer-menu__link\">News</a>",
-      "target" : [ "a[href$=\"news\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
       "html" : "<a href=\"/blog\" class=\"footer-menu__link\">Blog</a>",
       "target" : [ "a[href$=\"blog\"]" ],
       "impact" : null,
@@ -7950,28 +7916,8 @@
       } ],
       "failureSummary" : null
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "has-visible-text",
-        "impact" : "minor",
-        "message" : "Element has text that is visible to screen readers",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ {
-        "id" : "focusable-no-name",
-        "impact" : "serious",
-        "message" : "Element is not in tab order or has accessible text",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "failureSummary" : null
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "has-visible-text",
@@ -8238,22 +8184,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<li class=\"twitter\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a></li>",
-      "target" : [ ".twitter" ],
-      "impact" : null,
-      "any" : [ {
-        "id" : "listitem",
-        "impact" : "serious",
-        "message" : "List item has a <ul>, <ol> or role=\"list\" parent element",
-        "data" : null,
-        "relatedNodes" : [ ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : null
-    }, {
-      "html" : "<li class=\"rss\"><a href=\"/news/rss/1\">RSS</a></li>",
-      "target" : [ ".rss" ],
+      "html" : "<li class=\"x\"><a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a></li>",
+      "target" : [ ".x" ],
       "impact" : null,
       "any" : [ {
         "id" : "listitem",
@@ -8524,8 +8456,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<img alt=\"whatsapp sharing button\" src=\"https://platform-cdn.sharethis.com/img/whatsapp.svg\">",
-      "target" : [ "img[alt=\"whatsapp sharing button\"]" ],
+      "html" : "<img alt=\"pinterest sharing button\" src=\"https://platform-cdn.sharethis.com/img/pinterest.svg\">",
+      "target" : [ "img[alt=\"pinterest sharing button\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "no-focusable-content",
@@ -8566,8 +8498,8 @@
       "none" : [ ],
       "failureSummary" : null
     }, {
-      "html" : "<img alt=\"sharethis sharing button\" src=\"https://platform-cdn.sharethis.com/img/sharethis.svg\">",
-      "target" : [ "img[alt=\"sharethis sharing button\"]" ],
+      "html" : "<img alt=\"odnoklassniki sharing button\" src=\"https://platform-cdn.sharethis.com/img/odnoklassniki.svg\">",
+      "target" : [ "img[alt=\"odnoklassniki sharing button\"]" ],
       "impact" : null,
       "any" : [ {
         "id" : "no-focusable-content",
@@ -9309,53 +9241,29 @@
       "none" : [ ],
       "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
     }, {
-      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-      "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
+      "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+      "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],
       "impact" : "serious",
       "any" : [ {
         "id" : "color-contrast",
         "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
+        "message" : "Element content is too short to determine if it is actual text content",
         "data" : {
           "fgColor" : "#6b6b6b",
           "contrastRatio" : 0,
           "fontSize" : "0.0pt (0px)",
           "fontWeight" : "normal",
-          "messageKey" : "bgImage",
+          "messageKey" : "shortTextContent",
           "expectedContrastRatio" : "4.5:1"
         },
         "relatedNodes" : [ {
-          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">Twitter</a>",
-          "target" : [ ".twitter > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
+          "html" : "<a href=\"https://twitter.com/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>",
+          "target" : [ ".x > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ]
         } ]
       } ],
       "all" : [ ],
       "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
-    }, {
-      "html" : "<a href=\"/news/rss/1\">RSS</a>",
-      "target" : [ "a[href$=\"rss/1\"]" ],
-      "impact" : "serious",
-      "any" : [ {
-        "id" : "color-contrast",
-        "impact" : "serious",
-        "message" : "Element's background color could not be determined due to a background image",
-        "data" : {
-          "fgColor" : "#6b6b6b",
-          "contrastRatio" : 0,
-          "fontSize" : "0.0pt (0px)",
-          "fontWeight" : "normal",
-          "messageKey" : "bgImage",
-          "expectedContrastRatio" : "4.5:1"
-        },
-        "relatedNodes" : [ {
-          "html" : "<a href=\"/news/rss/1\">RSS</a>",
-          "target" : [ "a[href$=\"rss/1\"]" ]
-        } ]
-      } ],
-      "all" : [ ],
-      "none" : [ ],
-      "failureSummary" : "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+      "failureSummary" : "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
     }, {
       "html" : "<a href=\"https://www.youtube.com/user/nopCommerce\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube</a>",
       "target" : [ ".youtube > a[rel=\"noopener noreferrer\"][target=\"_blank\"]" ],

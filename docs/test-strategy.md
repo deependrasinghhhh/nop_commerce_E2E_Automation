@@ -1,8 +1,8 @@
 # Test Strategy — nopCommerce QA Engineering Project
 
-> **Document ID:** STRAT-NOP-4.90.8<br>
-> **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)<br>
-> **Technology Stack:** Java 21 · Playwright Java 1.49.0 · TestNG 7.10.2 · Maven · Docker (MSSQL 2022)
+> **Document ID:** STRAT-NOP-5.00.1<br>
+> **Target AUT:** nopCommerce 5.00.1 on ASP.NET Core (.NET 10)<br>
+> **Technology Stack:** Java 21 · Playwright Java 1.66.1 · TestNG 7.10.2 · Maven · Docker (MSSQL 2022)
 > **Sign-off / Governance:** Self-assessed by the project author acting as QA Lead. No other reviewer or external stakeholder was involved.<br>
 > **Base Evaluation Date:** 2026-12-24<br>
 > **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)<br>
@@ -12,7 +12,7 @@
 
 ## 1. Strategy Overview & Alignment
 
-This Test Strategy defines the architectural approach, quality gates, execution tiers, and tooling principles for the end-to-end automation of nopCommerce 4.90.8. It operates under a strict **Evidence Contract**: all quality metrics, pass rates, and performance benchmarks must originate from retained, machine-generated artifacts (`evidence/`), never manual estimates.
+This Test Strategy defines the architectural approach, quality gates, execution tiers, and tooling principles for the end-to-end automation of nopCommerce 5.00.1. It operates under a strict **Evidence Contract**: all quality metrics, pass rates, and performance benchmarks must originate from retained, machine-generated artifacts (`evidence/`), never manual estimates.
 
 ### 1.1 Testing Objectives
 1. **Critical Path Safeguarding:** Exercise the automated Registration, Login, Catalog, Cart, and Checkout journeys without implying coverage of every case in the test catalog.
@@ -81,9 +81,9 @@ public class PlaywrightFactory {
 1. **Custom Test Case Annotation:**
    Automated methods use `@TestCase(value = "TC-...", requirementId = "REQ-...")`, mapped to the requirements and catalog:
    ```java
-   @Test(groups = {"smoke", "regression"})
+   @Test(groups = {"ui", "auth", "smoke"})
    @TestCase(value = "TC-AUTH-001", requirementId = "REQ-AUTH-001")
-   public void testSuccessfulUserRegistration() { ... }
+   public void testValidCustomerRegistration() { ... }
    ```
 2. **Automated Evidence Reconciliation:**
    `scripts/reconcile_rtm.py` cross-references the Java annotations, catalog CSV, and the latest TestNG XML report. It generates:
@@ -97,7 +97,7 @@ public class PlaywrightFactory {
 ## 5. Test Data Management Strategy
 
 1. **Dynamic Unique Data:** Customer tests use UUID-based email addresses. Test-created accounts and their test-owned data are deleted transactionally by exact generated email, including when a test fails; cleanup failures are logged and suppressed onto the original test failure.
-2. **Deterministic Seed Data:** Catalog browsing and search tests rely on the default nopCommerce 4.90.8 sample catalog (e.g., `"Build your own computer"`, `"Apple MacBook Pro"`).
+2. **Deterministic Seed Data:** Catalog browsing and search tests rely on the default nopCommerce 5.00.1 sample catalog (e.g., `"Build your own computer"`, `"Apple MacBook Pro"`).
 3. **Credential Security:**
    * **Keep secrets out of source. Follow SECURITY.md for historical credential exposure.**
    * Sensitive values (admin password, DB credentials) reside in `.env` (git-ignored) and are loaded via a `ConfigReader`.
@@ -117,7 +117,7 @@ public class PlaywrightFactory {
 | **Low** | Cosmetic glitch, typo in static footer text | Backlog |
 
 ### 6.2 Authenticity & Simulation Protocol (Ground Rule 5)
-* **Real Defects:** Identified genuine issues in nopCommerce 4.90.8 are logged with full reproduction steps, environment details, Playwright traces, and screenshots.
+* **Real Defects:** Identified genuine issues in nopCommerce 5.00.1 are logged with full reproduction steps, environment details, Playwright traces, and screenshots.
 * **Simulated Defects:** For defect-lifecycle practice, deliberate bugs injected for demonstration purposes are explicitly labeled with `[SIMULATED]` across all reports, Jira templates, and summaries. Real and simulated defects are never blended.
 
 ---
@@ -128,7 +128,7 @@ public class PlaywrightFactory {
 |---|---|---|---|
 | **Compiler target** | Java SE | 21 (`maven.compiler.release`) | Compilation target |
 | **Build & Dep** | Apache Maven | 3.9.6 in the recorded local environment | Dependency resolution, build lifecycle, Surefire runner |
-| **Automation** | Playwright Java | 1.49.0 | Browser automation and `APIRequestContext` |
+| **Automation** | Playwright Java | 1.66.1 | Browser automation and `APIRequestContext` |
 | **Test Runner** | TestNG | 7.10.2 | Suite organization, grouping, parallel execution |
 | **Accessibility** | Axe Playwright Java binding | 4.6.0 | axe-core DOM scans using WCAG 2.1 A/AA tags |
 | **Database** | Microsoft SQL Server | 2022 Developer | Primary persistence engine for containerized AUT |
@@ -137,14 +137,14 @@ public class PlaywrightFactory {
 | **Reporting** | Allure | 2.29.0 | Allure results and TestNG attachments via `TestListener` |
 | **CI/CD** | Jenkins + GitHub Actions | Jenkinsfile / workflow YAML | Jenkins-selected TestNG suite; GitHub PR gates and main regression |
 | **Project / Defect Tracking** | Jira Cloud (`NOPQA`) | Free / Trial (4 users) | 60 issues (Epics, Stories, Sub-tasks, real Bugs) & team ownership |
-| **Test Case Management (TCM)** | Qase Cloud (`NOPQA`) | Free plan (4 users, 2 active runs, 30-day retention) | 110 cases across 10 suites, 4 original test plans (47 manual), manual runs |
+| **Test Case Management** | Qase NOPQA | 110 cases in 10 suites | Plan 5 for manual work and Plan 6 for automated coverage |
 
 ## 8. Current Coverage, CI, and Known Findings
 
-The 110-case catalog includes **75 automated methods (68.2%)** and 35 planned cases. The four original [Qase plans](https://app.qase.io/plan/NOPQA) included 47 manual cases across the assignments for Deependra Singh Rajput, Prajakt Kharat, Shivam Chauhan and Shankar Joshi. The lead can reassign cases in Jira. Reconcile the local imports before the next run.
+[Qase Plan 5](https://app.qase.io/plan/NOPQA/5) groups 35 cases for manual execution. [Plan 6](https://app.qase.io/plan/NOPQA/6) groups 75 automated cases. Plans 1-4 and their earlier runs retain the original scope. Use the existing cases and record manual outcomes only after execution.
 
-Pull requests run smoke, API and commerce checks. Main runs full regression and the weekly schedule selects three browser engines. Optional Jenkins dispatch waits for the downstream result when configured.
+Pull requests run the framework, smoke, API and commerce checks. Main adds full regression in place of the commerce subset. The weekly schedule selects three browser engines. The local Jenkins bridge checks the main push workflow and passes its SHA to Jenkins.
 
-The independent k6 HTTP browse/search benchmark reached 25 peak VUs over 174.51 seconds with 1,961 requests, median 82.82 ms and p95 249.58 ms. This workload excludes checkout.
+The historical 4.90.8 k6 HTTP browse/search benchmark reached 25 peak VUs over 174.51 seconds with 1,961 requests, median 82.82 ms and p95 249.58 ms. This workload excludes checkout.
 
-Axe retains the full results for eight states. With the default critical threshold all six methods pass. A serious threshold flags 72 contrast nodes and one link visibility issue. Review the 87 incomplete node checks manually. See DEF-A11Y-001 and DEF-A11Y-002 in the defect log. Use `-Da11y.failOnImpact=serious` to check an upstream fix.
+Axe retains the full results for eight states. With the default critical threshold all six methods pass. A serious threshold flags 68 contrast nodes and one link visibility issue. Review the 78 incomplete node checks manually. See DEF-A11Y-001 and DEF-A11Y-002 in the defect log. Use `-Da11y.failOnImpact=serious` to check an upstream fix.

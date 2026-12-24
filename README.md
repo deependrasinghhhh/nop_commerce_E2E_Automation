@@ -13,9 +13,19 @@ End-to-end QA automation for an isolated nopCommerce 5.00.1 storefront, administ
 
 ---
 
-## Reconciled Execution Summary (`2026-12-23 19:05:29 UTC`)
+## Start here
 
-**Execution Window:** `2026-12-23T19:02:34Z to 2026-12-23T19:05:29Z (175.45s)`
+- [Project handbook](docs/project-handbook.md) covers setup, browser and database flows, code ownership, debugging and CI.
+- [Submission package](docs/README.md) links the five formal documents, printable guide, traceability matrix and QA decision.
+- [Release evidence](docs/release-evidence.md) explains which build was tested and what remains open.
+
+[GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips. [Qase Plan 5](https://app.qase.io/plan/NOPQA/5) groups 35 cases for manual execution. [Plan 6](https://app.qase.io/plan/NOPQA/6) groups 75 automated cases. Plans 1-4 and their earlier runs retain the original scope. Use the existing cases and record manual outcomes only after execution.
+
+The 5.00.1 store starts from a fresh 4.90.8 backup and separate v5 volumes. Read the [upgrade steps](docker/README.md) before switching an existing deployment. The retained k6 results describe 4.90.8 only.
+
+## Reconciled Execution Summary (`2026-12-24 07:31:12 UTC`)
+
+**Execution Window:** `2026-12-24T07:30:15Z to 2026-12-24T07:31:12Z (57.49s)`
 **Target AUT:** nopCommerce 5.00.1, isolated Docker stack
 **Run Result:** 75 passed, 0 failed, 0 skipped (100.0% of 75 executed automated methods).
 
@@ -25,19 +35,11 @@ End-to-end QA automation for an isolated nopCommerce 5.00.1 storefront, administ
 | Automated Test Methods | 75 (68.2% of catalog) | `docs/traceability-matrix.md` |
 | Executed Automated Methods | 75 (100.0%) | `evidence/surefire-reports/testng-results.xml` |
 | Passed / Failed / Skipped | 75 / 0 / 0 | `docs/execution-summary.md` |
-| k6 Storefront Load Benchmark | k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms | `evidence/performance/k6-summary.json` |
+| k6 Storefront Load Benchmark | Historical 4.90.8 k6 browse/search: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms | `evidence/performance/k6-summary.json` |
 
 This run covers the executed automated methods only. The 75 automated methods map to a 110-case catalog; it is not 100% coverage of all planned cases.
 GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.
 The axe default threshold is critical impact; critical findings fail the scan. Strict serious-impact audits can be run on demand with -Da11y.failOnImpact=serious.
-
-## Reliability checks
-
-The dated execution summary and submission documents describe the retained baseline. The current build uses Allure Java 3.2.0 with the separate 2.29.0 HTML report generator. Run `mvn -B clean test -Pregression -Dheadless=true allure:report` and `python -B scripts/reconcile_rtm.py --verify-only` to verify the current checkout.
-
-An additional PR check simulates losing the confirmation page after a real order is accepted. Run `mvn -B clean test -Dtest=InventoryRecoveryCheck` on the isolated QA stack before regression. It runs outside the 75 catalog tests. Use a single build per store. Failed stock compensation deliberately retains the matching order for investigation.
-
-The 5.00.1 stack migrates a fresh copy of the 4.90.8 baseline on first start. See the [upgrade instructions](docker/README.md) before switching an existing installation.
 
 ## Required Secrets & Environment Variables
 
@@ -101,7 +103,7 @@ flowchart TD
 
 ---
 
-## 3. Automated Test Coverage (75 Tests Across 10 Domains)
+## 3. Automated Test Coverage (75 Tests Across 11 Test Classes)
 
 | Domain | Test Class | Methods | Automated Coverage & Key Business Flows |
 | --- | --- | :---: | --- |
@@ -114,7 +116,7 @@ flowchart TD
 | **Administration Portal** | `AdminTest.java` | 7 | Admin sign-in, dashboard orders statistic, product search, live order identity and total, category and customer grids, invalid login. |
 | **API Endpoint Probing** | `ApiEndpointTest.java` | 9 | Public routes, cart, unknown route, customer and admin redirects, form tokens and tokenless POST rejection. |
 | **Database Persistence** | `DatabaseVerificationTest.java` | 5 | New customer, new order and order item, exact cart quantity, saved address and JDBC health. |
-| **Accessibility Compliance** | `AccessibilityTest.java` | 6 | Eight axe scans using WCAG 2.0 and 2.1 A/AA tags. See the [findings](docs/defect-log.md) and incomplete results. |
+| **Accessibility Checks** | `AccessibilityTest.java` | 6 | Eight axe scans using WCAG 2.0 and 2.1 A/AA tags. See the [findings](docs/defect-log.md) and incomplete results. |
 | **Non-Functional & SLA** | `NonFunctionalTest.java` | 4 | Full document load + header visibility SLA (`< 15000ms` via `System.nanoTime()`), desktop (`1920x1080`) & mobile (`375x667`) responsive layout + zero overflow check, mobile menu trigger, zero HTTP 5xx server errors on loaded page assets. |
 
 ---
@@ -123,11 +125,11 @@ flowchart TD
 
 In strict adherence to professional QA transparency, known upstream platform defects are documented rather than masked:
 
-The current eight states contain 72 serious contrast occurrences and one serious link-in-text occurrence. Another 87 node checks were incomplete. The automated threshold is a regression policy, not a conformance assessment.
+The current eight states contain 68 serious contrast occurrences and one serious link-in-text occurrence. Another 78 node checks were incomplete. The automated threshold is a regression policy, not a conformance assessment.
 
 ### Upstream Theme Color-Contrast Finding (`DEF-A11Y-001`)
 
-- **Finding**: nopCommerce 4.90.8's stock storefront CSS contains a known WCAG 2.1 AA `serious` color-contrast violation: white text on `#4ab2f1` primary buttons and links produces a contrast ratio of **2.35:1** (below the **4.5:1** threshold required for normal body text).
+- **Finding**: The 5.00.1 storefront contains a known WCAG 2.1 AA `serious` color-contrast violation: white text on `#4ab2f1` primary buttons and links produces a contrast ratio of **2.35:1** (below the **4.5:1** threshold required for normal body text).
 - **Quality Gate Strategy**: Because this repository is an **automation framework** testing an external containerized AUT and does not contain nopCommerce's application CSS, the automated CI gate defaults to `critical` (`a11y.failOnImpact=critical`). This ensures continuous delivery pipelines are not permanently blocked by an external application defect while functional regression remains 100% green.
 - **On-Demand Strict Audit**: Accessibility auditors can run the suite in strict mode at any time to fail on serious contrast findings:
 
@@ -143,7 +145,7 @@ The current eight states contain 72 serious contrast occurrences and one serious
 
 ```powershell
 # 1. Configure secrets locally (never commit .env)
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 # Edit .env to set ADMIN_EMAIL, ADMIN_PASSWORD, DB_USER, DB_PASSWORD
 
 # 2. Download Playwright browser binary (Maven skips browser auto-download by default)
@@ -230,7 +232,7 @@ The framework runs against an isolated, reproducible Docker stack:
 
 ```mermaid
 flowchart LR
-    HOST["Host Machine (PowerShell / Maven)"] -->|HTTP :5000| WEB["nopcommerce_web (ASP.NET Core 9)"]
+    HOST["Host Machine (PowerShell / Maven)"] -->|HTTP :5000| WEB["nopcommerce_web (ASP.NET Core 10)"]
     HOST -->|JDBC :1433| DB["nopcommerce_mssql (SQL Server 2022)"]
     WEB -->|TCP :1433| DB
     JENKINS["nop_jenkins_ci (:8080)"] -->|Docker Network| WEB
@@ -264,7 +266,7 @@ Required environment variables or `.env` entries:
 
 ### Local Jenkins
 
-[Setup and prerequisites](jenkins/README.md) cover agent environment, credentials, downstream build verification and disabled dispatch. This integration is optional. The local job can poll main without a public endpoint. GitHub dispatch checks the completed build revision and parameters when enabled.
+[Jenkins setup](jenkins/README.md) covers the agent, credentials and revision checks. The local bridge polls every ten minutes. When HTTPS dispatch is skipped, it forwards the latest eligible main push SHA. Check the downstream build independently. This repository has no production deployment stage.
 
 ## 8. Test Reports & Evidence Location
 

@@ -1,5 +1,7 @@
 # Application Overview — nopCommerce 4.90.8
 
+> For current setup and flows use the [5.00.1 handbook](project-handbook.md). This discovery record preserves the earlier environment.
+
 > **Historical Snapshot Notice:** This is the Milestone 0 Discovery baseline recorded on **2026-10-11** before implementation began. Tooling versions and reporting status evolved during implementation (e.g., the implemented automation framework pins **Playwright Java `1.49.0`**, **TestNG `7.10.2`**, **Allure `2.29.0`**, and `mssql/server:2022-CU27-ubuntu-22.04` — see [README.md](../README.md) and [test-strategy.md](test-strategy.md) for current implemented state).
 >
 > **Discovery Date:** 2026-10-11  

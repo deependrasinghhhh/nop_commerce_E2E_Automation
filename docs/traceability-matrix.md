@@ -1,8 +1,10 @@
 # Requirements Traceability Matrix (RTM)
 
-**Reconciliation Timestamp:** 2026-12-23 19:05:29 UTC
-**Execution Window:** 2026-12-23T19:02:34Z to 2026-12-23T19:05:29Z (175.45s)
-**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)
+[GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips. The retained [evidence](release-evidence.md) comes from the GitHub run.
+
+**Reconciliation Timestamp:** 2026-12-24 07:31:12 UTC
+**Execution Window:** 2026-12-24T07:30:15Z to 2026-12-24T07:31:12Z (57.49s)
+**Target AUT:** nopCommerce 5.00.1 (.NET 10, Isolated Docker Stack `http://127.0.0.1:5000`)
 
 > **Evidence Notice:** Reconciled from `docs/test-cases.csv`, Java `@TestCase` annotations, and `evidence/surefire-reports/testng-results.xml`.
 
@@ -15,7 +17,7 @@
 - **Not Executed / Manual Scope:** 35
 
 The 75 automated methods are mapped from a 110-case catalog; this is not full coverage of all planned cases.
-**Performance evidence:** k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms; not a browser checkout workload or current CI gate.
+**Performance evidence:** Historical k6 v0.54.0 browse/search on 4.90.8, 23 Dec 2026: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms; not a browser checkout workload or current CI gate.
 
 ## 2. Granular Traceability Table
 

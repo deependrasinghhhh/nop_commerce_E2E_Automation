@@ -9,7 +9,7 @@
 ---
 
 ### Execution Details
-- **Test Environment:** Docker Containerized (nopcommerce:4.90.8)
+- **Test Environment:** Docker Containerized (nopcommerce:5.00.1)
 - **Execution Engine:** Maven Surefire / TestNG Runner
 - **Browser:** Google Chrome (Headless)
 - **Revision:** Git commit `<COMMIT_SHA>`

@@ -1,8 +1,10 @@
-# Test Closure Report — nopCommerce 4.90.8 Quality Engineering
+# Test Closure Report — nopCommerce 5.00.1 Quality Engineering
 
-**Reconciled Run Timestamp:** 2026-12-23 19:05:29 UTC
-**Execution Window:** 2026-12-23T19:02:34Z to 2026-12-23T19:05:29Z (175.45s)
-**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `http://127.0.0.1:5000`)
+[GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips. The retained [evidence](release-evidence.md) comes from the GitHub run.
+
+**Reconciled Run Timestamp:** 2026-12-24 07:31:12 UTC
+**Execution Window:** 2026-12-24T07:30:15Z to 2026-12-24T07:31:12Z (57.49s)
+**Target AUT:** nopCommerce 5.00.1 (.NET 10, Isolated Docker Stack `http://127.0.0.1:5000`)
 
 > Metrics below are generated from `evidence/surefire-reports/testng-results.xml` and the current test-case annotations.
 
@@ -38,7 +40,7 @@
 
 Coverage includes storefront UI, administration, API probes, database persistence, accessibility, and non-functional checks.
 The 75 automated methods map to a 110-case catalog; unautomated cases remain manual/planned scope.
-The k6 report is a separate HTTP browse/search run (k6 v0.54.0 separate HTTP browse/search workload: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms), not a browser checkout workload or current CI gate.
-GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.
+The k6 report is a separate HTTP browse/search run (Historical k6 v0.54.0 browse/search on 4.90.8, 23 Dec 2026: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms), not a browser checkout workload or current CI gate.
+GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. The local Jenkins bridge is configured separately.
 The axe default threshold is critical impact; strict audits at serious impact flag contrast and link visibility issues.
 The traceability matrix and execution summary are generated alongside this report.

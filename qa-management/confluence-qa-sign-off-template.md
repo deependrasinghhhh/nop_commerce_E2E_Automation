@@ -1,12 +1,12 @@
 # Confluence QA Sign-Off Page Template
 
 ```markdown
-# [QA Sign-Off] nopCommerce 4.90.8 Automation & Test Quality Report
+# [QA Sign-Off] nopCommerce 5.00.1 Automation & Test Quality Report
 
 **Document Owner:** QA Lead / Project Author (Self-Assessed)
 **Date:** <YYYY-MM-DD>
-**Target Build:** nopCommerce 4.90.8 (.NET 9)
-**Automation Stack:** Java 21 LTS | Playwright Java 1.49.0 | TestNG 7.10.2 | Maven 3.9.6
+**Target Build:** nopCommerce 5.00.1 (.NET 10)
+**Automation Stack:** Java 21 LTS | Playwright Java 1.66.1 | TestNG 7.10.2 | Maven 3.9.6
 
 ---
 

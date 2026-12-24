@@ -10,11 +10,11 @@
 ### Description
 
 #### 1. Environment & Build
-- **Application Under Test:** nopCommerce 4.90.8 (.NET 9)
+- **Application Under Test:** nopCommerce 5.00.1 (.NET 10)
 - **Environment:** Containerized Local (Docker) / Public Demo Fallback
 - **Browser & OS:** Google Chrome 154 / Windows 11 / Linux Ubuntu 24.04
 - **Database:** Microsoft SQL Server 2022
-- **Automation Runner:** Java 21 LTS + Playwright Java 1.49.0 + TestNG 7.10.2
+- **Automation Runner:** Java 21 LTS + Playwright Java 1.66.1 + TestNG 7.10.2
 
 #### 2. Traceability
 - **Requirement ID:** REQ-XXX-YYY

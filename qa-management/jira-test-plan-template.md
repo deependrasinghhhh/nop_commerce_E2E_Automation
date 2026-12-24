@@ -4,12 +4,12 @@
 **Project:** nopCommerce QA Engineering (NOPQA)
 **Issue Type:** Test Plan
 **Key:** NOPQA-TP-101
-**Summary:** [Release 4.90.8] End-to-End Test Plan & Regression Scope
+**Summary:** [Release 5.00.1] End-to-End Test Plan & Regression Scope
 
 ---
 
 ### 1. Scope & Objective
-Validation of core e-commerce capabilities across nopCommerce 4.90.8 storefront, checkout, and administration modules.
+Validation of core e-commerce capabilities across nopCommerce 5.00.1 storefront, checkout, and administration modules.
 
 ### 2. Associated Test Sets
 - `NOPQA-TS-01`: Authentication & Account Lifecycle (`REQ-AUTH`)

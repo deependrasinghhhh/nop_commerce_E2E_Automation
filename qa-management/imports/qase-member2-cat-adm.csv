@@ -1,7 +1,7 @@
 v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
 ,,,,,,,,,,,,,,,,,,,,1,,"CAT - Catalog Browsing, Search & Sorting",1,,
 ,,,,,,,,,,,,,,,,,,,,2,,ADM - Administration Portal,1,,
-1,[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+1,[TC-CAT-001] Storefront Homepage & Top-Level Category Rendering,Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-001,REQ-CAT-001,owner-member-2,NOPQA-23",high,critical,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
 2. ""inspect page title and header controls""
 ","1. """"
 2. ""Title matches nopCommerce\/Your store; logo; top menu; search input; and cart link are visible""
@@ -15,7 +15,7 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 ",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
-3,"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+3,"[TC-CAT-003] Top Menu Standard Categories Rendering (Computers, Electronics, Apparel)",Requirement: REQ-CAT-001 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-003,REQ-CAT-001,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
 2. ""check top navigation category items""
 ","1. """"
 2. ""Computers; Electronics; and Apparel links are visible in top menu""
@@ -70,14 +70,14 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 ",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
-13,[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
+13,[TC-CAT-013] Search with Non-Existent Keyword,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-013,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate to \/""
 2. ""search for 'xyznonexistentproduct999'""
 ","1. """"
 2. ""URL reflects query and no-result message container is visible""
 ","1. """"
 2. """"
 ",,,1,,"CAT - Catalog Browsing, Search & Sorting",,,no
-14,[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 4.90.8 container active,,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/search?q=a""
+14,[TC-CAT-014] Search with Minimum Length / Single-Character Warning,Requirement: REQ-CAT-004 | Test Type: UI | Jira Epic: NOPQA-23 | Catalog Status: Automated,Isolated nopCommerce 5.00.1 container active,,"TC-CAT-014,REQ-CAT-004,owner-member-2,NOPQA-23",medium,normal,functional,positive,automated,actual,no,unknown,classic,"1. ""Navigate directly to \/search?q=a""
 2. ""inspect search warning element""
 ","1. """"
 2. ""Warning banner is visible containing 'minimum length is 3 characters'""

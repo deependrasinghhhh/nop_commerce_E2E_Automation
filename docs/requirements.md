@@ -1,13 +1,15 @@
-# System Requirements Specification (SRS) — nopCommerce 4.90.8
+# System Requirements Specification (SRS) — nopCommerce 5.00.1
 
-> **Document ID:** SRS-NOP-4.90.8<br>
+> **Document ID:** SRS-NOP-5.00.1<br>
 > **Status:** Baseline Approved (Self-Assessed)<br>
-> **Target AUT:** nopCommerce 4.90.8 on ASP.NET Core (.NET 9)<br>
+> **Target AUT:** nopCommerce 5.00.1 on ASP.NET Core (.NET 10)<br>
 > **Scope:** Functional and Non-Functional Requirements for QA Automation Scope<br>
 > **Jira Project:** `NOPQA` (`https://deependrasinghrajputt.atlassian.net/jira/software/c/projects/NOPQA/boards`)<br>
 > **Qase TCM Project:** `NOPQA` (`https://app.qase.io/project/NOPQA` · Plans: `https://app.qase.io/plan/NOPQA`)<br>
 
 ---
+
+The catalog maps to 56 active requirements. Four architectural entries remain deferred for case-level traceability. Of the 56 active requirements, 49 have automated evidence. See the [traceability matrix](traceability-matrix.md).
 
 ## 1. Requirement Taxonomy & Conventions
 

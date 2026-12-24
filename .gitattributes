@@ -14,3 +14,4 @@ Jenkinsfile text eol=lf
 mvnw text eol=lf
 mvnw.cmd text eol=crlf
 *.sha256 text eol=lf
+*.pdf binary
