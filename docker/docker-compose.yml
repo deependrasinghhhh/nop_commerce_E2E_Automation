@@ -11,7 +11,7 @@ services:
     networks:
       - qa
     volumes:
-      - nopcommerce_db_data:/var/opt/mssql
+      - nopcommerce_v5_db_data:/var/opt/mssql
       - ./seed:/docker-seed:ro
     restart: unless-stopped
     healthcheck:
@@ -22,7 +22,7 @@ services:
       start_period: 20s
 
   nopcommerce_web:
-    image: nopcommerceteam/nopcommerce:4.90.8
+    image: nopcommerceteam/nopcommerce:5.00.1
     container_name: nopcommerce_web
     depends_on:
       nopcommerce_database:
@@ -36,7 +36,7 @@ services:
       ASPNETCORE_URLS: http://+:80
       ConnectionStrings__ConnectionString: "Data Source=nopcommerce_database;Initial Catalog=nopcommerce_db;Integrated Security=False;Persist Security Info=False;User ID=${DB_USER:-sa};Password=${DB_PASSWORD:?Set DB_PASSWORD in the environment or .env file};Trust Server Certificate=True"
     volumes:
-      - nopcommerce_app_data:/app/App_Data
+      - nopcommerce_v5_app_data:/app/App_Data
       - ./seed:/docker-seed:ro
     restart: unless-stopped
     healthcheck:
@@ -47,9 +47,9 @@ services:
       start_period: 45s
 
 volumes:
-  nopcommerce_db_data:
+  nopcommerce_v5_db_data:
     driver: local
-  nopcommerce_app_data:
+  nopcommerce_v5_app_data:
     driver: local
 
 networks:

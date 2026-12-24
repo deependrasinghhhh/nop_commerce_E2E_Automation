@@ -303,7 +303,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         try {
             Files.createDirectories(ALLURE_RESULTS_DIR);
             Properties envProps = new Properties();
-            envProps.setProperty("Application", "nopCommerce 4.90.8 (.NET 9)");
+            envProps.setProperty("Application", "nopCommerce 5.00.1 (.NET 10)");
             envProps.setProperty("Environment", ConfigReader.getTestEnvName());
             envProps.setProperty("Base.URL", ConfigReader.getBaseUrl());
             envProps.setProperty("Admin.URL", ConfigReader.getAdminUrl());
@@ -373,7 +373,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
             payload.put("type", ciType.toLowerCase().replace(" ", "_"));
             payload.put("buildName", buildName);
             payload.put("buildOrder", buildOrder);
-            payload.put("reportName", "nopCommerce 4.90.8 E2E Allure Report");
+            payload.put("reportName", "nopCommerce 5.00.1 E2E Allure Report");
 
             String executorJson = OBJECT_MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(payload) + "\n";
             Files.writeString(ALLURE_RESULTS_DIR.resolve("executor.json"), executorJson, StandardCharsets.UTF_8);

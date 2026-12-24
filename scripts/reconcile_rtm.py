@@ -665,7 +665,7 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
         report.write("# Requirements Traceability Matrix (RTM)\n\n")
         report.write(f"**Reconciliation Timestamp:** {timestamp}\n")
         report.write(f"**Execution Window:** {window}\n")
-        report.write(f"**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `{metadata['origin']}`)\n\n")
+        report.write(f"**Target AUT:** nopCommerce 5.00.1 (.NET 10, Isolated Docker Stack `{metadata['origin']}`)\n\n")
         report.write(f"> **Evidence Notice:** Reconciled from `docs/test-cases.csv`, Java `@TestCase` annotations, and `{metadata['path']}`.\n\n")
         report.write("## 1. Traceability Summary\n\n")
         report.write(f"- **Total Specified Test Cases:** {total_cases}\n")
@@ -693,7 +693,7 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
         "# Test Execution Summary", "",
         f"**Reconciled Run Timestamp:** {timestamp}",
         f"**Execution Window:** {window}",
-        f"**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `{metadata['origin']}`)",
+        f"**Target AUT:** nopCommerce 5.00.1 (.NET 10, Isolated Docker Stack `{metadata['origin']}`)",
         f"**Build target and dependencies:** {stack_summary()}",
         f"**Recorded runtime:** {metadata['runtime']}", "",
         "## 1. Execution Overview", "",
@@ -732,10 +732,10 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
     output(SUMMARY_OUT_PATH).write_text("\n".join(summary_lines) + "\n", encoding="utf-8", newline="\n")
 
     closure_lines = [
-        "# Test Closure Report — nopCommerce 4.90.8 Quality Engineering", "",
+        "# Test Closure Report — nopCommerce 5.00.1 Quality Engineering", "",
         f"**Reconciled Run Timestamp:** {timestamp}",
         f"**Execution Window:** {window}",
-        f"**Target AUT:** nopCommerce 4.90.8 (.NET 9, Isolated Docker Stack `{metadata['origin']}`)", "",
+        f"**Target AUT:** nopCommerce 5.00.1 (.NET 10, Isolated Docker Stack `{metadata['origin']}`)", "",
         f"> Metrics below are generated from `{metadata['path']}` and the current test-case annotations.", "",
         "## Execution Summary", "",
         "| Metric | Result |", "|---|---:|",
@@ -765,7 +765,7 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
     readme_lines = [
         f"## Reconciled Execution Summary (`{timestamp}`)", "",
         f"**Execution Window:** `{window}`",
-        "**Target AUT:** nopCommerce 4.90.8, isolated Docker stack",
+        "**Target AUT:** nopCommerce 5.00.1, isolated Docker stack",
         f"**Run Result:** {passed_count} passed, {failed_count} failed, {skipped_count} skipped "
         f"({pass_rate:.1f}% of {executed_count} executed automated methods).", "",
         "| Metric Category | Value | Source Artifact |", "|---|---|---|",
