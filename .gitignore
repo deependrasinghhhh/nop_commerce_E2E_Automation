@@ -8,11 +8,8 @@ test-output/
 allure-results/
 allure-report/
 .allure/
-reports/*.html
-evidence/screenshots/
-evidence/traces/
-evidence/failures/
-evidence/videos/
+/reports/latest/
+/reports/failures/
 *.log
 
 ### Environment & Secrets ###

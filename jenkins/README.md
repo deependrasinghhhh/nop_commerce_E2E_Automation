@@ -50,3 +50,5 @@ A push skips the dispatch job when `JENKINS_URL` is absent. If a URL is set but 
 ## Pipeline reports
 
 Jenkins archives Surefire/TestNG results, Allure output, current-run reports and any enabled failure evidence. Configure the pipeline's `SUITE` parameter to select smoke, API, UI, DB, accessibility, NFR, or full regression coverage. The dispatch workflow passes the selected suite and browser to Jenkins.
+
+The job derives the Maven profile from the selected suite. Successful full regressions archive `reports/latest/regression-report.zip`. Extract it and open `index.html`. Cleanup targets generated reports in this workspace and preserves `reports/baseline/`. Individual suites still publish raw results.

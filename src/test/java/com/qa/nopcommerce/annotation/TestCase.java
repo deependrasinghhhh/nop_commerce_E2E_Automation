@@ -7,7 +7,7 @@ import java.lang.annotation.Target;
 
 /**
  * Custom annotation to link an automated TestNG test method to a traceable Test Case ID
- * defined in docs/test-cases.csv and requirements in docs/requirements.md.
+ * defined in docs/testing/test-cases.csv and requirements in docs/testing/requirements.md.
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD, ElementType.TYPE})

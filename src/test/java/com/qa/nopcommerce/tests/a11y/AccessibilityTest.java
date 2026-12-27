@@ -165,14 +165,14 @@ public class AccessibilityTest extends StoreTest {
         runWithCleanup("populated cart scan", () -> {
             navigateTo("/apple-icam");
             scan("product-page", ".product-name h1");
-            var product = new com.qa.nopcommerce.pages.ProductDetailsPage(getPage());
+            var product = new com.qa.nopcommerce.pages.storefront.ProductDetailsPage(getPage());
             product.clickAddToCart();
             Assert.assertTrue(product.getNotificationText().contains("added to your shopping cart"));
             navigateTo("/cart");
             scan("cart-page", "table.cart");
         }, () -> {
             navigateTo("/cart");
-            new com.qa.nopcommerce.pages.CartPage(getPage()).clearCart();
+            new com.qa.nopcommerce.pages.storefront.CartPage(getPage()).clearCart();
         });
     }
 

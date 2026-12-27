@@ -7,7 +7,7 @@
 [![Axe-core](https://img.shields.io/badge/Axe--core-WCAG%202.1%20AA-blue.svg)](https://www.deque.com/axe/)
 [![Docker](https://img.shields.io/badge/Docker-nopCommerce%205.00.1-blue.svg)](https://www.docker.com/)
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD%20Pipeline-informational.svg)](https://www.jenkins.io/)
-[![Test Suite](https://img.shields.io/badge/Tests-75%2F75%20Passed-brightgreen.svg)](docs/execution-summary.md)
+[![Test Suite](https://img.shields.io/badge/Tests-75%2F75%20Passed-brightgreen.svg)](docs/testing/execution-summary.md)
 
 End-to-end QA automation for an isolated nopCommerce 5.00.1 storefront, administration portal and SQL Server 2022 database. The framework uses Java 21 as its compilation target, TestNG, Playwright, Allure, axe-core and a separate k6 workload. The archived reports identify the actual runtime and execution scope.
 
@@ -15,9 +15,11 @@ End-to-end QA automation for an isolated nopCommerce 5.00.1 storefront, administ
 
 ## Start here
 
-- [Project handbook](docs/project-handbook.md) covers setup, browser and database flows, code ownership, debugging and CI.
+For new test runs, see [Find and share a regression run](#8-find-and-share-a-regression-run). The dated statistics below describe the retained baseline.
+
+- [Project handbook](docs/project/project-handbook.md) covers setup, browser and database flows, code ownership, debugging and CI.
 - [Submission package](docs/README.md) links the five formal documents, printable guide, traceability matrix and QA decision.
-- [Release evidence](docs/release-evidence.md) explains which build was tested and what remains open.
+- [Release evidence](docs/testing/release-evidence.md) explains which build was tested and what remains open.
 
 [GitHub Actions #71](https://github.com/deependrasinghhhh/nop_commerce_E2E_Automation/actions/runs/51536188833) and Jenkins #39 both verified `c9476c1` on 24 December 2026. Both passed all 75 automated cases, with zero failures and zero skips. [Qase Plan 5](https://app.qase.io/plan/NOPQA/5) groups 35 cases for manual execution. [Plan 6](https://app.qase.io/plan/NOPQA/6) groups 75 automated cases. Plans 1-4 and their earlier runs retain the original scope. Use the existing cases and record manual outcomes only after execution.
 
@@ -31,11 +33,11 @@ The 5.00.1 store starts from a fresh 4.90.8 backup and separate v5 volumes. Read
 
 | Metric Category | Value | Source Artifact |
 |---|---|---|
-| Total Test Cases Specified | 110 | `docs/test-cases.csv` |
-| Automated Test Methods | 75 (68.2% of catalog) | `docs/traceability-matrix.md` |
-| Executed Automated Methods | 75 (100.0%) | `evidence/surefire-reports/testng-results.xml` |
-| Passed / Failed / Skipped | 75 / 0 / 0 | `docs/execution-summary.md` |
-| k6 Storefront Load Benchmark | Historical 4.90.8 k6 browse/search: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms | `evidence/performance/k6-summary.json` |
+| Total Test Cases Specified | 110 | `docs/testing/test-cases.csv` |
+| Automated Test Methods | 75 (68.2% of catalog) | `docs/testing/traceability-matrix.md` |
+| Executed Automated Methods | 75 (100.0%) | `reports/baseline/surefire-reports/testng-results.xml` |
+| Passed / Failed / Skipped | 75 / 0 / 0 | `docs/testing/execution-summary.md` |
+| k6 Storefront Load Benchmark | Historical 4.90.8 k6 browse/search: 25 peak VUs over 174.51s, 1961 requests, median 82.82 ms, p95 249.58 ms | `reports/baseline/performance/k6-summary.json` |
 
 This run covers the executed automated methods only. The 75 automated methods map to a 110-case catalog; it is not 100% coverage of all planned cases.
 GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.
@@ -116,7 +118,7 @@ flowchart TD
 | **Administration Portal** | `AdminTest.java` | 7 | Admin sign-in, dashboard orders statistic, product search, live order identity and total, category and customer grids, invalid login. |
 | **API Endpoint Probing** | `ApiEndpointTest.java` | 9 | Public routes, cart, unknown route, customer and admin redirects, form tokens and tokenless POST rejection. |
 | **Database Persistence** | `DatabaseVerificationTest.java` | 5 | New customer, new order and order item, exact cart quantity, saved address and JDBC health. |
-| **Accessibility Checks** | `AccessibilityTest.java` | 6 | Eight axe scans using WCAG 2.0 and 2.1 A/AA tags. See the [findings](docs/defect-log.md) and incomplete results. |
+| **Accessibility Checks** | `AccessibilityTest.java` | 6 | Eight axe scans using WCAG 2.0 and 2.1 A/AA tags. See the [findings](docs/testing/defect-log.md) and incomplete results. |
 | **Non-Functional & SLA** | `NonFunctionalTest.java` | 4 | Full document load + header visibility SLA (`< 15000ms` via `System.nanoTime()`), desktop (`1920x1080`) & mobile (`375x667`) responsive layout + zero overflow check, mobile menu trigger, zero HTTP 5xx server errors on loaded page assets. |
 
 ---
@@ -268,43 +270,59 @@ Required environment variables or `.env` entries:
 
 [Jenkins setup](jenkins/README.md) covers the agent, credentials and revision checks. The local bridge polls every ten minutes. When HTTPS dispatch is skipped, it forwards the latest eligible main push SHA. Check the downstream build independently. This repository has no production deployment stage.
 
-## 8. Test Reports & Evidence Location
+## 8. Find and share a regression run
+
+Run `./mvnw clean test -Pregression` (Windows PowerShell `.\mvnw.cmd clean test -Pregression`) with Python 3.11+ on PATH. Open [reports/index.html](reports/index.html) from your local checkout. GitHub shows the HTML source. Use `-Dreport.python=/path/to/python` for a custom interpreter.
+
+The regression profile runs Surefire, generates Allure and verifies TestNG, JUnit, axe, Qase mappings and Allure results before replacing `reports/latest/`. Smaller profiles do not replace it. Use a clean run for publication. Use `-Dtest=ClassName` without the regression profile for a targeted run.
+
+- Review the timestamp before sharing. Extract `reports/latest/regression-report.zip` and open its `index.html` offline. The ZIP includes standalone Allure, TestNG, eight axe scans, an execution summary, closure report and RTM. Review test data before distributing it.
+- On failure, consult the Maven log, `target/surefire-reports/` and any enabled `reports/failures/` diagnostics. The prior verified dashboard remains available. CI archives raw artifacts separately.
+- Full GitHub Actions jobs publish an additional ZIP artifact. Jenkins archives the same ZIP for regression builds.
+- The committed release records below stay fixed. Only use `python -B scripts/reconcile_rtm.py --update-baseline --suite regression` after reviewing a complete run and its data. Verify with `python -B scripts/reconcile_rtm.py --verify-only --evidence`.
+
+### Retained evidence and local outputs
 
 | Report Type | Path / URL | Description |
 | --- | --- | --- |
-| **TestNG Full HTML Suite Report** | [evidence/surefire-reports/index.html](evidence/surefire-reports/index.html) | Complete test class breakdown and execution logs. |
-| **TestNG Emailable Report** | [evidence/surefire-reports/emailable-report.html](evidence/surefire-reports/emailable-report.html) | Single-page summary table with timings and statuses. |
+| **TestNG Full HTML Suite Report** | [reports/baseline/surefire-reports/index.html](reports/baseline/surefire-reports/index.html) | Complete test class breakdown and execution logs. |
+| **TestNG Emailable Report** | [reports/baseline/surefire-reports/emailable-report.html](reports/baseline/surefire-reports/emailable-report.html) | Single-page summary table with timings and statuses. |
 | **Allure HTML Report** | `target/site/allure-maven-plugin/index.html` | Interactive dashboard with step trees, charts, and history. |
-| **Axe Accessibility Scans** | [evidence/a11y/](evidence/a11y/) | Raw JSON violation trees for all eight scanned states. |
-| **Requirements Traceability Matrix** | [docs/traceability-matrix.md](docs/traceability-matrix.md) | Granular 1:1 mapping of requirements to test code. |
-| **Test Execution Summary** | [docs/execution-summary.md](docs/execution-summary.md) | Reconciled pass/fail metrics and duration benchmarks. |
-| **Formal QA Sign-Off** | [docs/qa-sign-off.md](docs/qa-sign-off.md) | Verified QA sign-off and risk assessment document. |
-| **Failure Screenshots & Traces** | `evidence/failures/`, `evidence/traces/` | Retained zip traces and failure images for debugging. |
+| **Axe Accessibility Scans** | [reports/baseline/a11y/](reports/baseline/a11y/) | Raw JSON violation trees for all eight scanned states. |
+| **Requirements Traceability Matrix** | [docs/testing/traceability-matrix.md](docs/testing/traceability-matrix.md) | Granular 1:1 mapping of requirements to test code. |
+| **Test Execution Summary** | [docs/testing/execution-summary.md](docs/testing/execution-summary.md) | Reconciled pass/fail metrics and duration benchmarks. |
+| **Formal QA Sign-Off** | [docs/testing/qa-sign-off.md](docs/testing/qa-sign-off.md) | Verified QA sign-off and risk assessment document. |
+| **Failure Screenshots & Traces** | `reports/failures/screenshots/`, `reports/failures/traces/` | Retained zip traces and failure images for debugging. |
 
 ---
 
-## 9. Repository Structure
+## 9. Repository structure
 
-```text
-├── src/test/java/com/qa/nopcommerce/
-│   ├── annotation/     # @TestCase annotation mapping tests to requirements & CSV catalog
-│   ├── base/           # BaseTest lifecycle hooks, context management, tracing & cleanup
-│   ├── config/         # ConfigReader with 5-tier cascade and validation
-│   ├── database/       # DatabaseManager for HikariCP JDBC pooling, SQL queries & customer cleanup
-│   ├── factory/        # PlaywrightFactory for ThreadLocal browser and page instances
-│   ├── listeners/      # TestListener (Allure/screenshots) & ThreadCountListener (parallelism)
-│   ├── pages/          # 19 Page Object implementations with auto-wait actions
-│   └── tests/          # 11 Test classes across UI, API, DB, Smoke, A11y, and NFR
-├── src/test/resources/
-│   ├── config/         # config.properties repository defaults
-│   └── suites/         # 8 TestNG XML suite definitions
-├── docker/             # Docker Compose, bootstrap script, and database baseline backup
-├── jenkins/            # Jenkinsfile and declarative pipeline job configurations
-├── .github/workflows/  # GitHub Actions CI gate definitions
-├── docs/               # Requirements, risk register, test strategy, RTM, and sign-off docs
-├── evidence/           # Retained Surefire XML/HTML reports (sanitized) and Axe scan outputs
-└── scripts/            # Python reconciliation & evidence-scrubbing script for RTM docs
-```
+~~~text
+.github/                  Actions workflows and Dependabot
+.mvn/                     Maven Wrapper
+docker/                   Compose, bootstrap, SQL seed and migration setup
+docs/
+  project/                Handbook, synopsis, charter and discovery
+  testing/                Requirements, cases, RTM and release decision
+  management/             Jira templates and Qase imports
+  submission-pdf/         Printable documents
+jenkins/                  Jenkinsfile and job configuration
+reports/
+  index.html              Local report navigation
+  latest/                 Last verified full regression and offline ZIP (ignored)
+  baseline/               Retained release reports and benchmark
+  failures/               Private screenshots, traces and videos (ignored)
+scripts/                  CI verification, report generation and tests/
+src/test/
+  java/com/qa/nopcommerce/
+    pages/                BasePage, admin/ and storefront/
+    tests/                UI, database, smoke, accessibility, HTTP and NFR
+    base/ checks/ config/ database/ factory/ listeners/ annotation/
+  resources/              config/, suites/, sql/ and Allure categories
+tools/                    k6/ load script and postman/ collection
+target/                   Maven output from the current invocation (ignored)
+~~~
 
 ---
 

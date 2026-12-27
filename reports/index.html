@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nopCommerce QA reports</title>
+<style>
+body { max-width: 740px; margin: 3em auto; padding: 0 18px; color: #132f48; font: 16px/1.55 system-ui }
+section { margin: 20px 0; padding: 1px 22px 15px; border-left: 4px solid #00756f; background: #edf5f6 }
+a { color: #006963; text-underline-offset: 3px }
+code { overflow-wrap: anywhere }
+</style>
+<header>NOPQA / REPORTS</header>
+<h1>nopCommerce regression</h1>
+<section>
+  <h2>Last verified full run</h2>
+  <p>Run <code>./mvnw clean test -Pregression</code> from the project root first.
+  On Windows use <code>.\mvnw.cmd</code>. Check the timestamp on the dashboard.
+  Partial or failed runs leave the previous verified report in place.</p>
+  <a href="latest/index.html">Open dashboard</a> ·
+  <a href="latest/allure/index.html">Allure</a> ·
+  <a href="latest/testng/index.html">TestNG</a> ·
+  <a href="latest/regression-report.zip" download>Download offline ZIP</a>
+</section>
+<h2>Retained release evidence</h2>
+<p>These files ship with the repository. They change only when a reviewed run is promoted.</p>
+<a href="baseline/surefire-reports/index.html">TestNG baseline</a> ·
+<a href="baseline/surefire-reports/emailable-report.html">Email summary</a> ·
+<a href="../docs/testing/execution-summary.md">Release summary</a>
+<h2>Investigate a failure</h2>
+<p>Check the Maven console and <code>target/surefire-reports/</code> before running clean again.
+Find private screenshots, traces and optional recordings under <code>reports/failures/</code>.</p>
+</html>
