@@ -1,6 +1,7 @@
 """Build an offline report in staging. Only the caller can promote it to latest."""
 
 from html import escape
+from pathlib import Path
 import json
 import os
 import re
@@ -16,6 +17,27 @@ def testng_asset(file):
                       "bullet_point.png", "collapseall.gif", "failed.png", "passed.png", "skipped.png"}
         or re.fullmatch(r"testng-reports\d*\.(css|js)|jquery-[\d.]+\.min\.js", file.name)
     )
+
+
+def offline_timings(folder):
+    """Keep TestNG's own timing data and drawTable callback, using local DOM tables."""
+    index = folder / "index.html"
+    script = folder / "testng-reports.js"
+    html = index.read_text(encoding="utf-8")
+    js = script.read_text(encoding="utf-8")
+    html = re.sub(r'<script[^>]*src="https://www\.google\.com/jsapi"></script>', "", html)
+    html = re.sub(r"google\.load\([^\n]*\);", "", html)
+    html = html.replace("google.setOnLoadCallback(drawTable);",
+                        "document.addEventListener('DOMContentLoaded', drawTable);")
+    html = html.replace("new google.visualization.DataTable(", "new TimingData(")
+    js = js.replace("new google.visualization.Table(", "new TimingTable(")
+    if ("google." in html or "google." in js or "new TimingData(" not in html
+            or "new TimingTable(" not in js or "'DOMContentLoaded', drawTable" not in html
+            or re.search(r'<script\b[^>]*src=["\x27](?:https?:)?//', html, re.I)):
+        raise ValueError("Unexpected TestNG timing template or external script")
+    index.write_text(html, encoding="utf-8")
+    renderer = Path(__file__).with_name("testng-timings.js").read_text(encoding="utf-8")
+    script.write_text(js + "\n" + renderer, encoding="utf-8")
 
 
 def prepare_allure(source, destination, expected, start, finish):
@@ -96,8 +118,10 @@ def build(root, folder, metadata, rows, version, workspace):
         raise ValueError("Run the Maven Allure report goal first to install the pinned CLI")
     subprocess.run(["java", "-cp", os.pathsep.join([str(lib / "*"), str(lib / "config")]),
                     "io.qameta.allure.CommandLine", "generate", "--single-file",
-                    "-o", str(folder / "allure"), str(raw)], check=True, cwd=lib.parent)
+                    "-o", str(folder / "allure"), str(raw)], check=True, cwd=lib.parent,
+                   env={**os.environ, "ALLURE_NO_ANALYTICS": "true"})
 
+    offline_timings(folder / "testng")
     # Never ship the Maven JVM properties or console output in the offline JUnit file.
     junit = folder / "testng/TEST-TestSuite.xml"
     tree = ET.parse(junit)

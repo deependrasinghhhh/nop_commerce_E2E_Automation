@@ -60,6 +60,19 @@ class OfflineReportTests(unittest.TestCase):
             with patch("sys.argv", ["gate", "--publish-latest", arg]), patch("sys.stderr"):
                 self.assertRaises(SystemExit, gate.main)
 
+    def timing_template(self, folder):
+        (folder / "index.html").write_text(
+            '<script src="https://www.google.com/jsapi"></script>\n'
+            "google.load('visualization', '1');\n"
+            "google.setOnLoadCallback(drawTable);\nnew google.visualization.DataTable();")
+        (folder / "testng-reports.js").write_text("new google.visualization.Table(div);")
+
+    def test_unexpected_external_script_blocks_publication(self):
+        self.timing_template(self.raw)
+        with (self.raw / "index.html").open("a") as index:
+            index.write('<script src="https://example.org/extra.js"></script>')
+        self.assertRaises(ValueError, offline_report.offline_timings, self.raw)
+
     def test_bundle_contains_only_staged_reports_and_escapes_titles(self):
         meta = dict(methods={("Cart", "buy")}, duration_seconds=1, runtime="QA",
                     start=datetime.fromtimestamp(1, timezone.utc),
@@ -71,12 +84,19 @@ class OfflineReportTests(unittest.TestCase):
             p = self.out / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("ok", encoding="utf-8")
+        self.timing_template(self.out / "testng")
         (self.out / "testng/TEST-TestSuite.xml").write_text(
             "<testsuite><properties>private</properties><system-out>log</system-out></testsuite>")
         (self.root / ".allure/allure-2.29.0/lib").mkdir(parents=True)
         with patch.object(offline_report.subprocess, "run"):
             offline_report.build(self.root, self.out, meta, rows, "2.29.0", self.root)
         with ZipFile(self.out / "regression-report.zip") as archive:
+            index = archive.read("testng/index.html")
+            script = archive.read("testng/testng-reports.js")
+            self.assertNotIn(b"google.", index + script)
+            self.assertIn(b"DOMContentLoaded", index)
+            self.assertIn(b"class TimingTable", script)
+            self.assertIn(b"class TimingData", script)
             self.assertIn(b"A &lt; B", archive.read("index.html"))
             self.assertNotIn(b"private", archive.read("testng/TEST-TestSuite.xml"))
             self.assertNotIn("regression-report.zip", archive.namelist())
