@@ -17,23 +17,25 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+import offline_report
+
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-REQS_PATH = ROOT_DIR / "docs" / "requirements.md"
-CSV_PATH = ROOT_DIR / "docs" / "test-cases.csv"
+REQS_PATH = ROOT_DIR / "docs" / "testing" / "requirements.md"
+CSV_PATH = ROOT_DIR / "docs" / "testing" / "test-cases.csv"
 JAVA_SRC_DIR = ROOT_DIR / "src" / "test" / "java"
-EVIDENCE_DIR = ROOT_DIR / "evidence" / "surefire-reports"
-EVIDENCE_A11Y_DIR = ROOT_DIR / "evidence" / "a11y"
+EVIDENCE_DIR = ROOT_DIR / "reports" / "baseline" / "surefire-reports"
+EVIDENCE_A11Y_DIR = ROOT_DIR / "reports" / "baseline" / "a11y"
 TARGET_A11Y_DIR = ROOT_DIR / "target" / "a11y-reports"
 EVIDENCE_XML = EVIDENCE_DIR / "testng-results.xml"
 TARGET_XML = ROOT_DIR / "target" / "surefire-reports" / "testng-results.xml"
 REPORT_TEXT_SUFFIXES = {".xml", ".html", ".txt"}
-RTM_OUT_PATH = ROOT_DIR / "docs" / "traceability-matrix.md"
-SUMMARY_OUT_PATH = ROOT_DIR / "docs" / "execution-summary.md"
-CLOSURE_OUT_PATH = ROOT_DIR / "docs" / "test-closure-report.md"
+RTM_OUT_PATH = ROOT_DIR / "docs" / "testing" / "traceability-matrix.md"
+SUMMARY_OUT_PATH = ROOT_DIR / "docs" / "testing" / "execution-summary.md"
+CLOSURE_OUT_PATH = ROOT_DIR / "docs" / "testing" / "test-closure-report.md"
 README_PATH = ROOT_DIR / "README.md"
 POM_PATH = ROOT_DIR / "pom.xml"
-K6_SUMMARY_PATH = ROOT_DIR / "evidence" / "performance" / "k6-summary.json"
+K6_SUMMARY_PATH = ROOT_DIR / "reports" / "baseline" / "performance" / "k6-summary.json"
 FULL_REGRESSION_SUITE_NAME = "nopCommerce Full Regression Suite"
 
 CLASS_LABELS = {
@@ -229,9 +231,11 @@ def sanitize_report_text(text):
     return text
 
 
-def _copy_sanitized_dir(src_dir, dst_dir):
+def _copy_sanitized_dir(src_dir, dst_dir, *, include=None):
     dst_dir.mkdir(parents=True, exist_ok=True)
     for item in src_dir.iterdir():
+        if include is not None and not include(item):
+            continue
         dest = dst_dir / item.name
         if item.is_symlink():
             raise ValueError("Unexpected symlink in report")
@@ -377,7 +381,7 @@ def k6_summary():
     request_metrics = report["metrics"]["http_reqs"]
     latency_metrics = report["metrics"]["http_req_duration"]
     return (
-        f"{metadata['tool']} separate HTTP browse/search workload: "
+        f"Historical 4.90.8 {metadata['tool']} separate HTTP browse/search workload: "
         f"{metadata['vus_peak']} peak VUs over {metadata['duration_seconds']}s, "
         f"{request_metrics['count']} requests, median {latency_metrics['med_ms']} ms, p95 {latency_metrics['p95_ms']} ms"
     )
@@ -404,7 +408,7 @@ def validate_surefire(surefire, methods):
 
 def validate_qase(rows):
     catalog = {row["TestCaseID"]: row for row in rows}
-    imports = ROOT_DIR / "qa-management/imports"
+    imports = ROOT_DIR / "docs/management/imports"
     master, members = {}, {}
     for path in imports.glob("qase-*.csv"):
         target = master if path.name.startswith("qase-all-") else members
@@ -496,15 +500,18 @@ def main():
     mode_group.add_argument(
         "--update-baseline",
         action="store_true",
-        help="Sync sanitized reports into evidence/ and regenerate docs + README summary.",
+        help="Sync sanitized reports into reports/baseline/ and regenerate docs + README summary.",
     )
+    mode_group.add_argument("--publish-latest", action="store_true",
+                            help="Stage an offline full regression without changing the baseline.")
+    parser.add_argument("--allure-version", default="2.29.0")
     parser.add_argument("--suite", choices=sorted(p.stem for p in SUITES.glob("*.xml")), default="regression")
     parser.add_argument("--evidence", action="store_true", help="Read the archived regression explicitly")
     args = parser.parse_args()
     if args.evidence and args.suite != "regression":
         parser.error("Archived evidence represents the full regression only")
-    if args.update_baseline and (args.suite != "regression" or args.evidence):
-        parser.error("Only a current full regression can replace the baseline")
+    if (args.update_baseline or args.publish_latest) and (args.suite != "regression" or args.evidence):
+        parser.error("Publication requires a current full regression")
     valid_req_ids, deferred_req_ids = load_requirement_ids()
     test_cases = load_test_cases()
     validate_markdown(test_cases, CSV_PATH.with_suffix(".md").read_text(encoding="utf-8"))
@@ -527,7 +534,7 @@ def main():
         if len(implementations) > 1
     }
     if orphan_ids:
-        raise ValueError(f"Orphan @TestCase IDs not in docs/test-cases.csv: {orphan_ids}")
+        raise ValueError(f"Orphan @TestCase IDs not in docs/testing/test-cases.csv: {orphan_ids}")
     if duplicate_ids:
         raise ValueError(f"Duplicate @TestCase IDs across Java classes: {duplicate_ids}")
 
@@ -537,7 +544,7 @@ def main():
         tc_id = case["TestCaseID"]
         csv_req = case.get("RequirementID", "").strip()
         if csv_req not in valid_req_ids:
-            req_drifts.append(f"{tc_id}: CSV RequirementID {csv_req!r} not in docs/requirements.md")
+            req_drifts.append(f"{tc_id}: CSV RequirementID {csv_req!r} not in docs/testing/requirements.md")
 
         csv_status = case.get("ExecutionStatus", "").strip()
         implementations = code_map.get(tc_id)
@@ -557,12 +564,12 @@ def main():
     uncovered_reqs = sorted((valid_req_ids - deferred_req_ids) - csv_req_ids)
     if uncovered_reqs:
         req_drifts.extend(
-            f"{req_id}: Requirement in docs/requirements.md has no test case in docs/test-cases.csv"
+            f"{req_id}: Requirement in docs/testing/requirements.md has no test case in docs/testing/test-cases.csv"
             for req_id in uncovered_reqs
         )
 
     if mismatched_statuses:
-        raise ValueError(f"CSV ExecutionStatus drift detected in docs/test-cases.csv: {mismatched_statuses}")
+        raise ValueError(f"CSV ExecutionStatus drift detected in docs/testing/test-cases.csv: {mismatched_statuses}")
     if req_drifts:
         raise ValueError(f"RequirementID parity drift detected: {req_drifts}")
 
@@ -581,7 +588,9 @@ def main():
         else:
             impl = implementation[0]
             result = exec_results.get((impl["fqcn"], impl["method"]))
-            impl_text = f"[{impl['class']}#{impl['method']}](../{impl['file']})"
+            impl_text = f"{impl['class']}#{impl['method']}"
+            if not args.publish_latest:
+                impl_text = f"[{impl_text}](../../{impl['file']})"
             if result == "PASS":
                 status = "PASS"
                 passed_count += 1
@@ -615,7 +624,7 @@ def main():
             prefix = f"| {row['id']} | {row['req']} | {row['scope']} | {row['title']} | {row['priority']} | "
             if matrix.count(prefix + f"{row['automated']} | {row['implementation']} | {row['status']} |") != 1:
                 raise ValueError(f"RTM drift: {row['id']}")
-    if not args.update_baseline:
+    if not (args.update_baseline or args.publish_latest):
         print(
             f"[verify-only] Checked {automated_count} automated/{total_cases} catalog cases against "
             f"{metadata['path']} (suites={metadata['suite_names']}): "
@@ -625,9 +634,17 @@ def main():
 
     metadata["path"] = EVIDENCE_XML.relative_to(ROOT_DIR).as_posix()
     destinations = [EVIDENCE_DIR, EVIDENCE_A11Y_DIR, RTM_OUT_PATH, SUMMARY_OUT_PATH, CLOSURE_OUT_PATH, README_PATH]
+    latest = ROOT_DIR / "reports/latest"
+    if args.publish_latest:
+        metadata["path"] = "testng/testng-results.xml"
+        metadata["methods"] = set(exec_results)
+        destinations = [latest]
     workspace = Path(tempfile.mkdtemp(prefix=".baseline-", dir=ROOT_DIR))
     stage = workspace / "new"
     def output(path):
+        if args.publish_latest:
+            relative = {EVIDENCE_DIR: "testng", EVIDENCE_A11Y_DIR: "accessibility"}
+            return stage / "reports/latest" / relative.get(path, path.name)
         return stage / path.relative_to(ROOT_DIR)
     try:
         props = {p.get("name"): p.get("value") for p in surefire.iter("property")}
@@ -636,17 +653,24 @@ def main():
             raise ValueError("Could not identify a single browser execution mode")
         browser, headless = sessions.pop()
         metadata["runtime"] = f"Java {props['java.version']} on {props['os.name']}, {browser}, headless={headless}"
-        _copy_sanitized_dir(TARGET_XML.parent, output(EVIDENCE_DIR))
-        _copy_sanitized_dir(TARGET_A11Y_DIR, output(EVIDENCE_A11Y_DIR))
+        # Never include unrelated files left in target by a previous invocation.
+        _copy_sanitized_dir(TARGET_XML.parent, output(EVIDENCE_DIR),
+                            include=offline_report.testng_asset if args.publish_latest else None)
+        _copy_sanitized_dir(TARGET_A11Y_DIR, output(EVIDENCE_A11Y_DIR),
+                            include=lambda p: p.name.endswith("-axe-results.json"))
         for path in output(EVIDENCE_DIR).rglob("*.xml"):
             ET.parse(path)
-        output(RTM_OUT_PATH).parent.mkdir(parents=True)
-        shutil.copyfile(README_PATH, output(README_PATH))
+        output(RTM_OUT_PATH).parent.mkdir(parents=True, exist_ok=True)
+        if not args.publish_latest:
+            shutil.copyfile(README_PATH, output(README_PATH))
         render(metadata, class_counts, total_cases, automated_count, executed_count, passed_count,
-               failed_count, skipped_count, not_run_count, status_rows, duplicate_ids, orphan_ids, output)
+               failed_count, skipped_count, not_run_count, status_rows, duplicate_ids, orphan_ids, output, latest=args.publish_latest)
+        if args.publish_latest:
+            offline_report.build(ROOT_DIR, stage / "reports/latest", metadata, status_rows,
+                                 args.allure_version, workspace)
         publish(stage, destinations, workspace / "old")
     except BaseException:
-        print(f"Baseline staging retained for recovery: {workspace}", file=sys.stderr)
+        print(f"Report staging retained for recovery: {workspace}", file=sys.stderr)
         raise
     else:
         shutil.rmtree(workspace)
@@ -654,7 +678,7 @@ def main():
 
 
 def render(metadata, class_counts, total_cases, automated_count, executed_count, passed_count,
-           failed_count, skipped_count, not_run_count, status_rows, duplicate_ids, orphan_ids, output):
+           failed_count, skipped_count, not_run_count, status_rows, duplicate_ids, orphan_ids, output, latest=False):
     timestamp = run_timestamp(metadata)
     window = execution_window(metadata)
     automation_rate = percent(automated_count, total_cases)
@@ -666,7 +690,7 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
         report.write(f"**Reconciliation Timestamp:** {timestamp}\n")
         report.write(f"**Execution Window:** {window}\n")
         report.write(f"**Target AUT:** nopCommerce 5.00.1 (.NET 10, Isolated Docker Stack `{metadata['origin']}`)\n\n")
-        report.write(f"> **Evidence Notice:** Reconciled from `docs/test-cases.csv`, Java `@TestCase` annotations, and `{metadata['path']}`.\n\n")
+        report.write(f"> **Evidence Notice:** Reconciled from `docs/testing/test-cases.csv`, Java `@TestCase` annotations, and `{metadata['path']}`.\n\n")
         report.write("## 1. Traceability Summary\n\n")
         report.write(f"- **Total Specified Test Cases:** {total_cases}\n")
         report.write(f"- **Automated Test Methods (1:1 Mapped):** {automated_count} ({automation_rate:.1f}%)\n")
@@ -720,10 +744,10 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
         f"Accessibility methods: {a11y_counts['PASS']} passed, {a11y_counts['FAIL']} failed, {a11y_counts['SKIPPED']} skipped in this TestNG report; scan details are retained in the configured axe reports.",
         f"Performance evidence: {k6_summary()}; not a browser checkout workload or current CI gate.",
         "", "## 4. Retained Evidence", "",
-        f"- TestNG XML: `{EVIDENCE_XML.relative_to(ROOT_DIR).as_posix()}`",
-        "- TestNG HTML report: `evidence/surefire-reports/index.html`",
-        "- k6 benchmark: `evidence/performance/k6-summary.json`",
-        "- Accessibility results: `evidence/a11y/`", "",
+        f"- TestNG XML: `{metadata['path']}`",
+        f"- TestNG HTML report: `{'testng' if latest else 'reports/baseline/surefire-reports'}/index.html`",
+        "No load benchmark ran in this suite." if latest else "- k6 benchmark: `reports/baseline/performance/k6-summary.json`",
+        f"- Accessibility results: `{'accessibility' if latest else 'reports/baseline/a11y'}/`", "",
         "## 5. Traceability Integrity", "",
         f"- Duplicate test-case IDs: {len(duplicate_ids)}",
         f"- Orphan test-case IDs: {len(orphan_ids)}",
@@ -762,6 +786,9 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
     ])
     output(CLOSURE_OUT_PATH).write_text("\n".join(closure_lines) + "\n", encoding="utf-8", newline="\n")
 
+    if latest:
+        return
+
     readme_lines = [
         f"## Reconciled Execution Summary (`{timestamp}`)", "",
         f"**Execution Window:** `{window}`",
@@ -769,11 +796,11 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
         f"**Run Result:** {passed_count} passed, {failed_count} failed, {skipped_count} skipped "
         f"({pass_rate:.1f}% of {executed_count} executed automated methods).", "",
         "| Metric Category | Value | Source Artifact |", "|---|---|---|",
-        f"| Total Test Cases Specified | {total_cases} | `docs/test-cases.csv` |",
-        f"| Automated Test Methods | {automated_count} ({automation_rate:.1f}% of catalog) | `docs/traceability-matrix.md` |",
+        f"| Total Test Cases Specified | {total_cases} | `docs/testing/test-cases.csv` |",
+        f"| Automated Test Methods | {automated_count} ({automation_rate:.1f}% of catalog) | `docs/testing/traceability-matrix.md` |",
         f"| Executed Automated Methods | {executed_count} ({executed_rate:.1f}%) | `{metadata['path']}` |",
-        f"| Passed / Failed / Skipped | {passed_count} / {failed_count} / {skipped_count} | `docs/execution-summary.md` |",
-        f"| k6 Storefront Load Benchmark | {k6_summary()} | `evidence/performance/k6-summary.json` |", "",
+        f"| Passed / Failed / Skipped | {passed_count} / {failed_count} / {skipped_count} | `docs/testing/execution-summary.md` |",
+        f"| k6 Storefront Load Benchmark | {k6_summary()} | `reports/baseline/performance/k6-summary.json` |", "",
         f"This run covers the executed automated methods only. The {automated_count} automated methods map to a {total_cases}-case catalog; it is not 100% coverage of all planned cases.",
         "GitHub Actions is configured for smoke, API and commerce checks on PRs and full regression on main. Jenkins is optional.",
         "The axe default threshold is critical impact; critical findings fail the scan. Strict serious-impact audits can be run on demand with -Da11y.failOnImpact=serious.", "",
@@ -782,7 +809,7 @@ def render(metadata, class_counts, total_cases, automated_count, executed_count,
     badge_color = "brightgreen" if failed_count == 0 and skipped_count == 0 else "yellow"
     badge = (
         f"[![Test Suite](https://img.shields.io/badge/Tests-{passed_count}%2F{executed_count}%20Passed-{badge_color}.svg)]"
-        "(docs/execution-summary.md)"
+        "(docs/testing/execution-summary.md)"
     )
     readme = output(README_PATH).read_text(encoding="utf-8")
     readme, badge_replacements = re.subn(r"^\[!\[Test Suite\].*$", badge, readme, count=1, flags=re.MULTILINE)

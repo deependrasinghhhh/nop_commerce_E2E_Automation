@@ -367,7 +367,7 @@ public class ConfigReader {
     }
 
     public static String getA11yReportDirectory() {
-        String directory = get("a11y.reportDirectory", "evidence/a11y");
+        String directory = get("a11y.reportDirectory", "target/a11y-reports");
         if (directory == null || directory.isBlank()) {
             throw new IllegalArgumentException("Accessibility report directory must not be blank.");
         }

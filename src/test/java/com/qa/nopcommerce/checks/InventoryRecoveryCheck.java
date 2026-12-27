@@ -2,8 +2,8 @@ package com.qa.nopcommerce.checks;
 
 import com.qa.nopcommerce.base.StoreTest;
 import com.qa.nopcommerce.database.DatabaseManager;
-import com.qa.nopcommerce.pages.CheckoutPage;
-import com.qa.nopcommerce.pages.OrderSuccessPage;
+import com.qa.nopcommerce.pages.storefront.CheckoutPage;
+import com.qa.nopcommerce.pages.storefront.OrderSuccessPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

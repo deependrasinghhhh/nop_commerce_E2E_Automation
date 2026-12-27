@@ -51,8 +51,8 @@ pipeline {
                 echo "=== Checkout Repository & Toolchain Verification ==="
                 sh '''
                     rm -rf target/surefire-reports target/a11y-reports target/allure-results target/site \
-                           evidence/failures/* evidence/traces/* evidence/reports/* \
-                           evidence/surefire-reports/*.dumpstream reports .ci || true
+                           reports/failures/* reports/latest \
+                           .ci/allure-history
                 '''
                 sh '''
                     set -eu
@@ -166,8 +166,8 @@ pipeline {
                 ]) {
                     script {
                         runWithToolchain('''
-                            rm -rf evidence/failures/* evidence/traces/* evidence/reports/* || true
-                            mvn clean test \
+                            profile=$(basename "$SUITE" .xml)
+                            mvn clean test -P"$profile" \
                                 -DsuiteFile="src/test/resources/${SUITE}" \
                                 -DsuiteXmlFile="src/test/resources/${SUITE}" \
                                 -Dbrowser="${BROWSER}" \
@@ -215,9 +215,12 @@ pipeline {
                 }
             }
             echo "=== Archiving Test Artifacts and Generating Allure Reports ==="
-            archiveArtifacts artifacts: 'target/surefire-reports/**/*, target/a11y-reports/**/*, evidence/failures/**/*, evidence/traces/**/*, target/allure-results/**/*', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'target/surefire-reports/**/*, target/a11y-reports/**/*, reports/failures/**/*, target/allure-results/**/*', allowEmptyArchive: true
 
             script {
+                if (params.SUITE == 'suites/regression.xml' && currentBuild.currentResult == 'SUCCESS') {
+                    archiveArtifacts artifacts: 'reports/latest/regression-report.zip', allowEmptyArchive: false
+                }
                 if (fileExists('target/allure-results')) {
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                         runWithToolchain('mvn -B -ntp allure:report')

@@ -151,8 +151,7 @@ jobs:
             target/surefire-reports/
             target/allure-results/
             target/site/allure-maven-plugin/
-            evidence/failures/
-            evidence/traces/
+            reports/failures/
 
   api-contract-gate:
     name: API Probe Suite (Isolated Instance)
@@ -280,5 +279,13 @@ jobs:
             target/surefire-reports/
             target/a11y-reports/
             target/allure-results/
+      - name: Upload verified offline report
+        if: success() && env.PROFILE == 'regression'
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-report-${{ matrix.browser }}
+          path: reports/latest/regression-report.zip
+          if-no-files-found: error
+          retention-days: 5
       - if: always()
         run: docker compose -f docker/docker-compose.yml down -v --remove-orphans

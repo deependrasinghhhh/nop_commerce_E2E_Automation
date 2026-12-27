@@ -3,10 +3,10 @@ package com.qa.nopcommerce.tests.ui;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.qa.nopcommerce.annotation.TestCase;
 import com.qa.nopcommerce.base.StoreTest;
-import com.qa.nopcommerce.pages.CartPage;
-import com.qa.nopcommerce.pages.CheckoutPage;
-import com.qa.nopcommerce.pages.OrderSuccessPage;
-import com.qa.nopcommerce.pages.ProductDetailsPage;
+import com.qa.nopcommerce.pages.storefront.CartPage;
+import com.qa.nopcommerce.pages.storefront.CheckoutPage;
+import com.qa.nopcommerce.pages.storefront.OrderSuccessPage;
+import com.qa.nopcommerce.pages.storefront.ProductDetailsPage;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -126,7 +126,7 @@ public class CheckoutTest extends StoreTest {
     public void testRegisteredCheckoutUsesSavedAddress() {
         withCustomer(customer -> {
             navigateTo("/customer/addresses");
-            var info = new com.qa.nopcommerce.pages.CustomerInfoPage(getPage());
+            var info = new com.qa.nopcommerce.pages.storefront.CustomerInfoPage(getPage());
             info.addNewAddress("Alex", "CustomerQA", customer.email(), "United States of America",
                     "Texas", "Austin", "301 Saved Address", "78701", "5125550199");
             Assert.assertTrue(info.isAddressCardVisible("301 Saved Address"));

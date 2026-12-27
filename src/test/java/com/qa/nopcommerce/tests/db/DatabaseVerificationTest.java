@@ -3,7 +3,7 @@ package com.qa.nopcommerce.tests.db;
 import com.microsoft.playwright.Page;
 import com.qa.nopcommerce.annotation.TestCase;
 import com.qa.nopcommerce.database.DatabaseManager;
-import com.qa.nopcommerce.pages.ProductDetailsPage;
+import com.qa.nopcommerce.pages.storefront.ProductDetailsPage;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -86,7 +86,7 @@ public class DatabaseVerificationTest extends com.qa.nopcommerce.base.StoreTest 
     public void testAddressPersistence() {
         withCustomer(customer -> {
             navigateTo("/customer/addresses");
-            var info = new com.qa.nopcommerce.pages.CustomerInfoPage(getPage());
+            var info = new com.qa.nopcommerce.pages.storefront.CustomerInfoPage(getPage());
             info.addNewAddress("Alex", "CustomerQA", customer.email(), "United States of America",
                     "Texas", "Austin", "123 Persistence Way", "78701", "5125550199");
             Assert.assertTrue(info.isAddressCardVisible("123 Persistence Way"));

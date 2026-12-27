@@ -186,7 +186,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         if (page != null && ConfigReader.isCaptureScreenshotOnFailure()) {
             try {
                 if (!page.isClosed()) {
-                    String screenshotPath = "evidence/failures/" + sanitizedName + ".png";
+                    String screenshotPath = "reports/failures/screenshots/" + sanitizedName + ".png";
                     byte[] screenshotBytes = page.screenshot(new Page.ScreenshotOptions()
                             .setPath(Paths.get(screenshotPath))
                             .setFullPage(true));
@@ -205,7 +205,7 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
         }
 
         if (ConfigReader.isRecordTrace()) {
-            String tracePath = "evidence/traces/" + sanitizedName + "-trace.zip";
+            String tracePath = "reports/failures/traces/" + sanitizedName + "-trace.zip";
             PlaywrightFactory.stopTracing(tracePath);
             try {
                 File traceFile = new File(tracePath);
@@ -401,8 +401,8 @@ public class TestListener implements ITestListener, ISuiteListener, IInvokedMeth
 
     private void createEvidenceDirectories() {
         try {
-            Files.createDirectories(Paths.get("evidence/failures"));
-            Files.createDirectories(Paths.get("evidence/traces"));
+            Files.createDirectories(Paths.get("reports/failures/screenshots"));
+            Files.createDirectories(Paths.get("reports/failures/traces"));
         } catch (Exception e) {
             log.warn("Could not pre-create evidence directories: {}", e.getMessage());
         }

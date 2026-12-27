@@ -2,7 +2,7 @@ package com.qa.nopcommerce.base;
 
 import com.microsoft.playwright.Page;
 import com.qa.nopcommerce.database.DatabaseManager;
-import com.qa.nopcommerce.pages.*;
+import com.qa.nopcommerce.pages.storefront.*;
 import io.qameta.allure.Allure;
 import org.testng.Assert;
 

@@ -113,7 +113,7 @@ public class PlaywrightFactory {
         }
 
         if (ConfigReader.isRecordVideo()) {
-            java.nio.file.Path videoDir = Paths.get("evidence/videos/");
+            java.nio.file.Path videoDir = Paths.get("reports/failures/videos/");
             try {
                 java.nio.file.Files.createDirectories(videoDir);
             } catch (Exception e) {
