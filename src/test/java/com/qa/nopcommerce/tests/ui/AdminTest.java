@@ -28,7 +28,8 @@ public class AdminTest extends StoreTest {
     private void loginAsAdmin() {
         navigateTo(ConfigReader.getAdminUrl());
         AdminLoginPage adminLoginPage = new AdminLoginPage(getPage());
-        adminLoginPage.login(ConfigReader.getAdminEmail(), ConfigReader.getAdminPassword());
+        AdminDashboardPage dashboard = adminLoginPage.login(ConfigReader.getAdminEmail(), ConfigReader.getAdminPassword());
+        Assert.assertTrue(dashboard.isDashboardLoaded(), "Expected authenticated dashboard before admin navigation");
     }
 
     @Test(groups = {"ui", "admin", "smoke"})
