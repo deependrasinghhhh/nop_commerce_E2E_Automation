@@ -4,6 +4,7 @@ import com.qa.nopcommerce.pages.BasePage;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 
 /**
  * Page Object representing My Account - Customer Info, Address Book CRUD, and Orders history.
@@ -84,7 +85,9 @@ public class CustomerInfoPage extends BasePage {
         fill(firstNameInput, firstName);
         fill(lastNameInput, lastName);
         click(saveButton);
-        waitForLoad();
+        // Wait for the saved form before the test reloads to verify persistence.
+        PlaywrightAssertions.assertThat(firstNameInput).hasAttribute("value", firstName);
+        PlaywrightAssertions.assertThat(lastNameInput).hasAttribute("value", lastName);
     }
 
     public void clickOrders() {

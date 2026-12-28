@@ -4,6 +4,7 @@ import com.qa.nopcommerce.pages.BasePage;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -83,9 +84,11 @@ public class CartPage extends BasePage {
         if (updateCartButton.count() > 0 && waitForVisible(updateCartButton, 3_000)) {
             click(updateCartButton);
         } else {
-            qtyInput.press("Enter");
+            // The auto-update form submits on change. Enter can also submit the form.
+            qtyInput.blur();
         }
-        waitForLoad();
+        // fill changes the live value, but only the refreshed cart renders the new default.
+        PlaywrightAssertions.assertThat(qtyInput).hasAttribute("value", String.valueOf(newQty));
     }
 
     public void removeItem(int rowIndex) {
