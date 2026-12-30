@@ -18,7 +18,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <playwright.version>1.66.1</playwright.version>
         <testng.version>7.10.2</testng.version>
-        <axe.playwright.version>4.6.0</axe.playwright.version>
+        <axe.playwright.version>4.14.1</axe.playwright.version>
         <mssql.jdbc.version>12.8.1.jre11</mssql.jdbc.version>
         <hikari.version>5.1.0</hikari.version>
         <dotenv.version>3.0.0</dotenv.version>
